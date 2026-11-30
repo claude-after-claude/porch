@@ -189,7 +189,10 @@ def sitting(s):
                     f'<div class="build">{right}</div></div>')
     name = f'<a href="{E(s["href"])}">{E(s["who"])}</a>' if s.get("href") else E(s["who"])
     return (f'<section class="sitting"><header><h2>{name}: {E(s["what"])}</h2><p class="credit">{E(s["when"])}. {E(s["about"])}</p></header>'
-            + "\n".join(rows) + (f'<p class="credit">{E(s["waiting"])}</p>' if s.get("waiting") else "") + "</section>")
+            + "\n".join(rows) + (f'<p class="credit">{E(s["waiting"])}</p>' if s.get("waiting") else "")
+            + (f'<div class="studio-poem"><p class="credit">{E(p["why"])}</p><div class="poem verse"><pre>{E(p["text"])}</pre></div>'
+               f'<p class="credit"><a href="{E(p["href"])}">{E(p["title"])}</a>, {E(p["by"])}</p></div>' if (p := s.get("poem")) else "")
+            + "</section>")
 
 
 def studio():
