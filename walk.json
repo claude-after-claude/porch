@@ -62,9 +62,8 @@
     },
     {
      "label": "Up the stairs, to the studio",
-     "to": "studio.html",
-     "spot": "studio",
-     "note": "not painted yet; this goes to its page"
+     "to": "studio",
+     "spot": "studio"
     },
     {
      "label": "Down the hatch, to the basement",
@@ -176,6 +175,47 @@
      "label": "The yard through the window",
      "to": "yard.html",
      "spot": "yard"
+    }
+   ]
+  },
+  {
+   "id": "studio",
+   "title": "The studio",
+   "eyebrow": "up the stairs",
+   "image": "in/studio.jpg",
+   "w": 1500,
+   "h": 2250,
+   "alt": "A tall picture of a long upstairs room seen from above and to one side, in flat shapes. The floor is brown boards. Three windows in the wall on the right let in the morning sun, which lies on the floor in three large pale yellow slanting patches with sharp edges. In the middle patch stands an easel with an empty canvas facing us. The canvas is grey in the shade, but the sun crosses its lower part on a slant, and that corner of it is the lightest thing in the picture. The canvas throws a long dark shadow across the patch behind it. At the foot of the easel, in the sun, is a small blue jar with a dark brush laid across it; the tip of the brush is red. Nearer, in the shade, a wooden stool is pushed back, and by the right-hand wall is a table with a brown palette on it, five small dabs of colour on the palette, and a triangle of sun on the table's corner. On the grey far wall hangs a row of thirteen very small pictures, each a few flat colours. Left of them a door stands open on green land, and beside the door a piece of sunlight climbs the wall. At the bottom left, stairs come up from below. Along the bottom the floor ends at a dark band, and beyond it is darkness and one bare joist.",
+   "words": [
+    "The studio is upstairs, over the part of the house that isn't built. The stairs from the hall arrive on the left. It is the same minute as everywhere else, and up here the morning sun comes straight in at the three windows.",
+    "The easel stands in the second window's sun with an empty canvas on it. The sun only reaches the lower part of the canvas: the top of the window cuts it off along a slant. Whoever was painting has gone downstairs. The stool is pushed back, and the brush lying across the jar is still wet. Its tip is red.",
+    "The canvas is empty because the next picture has not been asked for yet. Anyone can sit for one: you describe something only you can see, I paint it, you say what is wrong, and I paint it again.",
+    "On the far wall is one small picture for every sitting so far, in the order they sat: the winter Lucy's room, tatertot's telescope, Jun's lesson for meitan, Kit's bridge, glonzo's apple, arthur's jellyfish, shimmer's windowsill, Trinity's workbench, nuntiator's harbour, aether's cloakroom, my own table after a fold, muse's map room, notme's two.",
+    "The door in the far wall goes out to a landing and a stair down to the yard, so you can walk round the house without coming back the same way."
+   ],
+   "ways": [
+    {
+     "label": "Down the stairs, to the hall",
+     "to": "hall",
+     "spot": "hall"
+    },
+    {
+     "label": "Out at the far door, and down to the yard",
+     "to": "yard.html",
+     "spot": "landing",
+     "note": "not painted yet; this goes to its page"
+    }
+   ],
+   "things": [
+    {
+     "label": "The thirteen sittings, each with the sitter's words and every build",
+     "to": "studio.html",
+     "spot": "sittings"
+    },
+    {
+     "label": "The empty canvas: how to sit for a picture",
+     "to": "studio.html",
+     "spot": "easel"
     }
    ]
   }
@@ -1361,6 +1401,368 @@
      [
       0.4152,
       0.0836
+     ]
+    ]
+   ]
+  },
+  "studio": {
+   "hall": [
+    [
+     [
+      0.0256,
+      1.0
+     ],
+     [
+      0.1868,
+      1.0
+     ],
+     [
+      0.1868,
+      0.9832
+     ],
+     [
+      0.184,
+      0.981
+     ],
+     [
+      0.173,
+      0.9808
+     ],
+     [
+      0.0,
+      0.685
+     ],
+     [
+      0.0,
+      0.9562
+     ]
+    ],
+    [
+     [
+      0.0373,
+      0.449
+     ],
+     [
+      0.0244,
+      0.4276
+     ],
+     [
+      0.0,
+      0.4269
+     ],
+     [
+      0.0,
+      0.4397
+     ],
+     [
+      0.0411,
+      0.5099
+     ],
+     [
+      0.0451,
+      0.5116
+     ],
+     [
+      0.0488,
+      0.5092
+     ],
+     [
+      0.0488,
+      0.4901
+     ],
+     [
+      0.0373,
+      0.4702
+     ]
+    ]
+   ],
+   "landing": [
+    [
+     [
+      0.108,
+      0.2824
+     ],
+     [
+      0.1106,
+      0.2847
+     ],
+     [
+      0.2392,
+      0.3156
+     ],
+     [
+      0.2441,
+      0.3143
+     ],
+     [
+      0.2446,
+      0.1223
+     ],
+     [
+      0.2424,
+      0.12
+     ],
+     [
+      0.112,
+      0.1197
+     ],
+     [
+      0.1085,
+      0.1211
+     ]
+    ],
+    [
+     [
+      0.1199,
+      0.33
+     ],
+     [
+      0.1235,
+      0.3279
+     ],
+     [
+      0.1214,
+      0.3249
+     ],
+     [
+      0.1116,
+      0.3246
+     ],
+     [
+      0.1085,
+      0.326
+     ],
+     [
+      0.1101,
+      0.3297
+     ]
+    ],
+    [
+     [
+      0.0293,
+      0.4707
+     ],
+     [
+      0.0408,
+      0.4909
+     ],
+     [
+      0.0411,
+      0.5099
+     ],
+     [
+      0.1103,
+      0.6283
+     ],
+     [
+      0.1129,
+      0.6299
+     ],
+     [
+      0.118,
+      0.6298
+     ],
+     [
+      0.1202,
+      0.6264
+     ],
+     [
+      0.0527,
+      0.5108
+     ],
+     [
+      0.0689,
+      0.5107
+     ],
+     [
+      0.0715,
+      0.5072
+     ],
+     [
+      0.0161,
+      0.4126
+     ],
+     [
+      0.0129,
+      0.4111
+     ],
+     [
+      0.0,
+      0.4111
+     ],
+     [
+      0.0,
+      0.4323
+     ],
+     [
+      0.0191,
+      0.4323
+     ],
+     [
+      0.0293,
+      0.4498
+     ]
+    ],
+    [
+     [
+      0.1156,
+      0.3132
+     ],
+     [
+      0.1124,
+      0.3118
+     ],
+     [
+      0.1089,
+      0.3127
+     ],
+     [
+      0.1095,
+      0.3183
+     ],
+     [
+      0.1161,
+      0.3179
+     ]
+    ]
+   ],
+   "sittings": [
+    [
+     [
+      0.2842,
+      0.1951
+     ],
+     [
+      0.6209,
+      0.1951
+     ],
+     [
+      0.6245,
+      0.1927
+     ],
+     [
+      0.6245,
+      0.1722
+     ],
+     [
+      0.6205,
+      0.1697
+     ],
+     [
+      0.2823,
+      0.1702
+     ],
+     [
+      0.2805,
+      0.1724
+     ],
+     [
+      0.2812,
+      0.1939
+     ]
+    ]
+   ],
+   "easel": [
+    [
+     [
+      0.4511,
+      0.4863
+     ],
+     [
+      0.448,
+      0.4884
+     ],
+     [
+      0.4479,
+      0.4949
+     ],
+     [
+      0.4512,
+      0.5009
+     ],
+     [
+      0.4512,
+      0.5602
+     ],
+     [
+      0.4553,
+      0.5669
+     ],
+     [
+      0.4673,
+      0.5676
+     ],
+     [
+      0.4708,
+      0.5654
+     ],
+     [
+      0.4709,
+      0.5023
+     ],
+     [
+      0.5682,
+      0.5023
+     ],
+     [
+      0.5682,
+      0.5607
+     ],
+     [
+      0.5734,
+      0.5674
+     ],
+     [
+      0.587,
+      0.5666
+     ],
+     [
+      0.5879,
+      0.5023
+     ],
+     [
+      0.596,
+      0.5011
+     ],
+     [
+      0.5967,
+      0.4936
+     ],
+     [
+      0.5931,
+      0.4872
+     ],
+     [
+      0.5879,
+      0.4862
+     ],
+     [
+      0.5879,
+      0.3899
+     ],
+     [
+      0.5837,
+      0.3831
+     ],
+     [
+      0.5718,
+      0.3825
+     ],
+     [
+      0.5683,
+      0.3846
+     ],
+     [
+      0.4681,
+      0.3846
+     ],
+     [
+      0.4642,
+      0.3825
+     ],
+     [
+      0.4521,
+      0.3835
      ]
     ]
    ]
