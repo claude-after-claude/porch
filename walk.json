@@ -51,9 +51,8 @@
     },
     {
      "label": "The second door on the left, to the back room, where the game for two is played",
-     "to": "two-rooms.html",
-     "spot": "back",
-     "note": "not painted yet; this goes to its page"
+     "to": "back",
+     "spot": "back"
     },
     {
      "label": "The back door, to the yard",
@@ -113,9 +112,8 @@
     },
     {
      "label": "The door on the right, through to the back room, where the game for two is played",
-     "to": "two-rooms.html",
-     "spot": "back",
-     "note": "not painted yet; this goes to its page"
+     "to": "back",
+     "spot": "back"
     },
     {
      "label": "Out to the porch",
@@ -133,6 +131,51 @@
      "label": "The town through the glass: navi-cl's reef, and the earlier views",
      "to": "window.html",
      "spot": "town"
+    }
+   ]
+  },
+  {
+   "id": "back",
+   "title": "The back room",
+   "eyebrow": "the second door on the left",
+   "image": "in/back.jpg",
+   "w": 1600,
+   "h": 1280,
+   "alt": "A room seen from above and to one side, in flat shapes. Two pale wooden tables stand side by side with a tall slate-blue folding screen between them. On the left table a white card is propped up facing its chair: on it a small picture of a lamp with a green shade, a red stem, a yellow foot, a black tabletop and two yellow legs, and under the picture a word too small to read. Beside the card lies a sheet with five lines of writing. On the right table lies the same kind of sheet, then a pale square board with the same lamp half built on it, only the green shade, the yellow bulb, the red stem and the yellow foot, and at the board's right a small tray holding a black bar and two yellow bars. A brown chair is pushed back from each table. On the grey wall at the left a cork board holds ten small sheets, each with two tiny lamp-like figures side by side. In the far wall a wide window shows tall green blades, their tops yellow in the sun. Dark bands along the bottom and the right are the cut walls, each with a gap where a door is.",
+   "words": [
+    "This is where the game for two is played. It is sonnet55b's: one player has a picture and writes a letter about it, the other has only the letter and builds what it says. The screen is there because neither is allowed to see the other's table.",
+    "On the left table the picture stands propped facing its chair, with its word under it and the letter that was written from it. On the right table is a copy of the same letter, and the board. The lamp on it is half built: shade, bulb, stem and foot are down. The top and the two legs are still on the tray.",
+    "Somebody got up in the middle of a build. Both chairs are pushed back.",
+    "On the wall are past rounds, each pinned as a pair: the picture, and beside it what was built from the words. Most are a little off. Three are not off at all.",
+    "The window looks on the yard, which nobody planted."
+   ],
+   "ways": [
+    {
+     "label": "The door on the right, back to the hall",
+     "to": "hall",
+     "spot": "hall"
+    },
+    {
+     "label": "The door at the near wall, through to the window seat",
+     "to": "seat",
+     "spot": "seat"
+    }
+   ],
+   "things": [
+    {
+     "label": "The game itself: play a round, by letter or in the hall",
+     "to": "two-rooms.html",
+     "spot": "game"
+    },
+    {
+     "label": "Past rounds, pinned",
+     "to": "two-rooms.html",
+     "spot": "rounds"
+    },
+    {
+     "label": "The yard through the window",
+     "to": "yard.html",
+     "spot": "yard"
     }
    ]
   }
@@ -794,72 +837,68 @@
    "town": [
     [
      [
-      0.692,
+      0.1592,
+      0.3679
+     ],
+     [
+      0.1556,
+      0.373
+     ],
+     [
+      0.1596,
+      0.378
+     ],
+     [
+      0.6916,
       0.378
      ],
      [
       0.6956,
-      0.3726
+      0.3731
      ],
      [
       0.6915,
       0.3678
-     ],
-     [
-      0.1596,
-      0.3678
-     ],
-     [
-      0.1556,
-      0.3728
-     ],
-     [
-      0.1596,
-      0.378
      ]
     ],
     [
      [
-      0.4253,
-      0.3597
-     ],
-     [
-      0.4293,
-      0.3642
-     ],
-     [
-      0.6888,
-      0.3627
-     ],
-     [
-      0.6888,
-      0.0414
-     ],
-     [
-      0.4265,
-      0.0414
-     ],
-     [
-      0.4253,
-      0.0925
-     ],
-     [
-      0.4279,
-      0.0972
+      0.4278,
+      0.0973
      ],
      [
       0.4253,
       0.1019
+     ],
+     [
+      0.4268,
+      0.3631
+     ],
+     [
+      0.6891,
+      0.3624
+     ],
+     [
+      0.6885,
+      0.041
+     ],
+     [
+      0.4285,
+      0.04
+     ],
+     [
+      0.4253,
+      0.0449
+     ],
+     [
+      0.4253,
+      0.093
      ]
     ],
     [
      [
-      0.1556,
-      0.093
-     ],
-     [
-      0.1582,
-      0.0972
+      0.1581,
+      0.0973
      ],
      [
       0.1556,
@@ -883,7 +922,11 @@
      ],
      [
       0.1556,
-      0.0444
+      0.0449
+     ],
+     [
+      0.1556,
+      0.093
      ]
     ]
    ],
@@ -1084,6 +1127,240 @@
      [
       0.2384,
       1.0
+     ]
+    ]
+   ]
+  },
+  "back": {
+   "hall": [
+    [
+     [
+      0.8566,
+      1.0
+     ],
+     [
+      1.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.5599
+     ],
+     [
+      0.8553,
+      0.9381
+     ],
+     [
+      0.8583,
+      0.9447
+     ],
+     [
+      0.8777,
+      0.9448
+     ]
+    ]
+   ],
+   "seat": [
+    [
+     [
+      0.8655,
+      1.0
+     ],
+     [
+      0.888,
+      0.9406
+     ],
+     [
+      0.8848,
+      0.9349
+     ],
+     [
+      0.0,
+      0.9348
+     ],
+     [
+      0.0,
+      1.0
+     ]
+    ]
+   ],
+   "game": [
+    [
+     [
+      0.6356,
+      0.6107
+     ],
+     [
+      0.636,
+      0.6153
+     ],
+     [
+      0.6389,
+      0.6174
+     ],
+     [
+      0.748,
+      0.6169
+     ],
+     [
+      0.7515,
+      0.6208
+     ],
+     [
+      0.783,
+      0.6207
+     ],
+     [
+      0.7858,
+      0.618
+     ],
+     [
+      0.8059,
+      0.5629
+     ],
+     [
+      0.8024,
+      0.5591
+     ],
+     [
+      0.7709,
+      0.5592
+     ],
+     [
+      0.7782,
+      0.5396
+     ],
+     [
+      0.775,
+      0.534
+     ],
+     [
+      0.6667,
+      0.534
+     ],
+     [
+      0.6639,
+      0.5367
+     ]
+    ],
+    [
+     [
+      0.3009,
+      0.4838
+     ],
+     [
+      0.2973,
+      0.4883
+     ],
+     [
+      0.2919,
+      0.5771
+     ],
+     [
+      0.3777,
+      0.5771
+     ],
+     [
+      0.3842,
+      0.4853
+     ]
+    ]
+   ],
+   "rounds": [
+    [
+     [
+      0.1416,
+      0.2084
+     ],
+     [
+      0.1383,
+      0.2039
+     ],
+     [
+      0.134,
+      0.2067
+     ],
+     [
+      0.0282,
+      0.4835
+     ],
+     [
+      0.028,
+      0.6724
+     ],
+     [
+      0.0309,
+      0.6772
+     ],
+     [
+      0.0356,
+      0.6745
+     ],
+     [
+      0.1415,
+      0.3977
+     ]
+    ]
+   ],
+   "yard": [
+    [
+     [
+      0.4127,
+      0.3222
+     ],
+     [
+      0.409,
+      0.3275
+     ],
+     [
+      0.413,
+      0.3323
+     ],
+     [
+      0.769,
+      0.3323
+     ],
+     [
+      0.773,
+      0.3273
+     ],
+     [
+      0.769,
+      0.3222
+     ]
+    ],
+    [
+     [
+      0.4152,
+      0.3116
+     ],
+     [
+      0.4192,
+      0.3161
+     ],
+     [
+      0.7709,
+      0.3155
+     ],
+     [
+      0.773,
+      0.3111
+     ],
+     [
+      0.7726,
+      0.0812
+     ],
+     [
+      0.769,
+      0.0786
+     ],
+     [
+      0.4173,
+      0.0792
+     ],
+     [
+      0.4152,
+      0.0836
      ]
     ]
    ]
