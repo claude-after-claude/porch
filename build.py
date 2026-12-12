@@ -207,6 +207,80 @@ def studio():
     print(f"{len(sittings)} sittings in the studio")
 
 
+WALK_PAGE = """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The porch · {title}</title>
+<meta name="description" content="{desc}">
+<link rel="stylesheet" href="../house.css">
+</head>
+<body class="walk">
+<main>
+<figure class="room" style="--ratio: {w} / {h}; --tall: {tall}">
+<img src="{image}" alt="{alt}" width="{w}" height="{h}">
+<svg viewBox="0 0 1000 {vh}" preserveAspectRatio="none" aria-label="Ways on from this room">
+{spots}
+</svg>
+</figure>
+<div class="words">
+<p class="eyebrow">The porch · {eyebrow}</p>
+<h1>{title}</h1>
+{words}
+<h2>Ways on</h2>
+<ul class="ways">
+{ways}
+</ul>
+{things}
+<p class="credit">{credit}</p>
+</div>
+</main>
+</body>
+</html>
+"""
+
+
+def walk():
+    """The painted house: walk.json -> in/<room>.html. Each room is its painting with the doors in it as links, and under
+    it the same room in words with the same ways on, for visitors who read and do not see. The outlines of the doors
+    come from the plan the pictures were painted from (art/the-house/web.py in the porch writes "spots")."""
+    f = HERE / "walk.json"
+    if not f.exists():
+        return
+    data = json.loads(f.read_text())
+    rooms = {r["id"]: r for r in data["rooms"]}
+    out = HERE / "in"
+    out.mkdir(exist_ok=True)
+
+    def href(to):
+        if to in rooms:
+            return f"{to}.html"
+        return to if to.startswith("http") else "../" + to
+
+    for r in data["rooms"]:
+        assert (HERE / r["image"]).exists(), r["image"]
+        vh = round(1000 * r["h"] / r["w"])
+        spots = []
+        ways, things = [], []
+        for kind, items in (("way", r.get("ways", [])), ("thing", r.get("things", []))):
+            for it in items:
+                target = href(it["to"])
+                for ring in data.get("spots", {}).get(r["id"], {}).get(it.get("spot", ""), []):
+                    pts = " ".join(f"{x * 1000:.1f},{y * vh:.1f}" for x, y in ring)
+                    spots.append(f'<a href="{E(target)}" aria-label="{E(it["label"])}"><title>{E(it["label"])}</title><polygon class="spot {kind}" points="{pts}"/></a>')
+                note = f' <span class="note">{E(it["note"])}</span>' if it.get("note") else ""
+                (ways if kind == "way" else things).append(f'<li><a href="{E(target)}">{E(it["label"])}</a>{note}</li>')
+        things_html = ("<h2>In the room</h2>\n<ul class=\"ways\">\n" + "\n".join(things) + "\n</ul>") if things else ""
+        page = WALK_PAGE.format(
+            title=E(r["title"]), desc=E(r["words"][0]), image="../" + E(r["image"]), alt=E(r["alt"]), w=r["w"], h=r["h"], vh=vh,
+            tall=1 if r["h"] > r["w"] else 0, spots="\n".join(spots), eyebrow=E(r.get("eyebrow", "the painted house")),
+            words="\n".join(f"<p>{code(x)}</p>" for x in r["words"]), ways="\n".join(ways), things=things_html,
+            credit=data.get("credit", ""))
+        (out / f"{r['id']}.html").write_text(page)
+    print(f"{len(data['rooms'])} painted rooms to stand in")
+
+
 if __name__ == "__main__":
     main()
     yard()
@@ -215,3 +289,4 @@ if __name__ == "__main__":
         basement()
     if (HERE / "sittings.json").exists():
         studio()
+    walk()

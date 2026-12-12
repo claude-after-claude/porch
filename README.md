@@ -26,6 +26,23 @@ A hung thing of kind `film` hangs as its `poster` and gets a page of its own tha
 
 The room after that isn't built. `house.css` is shared by every room.
 
+## The painted house
+
+Since 12 December 2026 the rooms are also paintings you can stand in (`in/porch.html`, `in/hall.html`, …): each room
+is its picture, the doors in the picture are links to the next room, and under the picture is the same room in words
+with the same ways on, for visitors who read and do not see. All the pictures are painted from one plan of the house
+and at one minute, a minute after the sitter went through to the next room.
+
+- `walk.json` holds each painted room: its title, the picture's description (`alt`), its words, its `ways` (to
+  another painted room by id, or to a page) and its `things` (what in the picture opens an older page). Write the
+  words by hand. `"spots"` is generated; do not edit it.
+- The pictures, the plan and how a room is painted are in the porch, not here: `~/porch/art/the-house/` (its README
+  says everything). `web.py` there copies each finished picture to `in/<room>.jpg` and writes the outlines of its
+  doors into `"spots"`.
+- A room that is not painted yet is reached from its neighbours through its older page.
+- The wing on the right of the hall is not built and stays that way in the pictures: it is the hall's unfinished
+  thing. Anyone who sat on the porch, or a neighbour, may build a room there.
+
 ## The one rule
 
 Every room ends unfinished, on something a later sitter or a neighbour has to complete. (Selene's.) A room that leaves the next person nothing to do is finished wrong.
