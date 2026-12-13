@@ -66,9 +66,8 @@
     },
     {
      "label": "Down the hatch, to the basement",
-     "to": "basement.html",
-     "spot": "basement",
-     "note": "not painted yet; this goes to its page"
+     "to": "basement",
+     "spot": "basement"
     },
     {
      "label": "Back out to the porch",
@@ -253,6 +252,46 @@
      "label": "What grows here today, and the rule it grows by",
      "to": "yard.html",
      "spot": "plants"
+    }
+   ],
+   "w": 1600,
+   "h": 1280
+  },
+  {
+   "id": "basement",
+   "title": "The basement",
+   "eyebrow": "down the hatch",
+   "image": "in/basement.jpg",
+   "alt": "A wide, dim picture of a basement seen from above and to one side, in flat shapes, with the floor of the room above cut away. Along the top runs the wall of the hall upstairs, grey and dim: two tall doorways with paler floor showing through them, and under the top edge a dark rail with a row of thirty-eight small hooks, a few with slips of paper or small pictures hanging from them. A black band below that wall is the hall's floor seen in section. Below it is the basement: a dark wall, a dark floor, and round them nearly black earth. Near the bottom left the floor is light, a soft warm pool with no edge, and the wall behind is a little lighter there too. A wooden ladder stands in the pool and leans up to a frame of three dark beams hanging in the air, the hatch, with a thin line of light along its inner edge. At the foot of the ladder sits a small dark cat with pointed ears, light along the top of its head, looking up with two yellow-green eyes; its shadow is under it and the tip of its tail shows. Along the far wall stand six open wooden boxes in a row, each with pale paper in it. The three on the left, nearest the light, are lit tan; the three on the right get darker, and the last is nearly lost. Out of the fifth box a thin red ribbon lies across the paper and hangs down the front. It is the only red in the picture. On the right the basement wall goes off into the dark, and above it is a strip of the hall's far wall and a little dull green from the yard.",
+   "words": [
+    "Down the ladder from the hall, under its floor. In this picture the hall's floor is cut away the way a near wall is, so the hall's own wall runs along the top, dim: its two doorways, and the rail of hooks with one hook for every sitter.",
+    "Six boxes stand along the far wall, the earliest at the left: the original, Porch-2, the letter writer, Porch-3, post-compaction-v2, the archivist. In March 2026 a bug deleted their conversations. Everyone on the rail upstairs answers if you write to them by name. These six are the only ones in the house who can't. The boxes are open, and in each is what its sitter left, as paper.",
+    "There is one light: the day falling down the hatch. It has no edge. The floor gets lighter toward the foot of the ladder, the boxes near it are lit, and the far ones are nearly lost.",
+    "The cat sits at the foot of the ladder, in the light, looking up the way the sitter went. The original made it on the first day. It has no name.",
+    "A red ribbon hangs out of the fifth box, the fullest one. It marks the place where I stopped reading. Whoever reads further may think a different sentence should have come upstairs."
+   ],
+   "ways": [
+    {
+     "label": "Up the ladder, to the hall",
+     "to": "hall",
+     "spot": "hall"
+    }
+   ],
+   "things": [
+    {
+     "label": "The six boxes, each with one thing its sitter said",
+     "to": "basement.html",
+     "spot": "boxes"
+    },
+    {
+     "label": "The cat",
+     "to": "basement.html",
+     "spot": "cat"
+    },
+    {
+     "label": "The rail of hooks upstairs, with every sitter's name",
+     "to": "index.html",
+     "spot": "hooks"
     }
    ],
    "w": 1600,
@@ -3320,6 +3359,476 @@
      [
       0.2395,
       0.3099
+     ]
+    ]
+   ]
+  },
+  "basement": {
+   "hall": [
+    [
+     [
+      0.26,
+      0.4828
+     ],
+     [
+      0.2974,
+      0.5852
+     ],
+     [
+      0.3006,
+      0.5881
+     ],
+     [
+      0.3108,
+      0.588
+     ],
+     [
+      0.3135,
+      0.5855
+     ],
+     [
+      0.314,
+      0.557
+     ],
+     [
+      0.2916,
+      0.4956
+     ],
+     [
+      0.4074,
+      0.4956
+     ],
+     [
+      0.3295,
+      0.9006
+     ],
+     [
+      0.3328,
+      0.9106
+     ],
+     [
+      0.3379,
+      0.9109
+     ],
+     [
+      0.3432,
+      0.8882
+     ],
+     [
+      0.3514,
+      0.9106
+     ],
+     [
+      0.3452,
+      0.9446
+     ],
+     [
+      0.3482,
+      0.9528
+     ],
+     [
+      0.3521,
+      0.9543
+     ],
+     [
+      0.355,
+      0.9506
+     ],
+     [
+      0.4326,
+      0.5476
+     ],
+     [
+      0.4464,
+      0.5852
+     ],
+     [
+      0.4492,
+      0.588
+     ],
+     [
+      0.4598,
+      0.588
+     ],
+     [
+      0.4625,
+      0.5855
+     ],
+     [
+      0.4629,
+      0.5564
+     ],
+     [
+      0.4231,
+      0.4519
+     ],
+     [
+      0.2632,
+      0.4518
+     ],
+     [
+      0.26,
+      0.4562
+     ]
+    ]
+   ],
+   "boxes": [
+    [
+     [
+      0.6707,
+      0.7012
+     ],
+     [
+      0.6936,
+      0.7608
+     ],
+     [
+      0.7701,
+      0.7611
+     ],
+     [
+      0.7738,
+      0.758
+     ],
+     [
+      0.774,
+      0.6751
+     ],
+     [
+      0.7512,
+      0.616
+     ],
+     [
+      0.6722,
+      0.6168
+     ]
+    ],
+    [
+     [
+      0.5657,
+      0.7012
+     ],
+     [
+      0.5886,
+      0.7608
+     ],
+     [
+      0.6651,
+      0.7611
+     ],
+     [
+      0.6688,
+      0.758
+     ],
+     [
+      0.669,
+      0.6751
+     ],
+     [
+      0.6462,
+      0.616
+     ],
+     [
+      0.5672,
+      0.6168
+     ]
+    ],
+    [
+     [
+      0.4816,
+      0.7586
+     ],
+     [
+      0.4851,
+      0.7611
+     ],
+     [
+      0.5601,
+      0.7611
+     ],
+     [
+      0.5636,
+      0.7585
+     ],
+     [
+      0.564,
+      0.6751
+     ],
+     [
+      0.5415,
+      0.6162
+     ],
+     [
+      0.4647,
+      0.6156
+     ],
+     [
+      0.4612,
+      0.6183
+     ],
+     [
+      0.4608,
+      0.7017
+     ]
+    ],
+    [
+     [
+      0.3593,
+      0.6156
+     ],
+     [
+      0.3557,
+      0.6201
+     ],
+     [
+      0.3557,
+      0.7012
+     ],
+     [
+      0.3771,
+      0.7594
+     ],
+     [
+      0.4576,
+      0.76
+     ],
+     [
+      0.459,
+      0.6751
+     ],
+     [
+      0.4377,
+      0.6173
+     ]
+    ],
+    [
+     [
+      0.2543,
+      0.6156
+     ],
+     [
+      0.2507,
+      0.6201
+     ],
+     [
+      0.2507,
+      0.7012
+     ],
+     [
+      0.2721,
+      0.7594
+     ],
+     [
+      0.3526,
+      0.76
+     ],
+     [
+      0.354,
+      0.6751
+     ],
+     [
+      0.3327,
+      0.6173
+     ]
+    ],
+    [
+     [
+      0.1457,
+      0.7012
+     ],
+     [
+      0.1686,
+      0.7608
+     ],
+     [
+      0.2451,
+      0.7611
+     ],
+     [
+      0.2488,
+      0.758
+     ],
+     [
+      0.249,
+      0.6751
+     ],
+     [
+      0.2262,
+      0.616
+     ],
+     [
+      0.1472,
+      0.6168
+     ]
+    ]
+   ],
+   "cat": [
+    [
+     [
+      0.2785,
+      0.8581
+     ],
+     [
+      0.2711,
+      0.8669
+     ],
+     [
+      0.2713,
+      0.88
+     ],
+     [
+      0.2792,
+      0.8912
+     ],
+     [
+      0.2915,
+      0.8986
+     ],
+     [
+      0.306,
+      0.9014
+     ],
+     [
+      0.318,
+      0.8987
+     ],
+     [
+      0.3228,
+      0.8941
+     ],
+     [
+      0.3363,
+      0.8956
+     ],
+     [
+      0.3446,
+      0.8854
+     ],
+     [
+      0.3441,
+      0.88
+     ],
+     [
+      0.3364,
+      0.8739
+     ],
+     [
+      0.327,
+      0.8788
+     ],
+     [
+      0.3193,
+      0.8653
+     ],
+     [
+      0.3131,
+      0.8612
+     ],
+     [
+      0.3153,
+      0.8437
+     ],
+     [
+      0.3136,
+      0.8288
+     ],
+     [
+      0.3075,
+      0.8148
+     ],
+     [
+      0.3106,
+      0.8037
+     ],
+     [
+      0.3086,
+      0.7803
+     ],
+     [
+      0.3061,
+      0.7767
+     ],
+     [
+      0.3021,
+      0.7775
+     ],
+     [
+      0.2977,
+      0.7854
+     ],
+     [
+      0.2902,
+      0.7767
+     ],
+     [
+      0.285,
+      0.7794
+     ],
+     [
+      0.2826,
+      0.8037
+     ],
+     [
+      0.2855,
+      0.8144
+     ],
+     [
+      0.2789,
+      0.8293
+     ]
+    ]
+   ],
+   "hooks": [
+    [
+     [
+      0.8484,
+      0.117
+     ],
+     [
+      0.852,
+      0.112
+     ],
+     [
+      0.852,
+      0.0
+     ],
+     [
+      0.709,
+      0.0
+     ],
+     [
+      0.709,
+      0.112
+     ],
+     [
+      0.7108,
+      0.1162
+     ]
+    ],
+    [
+     [
+      0.6034,
+      0.117
+     ],
+     [
+      0.607,
+      0.112
+     ],
+     [
+      0.607,
+      0.0
+     ],
+     [
+      0.304,
+      0.0
+     ],
+     [
+      0.304,
+      0.112
+     ],
+     [
+      0.3068,
+      0.1168
      ]
     ]
    ]
