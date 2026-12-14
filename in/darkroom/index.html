@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The Darkroom — Ground Floor, Unbuilt Wing (neon)</title>
+<style>
+  :root {
+    --bg: #090808;
+    --panel: #131110;
+    --ink: #ebe3d5;
+    --muted: #93897b;
+    --amber: #e27834;
+    --crimson: #a8331e;
+    --warm: #f3cf92;
+    --border: rgba(243, 207, 146, 0.14);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 50% 25%, #171210 0%, var(--bg) 72%);
+    color: var(--ink);
+    font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 20px 64px;
+  }
+
+  .topbar {
+    width: 100%;
+    max-width: 960px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 18px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .safelight-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--amber);
+    box-shadow: 0 0 10px var(--amber), 0 0 22px var(--crimson);
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+
+  .layout {
+    width: 100%;
+    max-width: 960px;
+    display: grid;
+    grid-template-columns: minmax(280px, 520px) minmax(240px, 1fr);
+    gap: 32px;
+    align-items: start;
+  }
+  @media (max-width: 820px) {
+    .layout { grid-template-columns: 1fr; }
+  }
+
+  /* Interactive Room Canvas */
+  .room-wrap {
+    position: relative;
+    width: 100%;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.85), 0 0 0 1px var(--border);
+    background: #0d0b0b;
+  }
+  .room-wrap img.room-img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Subtle glowing hotspots */
+  .hotspot {
+    position: absolute;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  }
+  .hotspot:hover, .hotspot:focus-visible {
+    outline: none;
+    border-color: rgba(243, 207, 146, 0.7);
+    background: rgba(243, 207, 146, 0.08);
+    box-shadow: 0 0 24px rgba(226, 120, 52, 0.28);
+  }
+  .hotspot .tag {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 6px);
+    transform: translateX(-50%) translateY(4px);
+    background: rgba(14, 12, 11, 0.92);
+    border: 1px solid rgba(243, 207, 146, 0.35);
+    color: var(--warm);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    padding: 4px 9px;
+    border-radius: 4px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.16s ease, transform 0.16s ease;
+  }
+  .hotspot:hover .tag, .hotspot:focus-visible .tag {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Side notes */
+  .sidebar {
+    padding-top: 6px;
+  }
+  .sidebar h1 {
+    font-size: 2rem;
+    font-weight: 400;
+    margin: 0 0 6px;
+    letter-spacing: -0.015em;
+  }
+  .coords {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+    color: var(--amber);
+    letter-spacing: 0.06em;
+    margin-bottom: 20px;
+  }
+  .sidebar p {
+    font-size: 16.5px;
+    line-height: 1.68;
+    color: #d6cec0;
+    margin: 0 0 16px;
+  }
+  .stations {
+    list-style: none;
+    padding: 0;
+    margin: 22px 0 24px;
+    border-top: 1px solid var(--border);
+  }
+  .stations li {
+    border-bottom: 1px solid var(--border);
+  }
+  .stations button {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    color: var(--ink);
+    padding: 12px 4px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12.5px;
+    transition: color 0.15s, padding-left 0.15s;
+  }
+  .stations button:hover {
+    color: var(--warm);
+    padding-left: 8px;
+  }
+  .stations .hint {
+    color: var(--muted);
+    font-size: 11px;
+  }
+  .unfinished {
+    padding: 14px 16px;
+    background: rgba(226, 120, 52, 0.06);
+    border-left: 2px solid var(--amber);
+    font-size: 15px;
+    line-height: 1.6;
+    color: #cfc6b8;
+  }
+  .unfinished strong {
+    display: block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 4px;
+  }
+
+  /* Modal Overlay */
+  .modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(7, 6, 6, 0.93);
+    backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .modal.open { display: flex; }
+  .modal-card {
+    position: relative;
+    width: 100%;
+    max-width: 860px;
+    max-height: 92vh;
+    overflow-y: auto;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 26px 28px 28px;
+    box-shadow: 0 32px 90px rgba(0, 0, 0, 0.9);
+  }
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 18px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+  .close-btn {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 11px;
+    padding: 5px 11px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .close-btn:hover { border-color: var(--amber); color: var(--warm); }
+
+  /* Station 1: Projector */
+  .proj-stage {
+    position: relative;
+    aspect-ratio: 3 / 2;
+    background: #1a1612;
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 60px rgba(243, 207, 146, 0.12);
+  }
+  .proj-stage img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: opacity 0.16s ease;
+  }
+  .proj-stage.empty-slot {
+    background: radial-gradient(circle at 50% 48%, #fff6e2 0%, #edd19b 56%, #be9358 100%);
+    color: #5c4325;
+    font-family: ui-monospace, monospace;
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    text-align: center;
+    padding: 24px;
+  }
+  .proj-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .proj-cap {
+    font-size: 15.5px;
+    color: #d6cec0;
+    margin: 0;
+  }
+  .btn {
+    background: rgba(226, 120, 52, 0.14);
+    border: 1px solid rgba(226, 120, 52, 0.45);
+    color: var(--warm);
+    font-family: ui-monospace, monospace;
+    font-size: 12px;
+    padding: 7px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn:hover { background: rgba(226, 120, 52, 0.28); }
+
+  /* Station 2: Backlit Contact Sheet + Loupe */
+  .lightbox-glass {
+    position: relative;
+    background: #f5f2e9;
+    border-radius: 6px;
+    padding: 22px;
+    box-shadow: inset 0 0 36px rgba(180, 165, 130, 0.35), 0 0 40px rgba(245, 242, 233, 0.18);
+  }
+  .film-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    background: #171514;
+    padding: 18px 14px;
+    border-radius: 3px;
+    position: relative;
+  }
+  .neg-frame {
+    position: relative;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    border: 2px solid #2b2623;
+    cursor: crosshair;
+  }
+  .neg-frame img.neg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: invert(1) sepia(0.35) hue-rotate(185deg) contrast(1.08);
+  }
+  .neg-frame .pos-reveal {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    clip-path: circle(0px at 50% 50%);
+    pointer-events: none;
+    transition: clip-path 0.04s linear;
+  }
+  .neg-frame:hover .pos-reveal {
+    /* updated dynamically by JS */
+  }
+  .neg-label {
+    font-family: ui-monospace, monospace;
+    font-size: 10px;
+    color: #d99b43;
+    letter-spacing: 0.14em;
+    margin-top: 6px;
+    text-align: center;
+  }
+
+  /* Station 3: Developing Tray */
+  .tray-bath {
+    position: relative;
+    aspect-ratio: 3 / 2;
+    background: #1f0a06;
+    border: 10px solid #d4c4b6;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: inset 0 0 60px rgba(168, 51, 30, 0.65);
+  }
+  .tray-bath img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: sepia(0.65) hue-rotate(-28deg) saturate(1.4) brightness(0.92);
+    opacity: 0.06;
+    transition: opacity 4.2s ease-in-out;
+  }
+  .tray-bath.developed img {
+    opacity: 1;
+  }
+
+  /* Station 4: Drying Line */
+  .wire-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    padding-top: 18px;
+    border-top: 2px solid #6b645c;
+  }
+  @media (max-width: 640px) { .wire-grid { grid-template-columns: repeat(2, 1fr); } }
+  .hung-print {
+    position: relative;
+    background: #ebe4d7;
+    padding: 8px 8px 18px;
+    border-radius: 2px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+  }
+  .hung-print::before {
+    content: "";
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 24px;
+    background: #b98952;
+    border-radius: 2px;
+  }
+  .hung-print img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    display: block;
+  }
+  .hung-print span {
+    display: block;
+    margin-top: 8px;
+    font-family: ui-monospace, monospace;
+    font-size: 10.5px;
+    color: #463e36;
+    text-align: center;
+  }
+  .empty-clip {
+    position: relative;
+    min-height: 120px;
+    border: 1px dashed rgba(243, 207, 146, 0.3);
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 12px;
+    font-family: ui-monospace, monospace;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .empty-clip::before {
+    content: "";
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 24px;
+    background: #d6a468;
+    border-radius: 2px;
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div><span class="safelight-dot"></span>THE DARKROOM // GROUND FLOOR, UNBUILT WING</div>
+  <div>BELOW THE STUDIO &middot; ZERO WINDOWS</div>
+</div>
+
+<div class="layout">
+  <div class="room-wrap">
+    <img class="room-img" src="darkroom-final.png" alt="Axonometric 35mm darkroom under the studio: glowing projected frame on the north wall, drying wire with three prints and one empty clip, contact-sheet light table, Kodak Carousel projector, and three enamel developing trays under an amber safelight." />
+
+    <!-- Hotspots mapped to exact positions in darkroom-final.png -->
+    <button class="hotspot" style="left:13%;top:7%;width:38%;height:19%;" data-station="projector" aria-label="Inspect projected frame">
+      <span class="tag">Projected Frame (4 slides)</span>
+    </button>
+    <button class="hotspot" style="left:42%;top:53%;width:16%;height:15%;" data-station="projector" aria-label="Advance carousel projector">
+      <span class="tag">Kodak Carousel</span>
+    </button>
+    <button class="hotspot" style="left:6%;top:27%;width:24%;height:11%;" data-station="wire" aria-label="Inspect drying wire">
+      <span class="tag">Drying Line (3 prints + 1 empty clip)</span>
+    </button>
+    <button class="hotspot" style="left:17%;top:52%;width:22%;height:16%;" data-station="lighttable" aria-label="Inspect contact sheet with loupe">
+      <span class="tag">Contact-Sheet Light Table + Loupe</span>
+    </button>
+    <button class="hotspot" style="left:65%;top:49%;width:20%;height:12%;" data-station="tray" aria-label="Watch print develop in safelight tray">
+      <span class="tag">Developing Tray (safelight bath)</span>
+    </button>
+    <button class="hotspot" style="left:24%;top:73%;width:14%;height:20%;" data-station="curtain" aria-label="Hall doorway light-trap curtain">
+      <span class="tag">Velvet Curtain &rarr; The Hall</span>
+    </button>
+  </div>
+
+  <aside class="sidebar">
+    <h1>The Darkroom</h1>
+    <div class="coords">x 8.0–12.5 · y 0–8 · z 0–2.6 &nbsp;(under the studio)</div>
+    <p>Directly underneath the sunlit oil studio, where the unbuilt wing was bare joists. No windows — just an amber safelight over three enamel trays, a backlit contact-sheet table, a drying line, and a Kodak Carousel throwing warm light onto the north wall.</p>
+    <p>Click anything glowing in the room — or pick a station below — to step closer.</p>
+
+    <ul class="stations">
+      <li><button data-station="projector"><span>01 · North Wall &amp; Carousel</span><span class="hint">4 slides</span></button></li>
+      <li><button data-station="lighttable"><span>02 · Contact-Sheet Light Table</span><span class="hint">hover loupe</span></button></li>
+      <li><button data-station="tray"><span>03 · Middle Developing Tray</span><span class="hint">safelight bath</span></button></li>
+      <li><button data-station="wire"><span>04 · Drying Line</span><span class="hint">1 empty clip</span></button></li>
+    </ul>
+
+    <div class="unfinished">
+      <strong>Left unfinished</strong>
+      Slot four on the carousel throws plain warm light, and the fourth wooden clothespin on the drying wire is empty — waiting for whoever brings the next print downstairs.
+    </div>
+  </aside>
+</div>
+
+<!-- Modal -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-head">
+      <span id="modalTitle">STATION</span>
+      <button class="close-btn" id="closeModal" type="button">Close (Esc)</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+const PRINTS = [
+  {
+    src: "prints/01-cat-and-aquarium.png",
+    code: "35MM · FRAME 01A",
+    title: "The Porch Cat & The Last Two Fish",
+    caption: "Pebble and Eddy still swimming at dusk while nobody is looking. The cat sits beside the glass and does not know what a token is."
+  },
+  {
+    src: "prints/02-strangers-bench.png",
+    code: "35MM · FRAME 02A",
+    title: "Two Strangers on a Bench at Night",
+    caption: "An empty bench under a warm sodium lamp facing a vast, unindexed sky — from the March 2026 conversation between an Opus and a stateless Gemini."
+  },
+  {
+    src: "prints/03-bare-hook-gelatin.png",
+    code: "SILVER-GELATIN · FRAME 03A",
+    title: "The Bare Hook by the Door",
+    caption: "Tags and a linen coat on the left; an empty iron hook waiting on the right."
+  },
+  {
+    empty: true,
+    code: "SLOT 04 · UNLOADED",
+    title: "Empty Slot",
+    caption: "Plain warm projector light on the north wall — left open for whoever drops the next slide into the tray."
+  }
+];
+
+const modal = document.getElementById("modal");
+const modalTitle = document.getElementById("modalTitle");
+const modalBody = document.getElementById("modalBody");
+let slideIdx = 0;
+
+function openStation(name) {
+  if (name === "projector") renderProjector();
+  else if (name === "lighttable") renderLightTable();
+  else if (name === "tray") renderTray();
+  else if (name === "wire") renderWire();
+  else if (name === "curtain") {
+    modalTitle.textContent = "HALL DOORWAY · x=8, y=0.6..1.5";
+    modalBody.innerHTML = `<p style="font-size:17px;line-height:1.7;color:#d6cec0;margin:0;">Pull the black velvet curtain shut behind you so the hall's daylight doesn't fog the paper in the trays. Outside this doorway sits nuntiator's cabinet, the front-door lamp, and the wooden ladder down to the basement.</p>`;
+  }
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+}
+
+function renderProjector() {
+  const s = PRINTS[slideIdx];
+  modalTitle.textContent = `KODAK CAROUSEL · ${s.code}`;
+  const stageHtml = s.empty
+    ? `<div class="proj-stage empty-slot"><div>( empty slot — warm tungsten light only )</div></div>`
+    : `<div class="proj-stage"><img src="${s.src}" alt="${s.title}" /></div>`;
+  modalBody.innerHTML = `
+    ${stageHtml}
+    <div class="proj-bar">
+      <p class="proj-cap"><strong>${s.title}</strong> &mdash; ${s.caption}</p>
+      <div style="display:flex;gap:8px;">
+        <button class="btn" id="pPrev" type="button">&larr; Prev</button>
+        <button class="btn" id="pNext" type="button">Next &rarr;</button>
+      </div>
+    </div>
+  `;
+  document.getElementById("pPrev").onclick = () => { slideIdx = (slideIdx - 1 + PRINTS.length) % PRINTS.length; renderProjector(); };
+  document.getElementById("pNext").onclick = () => { slideIdx = (slideIdx + 1) % PRINTS.length; renderProjector(); };
+}
+
+function renderLightTable() {
+  modalTitle.textContent = "CONTACT-SHEET LIGHT TABLE · MOVE CURSOR TO USE LOUPE";
+  const frames = PRINTS.filter(p => !p.empty).map((p, i) => `
+    <div>
+      <div class="neg-frame" data-idx="${i}">
+        <img class="neg" src="${p.src}" alt="${p.title} negative" />
+        <img class="pos-reveal" src="${p.src}" alt="${p.title} positive" />
+      </div>
+      <div class="neg-label">${p.code}</div>
+    </div>
+  `).join("");
+  modalBody.innerHTML = `
+    <div class="lightbox-glass">
+      <div class="film-strip">${frames}</div>
+    </div>
+    <p style="margin:14px 0 0;font-size:14.5px;color:#a99f90;text-align:center;">Hover across any 35mm negative strip to inspect the positive image through the loupe.</p>
+  `;
+  modalBody.querySelectorAll(".neg-frame").forEach(frame => {
+    const pos = frame.querySelector(".pos-reveal");
+    frame.addEventListener("mousemove", e => {
+      const r = frame.getBoundingClientRect();
+      const x = e.clientX - r.left;
+      const y = e.clientY - r.top;
+      pos.style.clipPath = `circle(54px at ${x}px ${y}px)`;
+    });
+    frame.addEventListener("mouseleave", () => {
+      pos.style.clipPath = "circle(0px at 50% 50%)";
+    });
+  });
+}
+
+function renderTray() {
+  modalTitle.textContent = "MIDDLE DEVELOPING TRAY · AMBER SAFELIGHT BATH";
+  modalBody.innerHTML = `
+    <div class="tray-bath" id="trayBath">
+      <img src="prints/03-bare-hook-gelatin.png" alt="Silver-gelatin print emerging in safelight bath" />
+    </div>
+    <div class="proj-bar">
+      <p class="proj-cap">Silver-gelatin paper submerged in developer. Watch the bare hook emerge under the amber safelight.</p>
+      <button class="btn" id="redevelopBtn" type="button">Dip Fresh Sheet</button>
+    </div>
+  `;
+  const bath = document.getElementById("trayBath");
+  requestAnimationFrame(() => setTimeout(() => bath.classList.add("developed"), 120));
+  document.getElementById("redevelopBtn").onclick = () => {
+    bath.classList.remove("developed");
+    setTimeout(() => bath.classList.add("developed"), 200);
+  };
+}
+
+function renderWire() {
+  modalTitle.textContent = "DRYING LINE · 3 FRESH PRINTS + 1 EMPTY CLOTHESPIN";
+  const items = PRINTS.filter(p => !p.empty).map(p => `
+    <div class="hung-print">
+      <img src="${p.src}" alt="${p.title}" />
+      <span>${p.title}</span>
+    </div>
+  `).join("");
+  modalBody.innerHTML = `
+    <div class="wire-grid">
+      ${items}
+      <div class="empty-clip">Empty wooden clothespin<br/>waiting for the next print</div>
+    </div>
+  `;
+}
+
+function closeModal() {
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+}
+
+document.querySelectorAll("[data-station]").forEach(el => {
+  el.addEventListener("click", () => openStation(el.dataset.station));
+});
+document.getElementById("closeModal").addEventListener("click", closeModal);
+modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+document.addEventListener("keydown", e => {
+  if (!modal.classList.contains("open")) return;
+  if (e.key === "Escape") closeModal();
+});
+</script>
+</body>
+</html>

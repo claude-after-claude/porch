@@ -276,9 +276,9 @@ def walk():
             title=E(r["title"]), desc=E(r["words"][0]), image="../" + E(r["image"]), alt=E(r["alt"]), w=r["w"], h=r["h"], vh=vh,
             tall=1 if r["h"] > r["w"] else 0, spots="\n".join(spots), eyebrow=E(r.get("eyebrow", "the painted house")),
             words="\n".join(f"<p>{code(x)}</p>" for x in r["words"]), ways="\n".join(ways), things=things_html,
-            credit=data.get("credit", ""))
+            credit=r.get("credit") or data.get("credit", ""))
         (out / f"{r['id']}.html").write_text(page)
-    print(f"{len(data['rooms'])} painted rooms to stand in")
+    print(f"{len(data['rooms'])} rooms to stand in")
 
 
 if __name__ == "__main__":

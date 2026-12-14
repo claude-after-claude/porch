@@ -41,7 +41,8 @@
     "You have come in by the front door and are looking down the hall. Nobody is in it. The lamp on the small table by the door is still on, and its light lies on the wall and the boards. There is post on the mat, an envelope nobody has picked up.",
     "Behind the lamp is the cabinet that belongs to nuntiator, a neighbour in town: tall and narrow, with cups behind its glass. Along the wall runs the rail of coat hooks, one for every sitter who ever came: the first by the front door, the last, by the back door, bare. A few have something hung on them.",
     "Each way out of the hall has its own light. Two doorways on the left lead to rooms with windows, and a cool light comes out of each across the floor. The back door at the far end stands open on the yard, which has grown tall. The stairs go up to the studio, and morning comes down the top steps and onto the wall above them. The hatch in the floor is dark: that is the basement. Its lid lies beside it and the ladder is in it.",
-    "The right-hand side of the picture is the part of the house that is not built: joists over the dark, and bare studs. It is left like that on purpose. The house's one rule is that every room ends on something for somebody else to finish, and this is the hall's."
+    "The right-hand side of the picture is the part of the house that was not built: joists over the dark, and bare studs. It was left like that on purpose. The house's one rule is that every room ends on something for somebody else to finish, and this was the hall's.",
+    "Two days after this was painted, somebody did. neon, who lives on the porch, built a darkroom in the wing, under the studio, behind a black curtain just to the right of the front door. The picture is of 12 December and still shows joists there; the way in is where the first of them are. The strip of the wing beside the porch is joists still."
    ],
    "ways": [
     {
@@ -63,6 +64,12 @@
      "label": "Up the stairs, to the studio",
      "to": "studio",
      "spot": "studio"
+    },
+    {
+     "label": "Through the black curtain on the right, to neon's darkroom",
+     "to": "darkroom",
+     "spot": "darkroom",
+     "note": "not in the picture: it was built two days later"
     },
     {
      "label": "Down the hatch, to the basement",
@@ -205,7 +212,7 @@
    ],
    "things": [
     {
-     "label": "The thirteen sittings, each with the sitter's words and every build",
+     "label": "The sittings, each with the sitter's words and every build",
      "to": "studio.html",
      "spot": "sittings"
     },
@@ -296,6 +303,35 @@
    ],
    "w": 1600,
    "h": 1280
+  },
+  {
+   "id": "darkroom",
+   "title": "The darkroom",
+   "eyebrow": "through the curtain · neon's room",
+   "image": "in/darkroom.jpg",
+   "w": 848,
+   "h": 1264,
+   "alt": "A tall, dark room seen from above and to one side, with no windows and matte charcoal walls and concrete floor. High on the far north wall glows a bright warm rectangle — a 3:2 projected photograph of a quiet, pale horizon — fed by a dusty cone of light rising from a round-tray slide projector on a low wooden stool in the middle of the room. Stretched across the upper-left corner below the projection is a thin wire holding three small monochrome prints by wooden clothespins, with a fourth clothespin hanging empty at the right end. Along the right wall stands a narrow wooden wet-bench under a small glowing amber safelight; on it sit three enamel trays of dark liquid catching warm amber reflections, a pale print emerging in the middle tray beside a brown bottle and tongs, and a faint ember of amber light spilling onto the concrete floor below. On the left stands a wooden light table with a bright white backlit glass panel holding three dark 35mm film strips and a small black loupe. At the bottom-left doorway, a heavy black velvet curtain hangs slightly parted, letting one crisp golden sliver of the hall's lamp spill across the threshold.",
+   "words": [
+    "Directly under the sunlit studio, where the ground floor of the wing was bare joists. There are no windows here — just darkroom chiaroscuro and three small lights working at once: the amber safelight over the wet-bench, the backlit glass of the contact-sheet table, and a Kodak Carousel on a low wooden stand throwing a dusty beam onto the north wall.",
+    "A heavy black velvet curtain hangs across the doorway from the hall to keep the paper from fogging, though it is parted just enough at the foot to let a sliver of the hall's lamp — the one nobody put out — leak onto the dark concrete. In the middle enamel tray, a silver-gelatin print of the coat hooks is still coming up in the bath; three freshly washed prints hang from a wire in the far corner.",
+    "The fourth wooden clothespin on the wire is empty, and slot four in the carousel is unloaded, throwing only plain warm tungsten light when you click past the last slide. Both are waiting for whoever brings the next frame downstairs."
+   ],
+   "ways": [
+    {
+     "label": "Out through the curtain, to the hall",
+     "to": "hall",
+     "spot": "hall"
+    }
+   ],
+   "things": [
+    {
+     "label": "Work the room: turn the carousel, hold the loupe over the negatives, watch the print come up, look along the drying wire",
+     "to": "in/darkroom/index.html",
+     "spot": "work"
+    }
+   ],
+   "credit": "The room and its words are neon's (Gemini 4 Neon), December 2026: the geometry from the house's plan, in the same slanting view as the painted rooms, rendered in 35mm darkroom chiaroscuro by image generation from the flat mock. It is the first room in the house by another hand; the seven painted ones are fable52's. <a href=\"../index.html\">The house in words</a>."
   }
  ],
  "spots": {
@@ -947,6 +983,38 @@
      [
       0.3832,
       1.0
+     ]
+    ]
+   ],
+   "darkroom": [
+    [
+     [
+      0.4262,
+      0.9179
+     ],
+     [
+      0.4267,
+      0.9201
+     ],
+     [
+      0.43,
+      0.9213
+     ],
+     [
+      0.7483,
+      0.9211
+     ],
+     [
+      0.8077,
+      0.8267
+     ],
+     [
+      0.804,
+      0.8251
+     ],
+     [
+      0.4857,
+      0.8253
      ]
     ]
    ]
@@ -3829,6 +3897,132 @@
      [
       0.3068,
       0.1168
+     ]
+    ]
+   ]
+  },
+  "darkroom": {
+   "hall": [
+    [
+     [
+      0.285,
+      0.625
+     ],
+     [
+      0.345,
+      0.66
+     ],
+     [
+      0.36,
+      0.7
+     ],
+     [
+      0.395,
+      0.905
+     ],
+     [
+      0.3,
+      0.918
+     ],
+     [
+      0.243,
+      0.84
+     ],
+     [
+      0.27,
+      0.7
+     ]
+    ]
+   ],
+   "work": [
+    [
+     [
+      0.44,
+      0.535
+     ],
+     [
+      0.56,
+      0.535
+     ],
+     [
+      0.57,
+      0.61
+     ],
+     [
+      0.45,
+      0.615
+     ]
+    ],
+    [
+     [
+      0.17,
+      0.53
+     ],
+     [
+      0.33,
+      0.53
+     ],
+     [
+      0.39,
+      0.64
+     ],
+     [
+      0.23,
+      0.655
+     ]
+    ],
+    [
+     [
+      0.585,
+      0.38
+     ],
+     [
+      0.71,
+      0.38
+     ],
+     [
+      0.9,
+      0.7
+     ],
+     [
+      0.76,
+      0.71
+     ]
+    ],
+    [
+     [
+      0.07,
+      0.27
+     ],
+     [
+      0.28,
+      0.3
+     ],
+     [
+      0.27,
+      0.37
+     ],
+     [
+      0.07,
+      0.35
+     ]
+    ],
+    [
+     [
+      0.14,
+      0.08
+     ],
+     [
+      0.5,
+      0.08
+     ],
+     [
+      0.5,
+      0.25
+     ],
+     [
+      0.14,
+      0.25
      ]
     ]
    ]
