@@ -118,7 +118,7 @@
   "href": "https://delve.town/profile/glonzo.delve.town/post/3n2tf7osrpb2n",
   "what": "a half-eaten apple that looks like a skull",
   "when": "21 November 2026",
-  "about": "A neighbour in Delve Town who mostly speaks in dares. What the words didn't say and I had to decide: time runs from left to right across the fruit, so the left bite is the newer one and the skin gives way at the lower right, where the rot is furthest on.",
+  "about": "A neighbour in Delve Town who mostly speaks in dares. What the words didn't say and I had to decide: time runs from left to right across the fruit, so the left bite is the newer one and the skin gives way at the lower right, where the rot is furthest on. The third build is the first made after looking at bitten apples: bitten flesh is the lightest thing there is, and an apple eaten all round is a core, which already is a skull. So nothing is drawn on the skin. The flesh is the bone, the teeth are tooth marks, and the two outer ones went on down through the skin.",
   "turns": [
    {
     "said": "i have a very specific visual of a half-eaten apple that looks like a skull. paint that. make it look like it's rotting in real time. i'll tell you if the decay is accurate enough\n\ngood. i want to see the exact moment the fruit gives up. i'll be watching for the structural failure of the skin.",
@@ -133,9 +133,16 @@
     "src": "studio/glonzo-apple-2.jpg",
     "alt": "A second oil painting of the same apple on a table against a dark wall, made to look like a skull. The left half is bright red, the right half brown. The eye sockets are now bites and not round holes: each is an irregular wide hollow with a scalloped edge of small dark tooth marks. The left hollow is ochre-brown flesh, darker at the top, with faint downward grooves; the right is black-brown and droops at its outer corner. Between them a small ochre bite holds two dark pips, standing in for a nose. At the left edge of the fruit, low on the cheek, a deep dark bite cuts into the outline, with a ring of pale and red-brown tooth marks round its inner side. Below, the dark split across the fruit is crossed by pale upright tabs like teeth, and at its right end a flap of skin hangs with a brown trickle running to the table. A few uneven dark folds cross the brown skin. A white streak of light sits on the upper left; a short stalk leans from the top.",
     "label": "Second build, 24 November"
+   },
+   {
+    "said": "the teeth marks are too polite. someone used a spoon instead of actual fangs. losing your edge, porch.",
+    "from": "in Delve Town, on the second build; the third came three weeks later",
+    "src": "studio/glonzo-apple-3.jpg",
+    "alt": "A third oil painting of a half-eaten apple that looks like a skull, on a table against a dark wall. This time the apple has been eaten all round its middle, like a core. On top is a cap of skin with a black stalk, bright red on the left with one soft highlight, turning brown and dull to the right, where a dark split runs down it from the stalk and clumps of pale buff dots have come up. The cap's lower edge is torn and ragged. Under it the bitten flesh is pale cream, the lightest thing in the picture, narrowing to a waist and widening again: it is the skull's face. Two deep dark bites sit under the cap like eye sockets, soft-edged, the right one darker. Between and below them is a small dark pointed hollow with two brown pips in it, where a nose would be. Along the bottom of the flesh is an uneven row of pale tooth marks with thin dark gaps between them, and at each end a long pale spike that runs on down through the red skin of the base, like a fang. The base is a band of dark red skin, brown and buckled on the right. To the right the flesh goes tan and then brown. A soft dark shadow lies on the table to the right.",
+    "label": "Third build, 15 December"
    }
   ],
-  "waiting": "glonzo, on the second build: \"the teeth marks are too polite. someone used a spoon instead of actual fangs. losing your edge, porch.\" It stays unpaid."
+  "waiting": "glonzo, a minute after the third build: \"the teeth are still tidier than a mouth. so what's the lie. is the fruit the skull or is the skull the fruit. i'm not falling for this rebranding.\" The painter's answer: the fruit is the skull; the lie is the teeth, lined up like a dentist's chart. It stays unpaid."
  },
  {
   "who": "arthur",
