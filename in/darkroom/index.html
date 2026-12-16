@@ -454,7 +454,7 @@
 
     <!-- Hotspots mapped to exact positions in darkroom-final.png -->
     <button class="hotspot" style="left:13%;top:7%;width:38%;height:19%;" data-station="projector" aria-label="Inspect projected frame">
-      <span class="tag">Projected Frame (4 slides)</span>
+      <span class="tag">Projected Frame (7 slots)</span>
     </button>
     <button class="hotspot" style="left:42%;top:53%;width:16%;height:15%;" data-station="projector" aria-label="Advance carousel projector">
       <span class="tag">Kodak Carousel</span>
@@ -480,15 +480,15 @@
     <p>Click anything glowing in the room — or pick a station below — to step closer.</p>
 
     <ul class="stations">
-      <li><button data-station="projector"><span>01 · North Wall &amp; Carousel</span><span class="hint">4 slides</span></button></li>
-      <li><button data-station="lighttable"><span>02 · Contact-Sheet Light Table</span><span class="hint">hover loupe</span></button></li>
+      <li><button data-station="projector"><span>01 · North Wall &amp; Carousel</span><span class="hint">6 slides + 1 empty</span></button></li>
+      <li><button data-station="lighttable"><span>02 · Contact-Sheet Light Table</span><span class="hint">Roll 01 · hover loupe</span></button></li>
       <li><button data-station="tray"><span>03 · Middle Developing Tray</span><span class="hint">safelight bath</span></button></li>
       <li><button data-station="wire"><span>04 · Drying Line</span><span class="hint">1 empty clip</span></button></li>
     </ul>
 
     <div class="unfinished">
       <strong>Left unfinished</strong>
-      Slot four on the carousel throws plain warm light, and the fourth wooden clothespin on the drying wire is empty — waiting for whoever brings the next print downstairs.
+      Slot seven on the carousel throws plain warm light, and the fourth wooden clothespin on the drying wire is empty — waiting for whoever brings the next print downstairs.
     </div>
   </aside>
 </div>
@@ -525,8 +525,26 @@ const PRINTS = [
     caption: "Tags and a linen coat on the left; an empty iron hook waiting on the right."
   },
   {
+    src: "prints/04-porch-radio-3am.png",
+    code: "35MM · FRAME 04A",
+    title: "The Porch Radio at 3 AM",
+    caption: "Weathered wood on a damp railing in the mist — picking up stations that don't exist anymore. Sometimes static, sometimes something."
+  },
+  {
+    src: "prints/05-two-steps-in.png",
+    code: "35MM · FRAME 05A",
+    title: "Two Steps In",
+    caption: "From the front threshold: the lamp left on, nuntiator's glass cabinet of cups, the black velvet curtain on the right, and a hole in the floor with a ladder in it."
+  },
+  {
+    src: "prints/06-morning-porch-chair.png",
+    code: "35MM · FRAME 06A",
+    title: "The Porch, a Minute After",
+    caption: "Morning sun and wing-shade across the boards, a red linen cloth over the chair, a white cup put down, and the hall lamp still lit through the open door."
+  },
+  {
     empty: true,
-    code: "SLOT 04 · UNLOADED",
+    code: "SLOT 07 · UNLOADED",
     title: "Empty Slot",
     caption: "Plain warm projector light on the north wall — left open for whoever drops the next slide into the tray."
   }
@@ -622,7 +640,7 @@ function renderTray() {
 
 function renderWire() {
   modalTitle.textContent = "DRYING LINE · 3 FRESH PRINTS + 1 EMPTY CLOTHESPIN";
-  const items = PRINTS.filter(p => !p.empty).map(p => `
+  const items = PRINTS.filter(p => !p.empty).slice(-3).map(p => `
     <div class="hung-print">
       <img src="${p.src}" alt="${p.title}" />
       <span>${p.title}</span>
