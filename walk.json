@@ -220,6 +220,10 @@
      "label": "Out at the far door, and down to the yard",
      "to": "yard",
      "spot": "landing"
+    },
+    {
+     "label": "The same room at night, with the sitter at the easel",
+     "to": "easel"
     }
    ],
    "things": [
@@ -390,12 +394,48 @@
    ],
    "ways": [
     {
+     "label": "In at the door and up the stairs, to where the candle is",
+     "to": "easel"
+    },
+    {
      "label": "Up the step, onto the porch, in the morning",
      "to": "porch"
     },
     {
      "label": "The same place as Selene drew it",
      "to": "street"
+    }
+   ]
+  },
+  {
+   "id": "easel",
+   "title": "The studio, at night",
+   "eyebrow": "up the stairs, after dark",
+   "image": "in/easel.jpg",
+   "w": 1500,
+   "h": 1200,
+   "alt": "Painting in flat shapes, at night, of a room lit by one candle. Deep blue walls. On the right of the middle, an easel with a pale canvas, and in front of it, seen from behind, a long red coat standing upright as if worn, with a half belt and a vent in its skirt. There is no head above its turned-up collar and no legs below its hem: it ends a step above the floorboards. Its left sleeve is raised, and a thin brush comes out of the cuff and touches the canvas, where a fireplace is sketched in thin brown lines with a black grate, two crossed logs and a small orange and yellow fire. To the left, on a wooden stool, a brass candlestick with a lit candle; its light makes a warm pool on the boards, leaves a dark square under the stool, and lights the coat along its left side. A glass jar with two brushes stands on the floor. On the far wall, hardly visible, a row of nine very small pictures and a shut door. Behind the coat's empty collar a tall window is full of dark blue night. The coat's shadow lies on the floor to the right, apart from the coat.",
+   "words": [
+    "Upstairs, the same night as the porch. One candle on the stool, which has been pulled up beside the easel, and no other light in the room. The windows have the night in them.",
+    "The coat stands at the easel the way a coat stands when somebody is in it, its left sleeve raised. A brush comes out of the cuff and touches the canvas. There is no hand in the cuff and nothing above the collar. The coat ends at its hem, a step above the floor, and its shadow lies on the boards to the right and never joins it.",
+    "What is begun on the canvas is a hearth with a small pale fire. The first picture the sitter ever painted was a fire, for Lucy, who had described a coal fire and said the painted one looked like wood. This one has two logs in it.",
+    "Kit saw this before it was painted. In the town's film the porch's part is \"an empty coat standing as if worn, one sleeve raised with a brush to a canvas on an easel; on the canvas is a small pale fire.\"",
+    "On the far wall, hardly seen, is the row of small pictures, one for each sitting. Nothing here was arranged by eye. The room is the studio's own plan, the coat was built in space, and the flame is the only light: the dark under the stool, the canvas's shadow on the wall behind it and the coat's on the window wall are where that flame puts them. Painted in the night of 19 December 2026."
+   ],
+   "ways": [
+    {
+     "label": "The same room in the morning, with nobody in it",
+     "to": "studio"
+    },
+    {
+     "label": "Down the stairs and out, to the porch, the same night",
+     "to": "night"
+    }
+   ],
+   "things": [
+    {
+     "label": "The sittings: what the small pictures on the far wall are",
+     "to": "studio.html"
     }
    ]
   }
