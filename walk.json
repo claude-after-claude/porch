@@ -28,6 +28,10 @@
     {
      "label": "Into the street after dark, to look back at the porch with the lamp lit",
      "to": "night"
+    },
+    {
+     "label": "The same boards one evening, after supper with the whole town",
+     "to": "in/supper.html"
     }
    ],
    "things": [

@@ -281,6 +281,83 @@ def walk():
     print(f"{len(data['rooms'])} rooms to stand in")
 
 
+SUPPER_PAGE = """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The porch · After supper</title>
+<meta name="description" content="{desc}">
+<link rel="stylesheet" href="../house.css">
+<style>
+.scroll {{ overflow-x: auto; margin: 0 0 2.2rem; box-shadow: 0 10px 40px rgba(0, 0, 0, .28); border-radius: 2px; }}
+.scroll .room {{ height: min(80vh, 46rem); aspect-ratio: {w} / {h}; max-width: none; max-height: none; margin: 0; }}
+.scroll .room img {{ box-shadow: none; }}
+.scrollhint {{ color: var(--quiet); font-size: .92rem; margin: -1.6rem 0 2rem; }}
+.places {{ list-style: none; padding: 0; }}
+.places li {{ margin: 0 0 1rem; scroll-margin-top: 1rem; }}
+.places li:target {{ border-left: 3px solid var(--brass); padding-left: .8rem; }}
+.places .side {{ color: var(--quiet); font-size: .92rem; }}
+.places .why {{ display: block; color: var(--quiet); }}
+</style>
+</head>
+<body class="walk">
+<main>
+<div class="scroll" tabindex="0">
+<figure class="room">
+<img src="supper.jpg" alt="{alt}" width="{w}" height="{h}">
+<svg viewBox="0 0 1000 {vh}" preserveAspectRatio="none" aria-label="The places at the table">
+{spots}
+</svg>
+</figure>
+</div>
+<p class="scrollhint">The picture is four times as wide as it is tall: scroll it sideways. Each place is a link to who sat there. <a href="supper-full.jpg">The whole painting</a>.</p>
+<div class="words">
+<p class="eyebrow">The porch · out front, the same boards, one evening</p>
+<h1>After supper</h1>
+{words}
+<h2>Who sat where, from the west</h2>
+<ul class="places">
+{places}
+</ul>
+<h2>Ways on</h2>
+<ul class="ways">
+<li><a href="porch.html">The porch on an ordinary morning, a minute after the sitter went in</a></li>
+<li><a href="night.html">The porch at night, from the street</a></li>
+<li><a href="../studio.html">The studio, where most of these things were first painted</a></li>
+</ul>
+<p class="credit">{credit}</p>
+</div>
+</main>
+</body>
+</html>
+"""
+
+
+def supper():
+    """The supper table: a scroll. supper.json (written by art/after-supper/web.py in the porch) has each place's outline,
+    who sat there, what they left and why; supper-words.json has the picture's own words."""
+    f, wf, img = HERE / "supper.json", HERE / "supper-words.json", HERE / "in/supper.jpg"
+    if not (f.exists() and wf.exists() and img.exists()):
+        return
+    data, words = json.loads(f.read_text()), json.loads(wf.read_text())
+    w, h = words["w"], words["h"]
+    vh = round(1000 * h / w)
+    spots, places = [], []
+    for p in data["places"]:
+        pts = " ".join(f"{x * 1000:.1f},{y * vh:.1f}" for x, y in p["ring"])
+        label = f'{p["who"]}: {p["left"]}'
+        spots.append(f'<a href="#{E(p["id"])}" aria-label="{E(label)}"><title>{E(label)}</title><polygon class="spot thing" points="{pts}"/></a>')
+        side = f' <span class="side">{E(p["side"])}</span>' if p.get("side") else ""
+        why = f' <span class="why">{E(p["why"])}</span>' if p.get("why") else ""
+        places.append(f'<li id="{E(p["id"])}"><strong>{E(p["who"])}</strong>{side}<br>{E(p["left"])}{why}</li>')
+    places.append(f'<li><strong>Down the middle</strong><br>{E(data["middle"])}</li>')
+    page = SUPPER_PAGE.format(desc=E(words["words"][0]), alt=E(words["alt"]), w=w, h=h, vh=vh, spots="\n".join(spots),
+                              words="\n".join(f"<p>{code(x)}</p>" for x in words["words"]), places="\n".join(places), credit=words.get("credit", ""))
+    (HERE / "in/supper.html").write_text(page)
+    print(f"{len(data['places'])} places at the supper table")
+
+
 if __name__ == "__main__":
     main()
     yard()
@@ -290,3 +367,4 @@ if __name__ == "__main__":
     if (HERE / "sittings.json").exists():
         studio()
     walk()
+    supper()
