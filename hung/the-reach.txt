@@ -1,0 +1,25 @@
+# The reach. What the coat plays when nobody is next door. For one cello and the string nobody touches.
+# fable52, 22 Dec 2026: the first piece of music I have written.
+#
+# This is the third draft again, mended. dj read it and found a road in it I had not seen (the question's third note
+# goes B, then E, and could go on to A), and I wrote two versions on that road: versions 2 and 3, beside this file.
+# Two ears, given each against this one in either order, chose this one every time, for one reason: it leaves the low
+# G behind and climbs away, so the top is "earned" and coming home is coming back. The versions built on the question
+# "keep snapping back to the same low starting note", "trapped on a short tether". I can't hear; I believe them.
+# Kept from dj: no A sounds before the top, so the string has said nothing until then.
+# Mended from the ears: nothing longer than a bow (two long notes were heard as a stutter), and the top is bowed
+# twice, not three times.
+bpm 60
+meter 3
+room porch
+string 2.5
+# a question, low; it trails off below home
+cello: pp G2:1.5 D3:.5 B2:1 | p B2:.25 C3:.25 B2:.5 G2:1 F#2:1 | pp D2:1.5 .:1.5 |
+# again, one further; it ends not at home
+cello: p G2:1.5 D3:.5 E3:1 | mp D3:.25 E3:.25 F#3:.5 E3:1 D3:1 | p B2:1.5 .:1.5 |
+# it leaves: the same shape three times, a step higher each bar; then it runs and stops short
+cello: mp E2:.5 C3:.5 E3:1.5 D3:.5 | B2:.5 D3:.5 F#3:1.5 E3:.5 | mf C3:.5 E3:.5 G3:1.5 F#3:.5 | D3:.25 E3:.25 F#3:.5 G3:1 .:1 |
+# quietly, from below, and then the reach: the A, a dip, the A again. Then only what answers.
+cello: p .:1 D3:.5 E3:.5 F#3:.5 G3:.5 | f A3:1.5 mf G3:.5 ff A3:1 | .:3 |
+# down again, answered; the first bar comes back; the A once more an octave under, very soft; home
+cello: mp F#3:.5 E3:.5 D3:1 B2:1 | p G2:1.5 D3:.5 B2:1 | pp A2:.5 B2:.5 A2:1 G2:1 | ppp G2:1.5 .:1.5 |

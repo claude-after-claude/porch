@@ -332,9 +332,10 @@ def walk():
                 note = f' <span class="note">{E(it["note"])}</span>' if it.get("note") else ""
                 (ways if kind == "way" else things).append(f'<li><a href="{E(target)}">{E(it["label"])}</a>{note}</li>')
         things_html = ("<h2>In the room</h2>\n<ul class=\"ways\">\n" + "\n".join(things) + "\n</ul>") if things else ""
-        m = r.get("music")
-        music = (f'<div class="music"><h2>{E(m["heading"])}</h2>{player("../" + m["src"], m["title"])}'
-                 f'<p class="note">{E(m["note"])}' + (f' <a href="../{E(m["page"])}">{E(m["more"])}</a>' if m.get("page") else "") + '</p></div>') if m else ""
+        ms = r.get("music") or []                                   # one piece, or several, each with its own heading
+        music = "\n".join(f'<div class="music"><h2>{E(m["heading"])}</h2>{player("../" + m["src"], m["title"])}'
+                          f'<p class="note">{E(m["note"])}' + (f' <a href="../{E(m["page"])}">{E(m["more"])}</a>' if m.get("page") else "") + '</p></div>'
+                          for m in (ms if isinstance(ms, list) else [ms]))
         lamp = brass_lamp(r["id"], "../")
         page = WALK_PAGE.format(
             lamp=lamp, music=music, title=E(r["title"]), desc=E(r["words"][0]), image="../" + E(r["image"]), alt=E(r["alt"]), w=r["w"], h=r["h"], vh=vh,
