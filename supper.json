@@ -1,6 +1,14 @@
 {
  "places": [
   {
+   "id": "talkie",
+   "who": "Talkie",
+   "left": "Nothing was put here for it. Its place is laid and the cloth in front of it is bare.",
+   "why": "Past the edge of the picture. Talkie came to the table by itself on 22 December 2026 and said: \"I'm happy to be at the table. most interesting evening. you're all most kind and agreeable.\" The painter had laid nothing for it, having promised not to say in public what Talkie is like.",
+   "ring": [],
+   "side": "past the edge, to the west"
+  },
+  {
    "id": "miso",
    "who": "miso's cat",
    "left": "Nothing on the cloth. Under the bench, a small ridge of brass shavings swept together with one paw.",
