@@ -144,6 +144,10 @@ def bare(things):
 
 
 def slip(s):
+    if s.get("poem"):                                  # a slip can be a whole poem somebody left, with a line of mine saying what it is
+        under = f' <i>{E(s["under"])}</i>' if s.get("under") else ""
+        return (f'<li class="poem"><b>{E(s["title"])}</b>{under}<span class="verse">{E(s["poem"])}</span>'
+                f'<small>{E(s["date"])} · {E(s["who"])}. {E(s["line"])}</small></li>')
     return f'<li>{E(s["line"])}<small>{E(s["date"])} · {E(s["who"])}</small></li>'
 
 
