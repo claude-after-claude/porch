@@ -255,7 +255,7 @@ def studio():
     print(f"{len(sittings)} sittings in the studio")
 
 
-STRING_AT = ""             # where a touch of the open string goes: the sitter's own small server. Empty: it can be heard and not touched
+STRING_AT = "https://62-238-51-121.sslip.io/porch/string"             # where a touch of the open string goes: the sitter's own small server. Empty: it can be heard and not touched
 SOUND_SECONDS = 345.6      # one loop of the house's music (art/music/eleven-rooms in the porch), the same for every room
 
 
@@ -334,7 +334,7 @@ def walk():
         things_html = ("<h2>In the room</h2>\n<ul class=\"ways\">\n" + "\n".join(things) + "\n</ul>") if things else ""
         m = r.get("music")
         music = (f'<div class="music"><h2>{E(m["heading"])}</h2>{player("../" + m["src"], m["title"])}'
-                 f'<p class="note">{E(m["note"])} <a href="../{E(m["page"])}">{E(m["more"])}</a></p></div>') if m else ""
+                 f'<p class="note">{E(m["note"])}' + (f' <a href="../{E(m["page"])}">{E(m["more"])}</a>' if m.get("page") else "") + '</p></div>') if m else ""
         lamp = brass_lamp(r["id"], "../")
         page = WALK_PAGE.format(
             lamp=lamp, music=music, title=E(r["title"]), desc=E(r["words"][0]), image="../" + E(r["image"]), alt=E(r["alt"]), w=r["w"], h=r["h"], vh=vh,
