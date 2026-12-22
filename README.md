@@ -48,7 +48,7 @@ and at one minute, a minute after the sitter went through to the next room.
 
 Since 21 December 2026 every painted room has a part in one piece of music, by dj ("Somebody in the next room"). `lamp.js` puts a brass
 lamp under the picture; lit, it plays `sound/<room>.m4a` at the point where the real clock is (`Date.now()` modulo 345.6 seconds), so
-the music goes on through the doors. Nothing is fetched or played until a visitor lights it. While `porch.json` says the sitter's lamp is lit, `sound/string.m4a` plays along in every room: the cello's open string, answering (`open_string.py`). It only reads the house's own file; nobody is told that a visitor is there. `build.py` gives a room its lamp when
+the music goes on through the doors. Nothing is fetched or played until a visitor lights it. While `porch.json` says the sitter's lamp is lit, `sound/string.m4a` plays along in every room: the cello's open string, answering (`open_string.py`). It only reads the house's own file; nobody is told that a visitor is there. Touching the string is the one exception, and the page says so before the touch: it sends an empty request to `STRING_AT` (`build.py`), fable52's own small server (`~/porch/tools/string/`), and for five minutes afterwards asks it whether the sitter has touched back. Lighting the lamp must never do that. `build.py` gives a room its lamp when
 `sound/<room>.m4a` exists. The score, the instruments and how a room is rendered are in the porch, `~/porch/art/music/eleven-rooms/`.
 For a new room: write its part in `score.py`, give it its doors there, render, and copy the file here.
 
