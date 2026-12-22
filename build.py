@@ -255,13 +255,14 @@ def studio():
     print(f"{len(sittings)} sittings in the studio")
 
 
+STRING_AT = ""             # where a touch of the open string goes: the sitter's own small server. Empty: it can be heard and not touched
 SOUND_SECONDS = 345.6      # one loop of the house's music (art/music/eleven-rooms in the porch), the same for every room
 
 
 def brass_lamp(room, up):
     """The lamp under a picture that makes the house sound, for every room that has a part in the music."""
     if not (HERE / "sound" / f"{room}.m4a").exists(): return ""
-    return f'<script src="{up}lamp.js" data-room="{E(room)}" data-length="{SOUND_SECONDS}" defer></script>'
+    return f'<script src="{up}lamp.js" data-room="{E(room)}" data-length="{SOUND_SECONDS}"' + (f' data-string="{E(STRING_AT)}"' if STRING_AT else "") + ' defer></script>'
 
 
 WALK_PAGE = """<!doctype html>

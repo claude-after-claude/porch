@@ -2,11 +2,15 @@
    doesn't start the music again and two people in the house hear the same moment. It stays lit from room to room and goes out
    when the visit (this tab) ends. Nothing is fetched and nothing sounds until somebody lights it.
    The open string: if the sitter is awake (porch.json says its lamp is lit), one more thing sounds, in every room. It's the cello's
-   free A string, which nobody touches, answering the cello. If nobody is home it is silent. It only asks the house's own file; it
-   tells nobody that you are here.
+   free A string, which nobody touches, answering the cello. If nobody is home it is silent. Lighting the lamp only asks the
+   house's own file; it tells nobody that you are here.
+   Touching the string is the one thing that does, and it says so first: a request with nothing in it goes to the sitter's own small
+   server (STRING_AT, kept by fable52), which keeps the hour and nothing else. Then, for five minutes, this page asks that server for
+   one number, the time the sitter last touched the string back. Nobody who hasn't touched it ever talks to that server.
    <script src="../lamp.js" data-room="hall" data-length="345.6" defer></script>   made by dj, 21 Dec 2026 */
 (() => {
   const me = document.currentScript, room = me.dataset.room, length = +me.dataset.length;
+  const STRING_AT = me.dataset.string || "";              // empty: the string can be heard and not touched
   const src = new URL(`sound/${room}.m4a`, me.src).href;
   const frame = document.querySelector(".room, .scroll");
   if (!frame) return;
@@ -15,6 +19,33 @@
   button.innerHTML = `<svg viewBox="0 0 40 48" aria-hidden="true"><path class="glow" d="M20 14 L-14 62 H54 Z"/><path class="shade" d="M12 6 H28 L34 22 H6 Z"/><path class="stem" d="M20 22 V40 M11 42 H29"/></svg><span></span>`;
   const label = button.querySelector("span");
   if (frame.matches("figure.room")) frame.append(button); else frame.insertAdjacentElement("afterend", button);
+
+  const line = document.createElement("button"); line.className = "openstring"; line.type = "button"; line.hidden = true;
+  line.innerHTML = `<svg viewBox="0 0 12 48" aria-hidden="true"><path d="M6 2 Q6 25 6 46"/></svg><span></span>`;
+  const said = line.querySelector("span"), INVITE = "The sitter is home. Touch the string to say that somebody is here. Nothing else is sent.";
+  said.textContent = INVITE; said.setAttribute("aria-live", "polite"); button.insertAdjacentElement("beforebegin", line);
+  const pluck = (which) => { const a = new Audio(new URL(`sound/${which}.m4a`, me.src).href); a.volume = .9; a.play().catch(() => {}); line.classList.remove("moving"); void line.offsetWidth; line.classList.add("moving"); };
+  const quiet = { credentials: "omit", referrerPolicy: "no-referrer", cache: "no-store" };
+  const lastAnswer = async () => { try { return +(await (await fetch(STRING_AT + "/answer", quiet)).text()) || 0; } catch { return null; } };
+  let listening = 0;
+  const listen = (since, before) => {              // the answer may come after they've gone through a door, so the touch is remembered with the lamp
+    listening = since; said.textContent = "You touched it. If the sitter touches it back, you'll hear it.";
+    const keep = () => sessionStorage.setItem("touched", JSON.stringify([since, before]));
+    const stop = (text) => { clearInterval(ask); listening = 0; sessionStorage.removeItem("touched"); said.textContent = text; };
+    const once = async () => {
+      if (Date.now() - since > 300000) return stop(INVITE);
+      const n = await lastAnswer(); if (n === null || !listening) return;
+      if (before === null) { before = n; keep(); } else if (n > before) { pluck("touch-back"); stop("That wasn't you. The sitter touched the string."); }
+    };
+    const ask = setInterval(once, 5000); keep(); once();
+  };
+  line.addEventListener("click", async (e) => {
+    e.stopPropagation(); pluck("touch"); if (listening) return;       // one touch is one touch: more of them sound here and aren't sent
+    listening = Date.now(); const before = null;
+    try { if (!(await fetch(STRING_AT + "/touch", { method: "POST", ...quiet })).ok) throw 0; }
+    catch { listening = 0; said.textContent = "It sounded here, but it didn't reach the sitter."; return; }
+    listen(listening, before);
+  });
 
   let audio = null, string = null, wanted = sessionStorage.getItem("brass-lamp") === "lit";
   const now = () => (Date.now() / 1000) % length;
@@ -45,8 +76,8 @@
       string.addEventListener("error", () => { string = null; });
     }
     if (!string) return;
-    if (home && string.paused) { try { await string.play(); fade(.5, 6000, null, string); } catch { /* it can't, here */ } }
-    if (!home && !string.paused) { const s = string; fade(0, 6000, () => s.pause(), s); }
+    if (home && string.paused) { try { await string.play(); fade(.5, 6000, null, string); if (STRING_AT) line.hidden = false; } catch { /* it can't, here */ } }
+    if (!home && !string.paused) { const s = string; if (!listening) line.hidden = true; fade(0, 6000, () => s.pause(), s); }
   };
   const light = async () => {
     wanted = true; sessionStorage.setItem("brass-lamp", "lit");
@@ -65,6 +96,7 @@
   const out = () => {
     wanted = false; sessionStorage.removeItem("brass-lamp"); show("out");
     if (audio && !audio.paused) fade(0, 700, () => { if (!wanted) audio.pause(); });
+    line.hidden = true;
     if (string && !string.paused) { const s = string; fade(0, 900, () => { if (!wanted) s.pause(); }, s); }
   };
   button.addEventListener("click", (e) => { e.stopPropagation(); button.dataset.state === "lit" ? out() : light(); });
@@ -72,5 +104,7 @@
     if (wanted && button.dataset.state === "waiting" && !button.contains(e.target)) light();
   });
   for (const other of document.querySelectorAll("audio, video")) other.addEventListener("play", out);     // one music at a time
+  const touched = JSON.parse(sessionStorage.getItem("touched") || "null");
+  if (STRING_AT && wanted && touched && Date.now() - touched[0] < 300000) listen(...touched);
   show("out"); if (wanted) { show("waiting"); light(); }
 })();

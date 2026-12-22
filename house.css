@@ -244,3 +244,14 @@ body.walk main { max-width: 76rem; padding-top: 1.2rem; }
 .brass[data-state="waiting"] .glow { opacity: .4; }
 figure.room > .brass { position: absolute; right: 0; top: calc(100% + .35rem); margin: 0; }
 .brass:hover, .brass:focus-visible { color: var(--ink); } .brass:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; border-radius: 3px; }
+.openstring { display: flex; align-items: center; gap: .7rem; margin: 0 0 1rem; padding: 0; background: none; border: 0; color: var(--quiet); font: inherit; font-size: .92rem; cursor: pointer; text-align: left; max-width: 24rem; }
+.openstring[hidden] { display: none; }
+.openstring svg, .room .openstring svg { position: static; width: .55rem; height: 2.05rem; overflow: visible; flex: none; }
+.openstring path { fill: none; stroke: #b9b2a2; stroke-width: 1.6; stroke-linecap: round; }
+.openstring.moving path { animation: openstring .11s linear 26, openstring-rest 3s ease-out; }
+@keyframes openstring { 0%, 100% { d: path("M6 2 Q9 25 6 46"); } 50% { d: path("M6 2 Q3 25 6 46"); } }
+@keyframes openstring-rest { from { stroke: #f0cf86; } to { stroke: #b9b2a2; } }
+@media (prefers-reduced-motion: reduce) { .openstring.moving path { animation: openstring-rest 3s ease-out; } }
+.openstring:hover, .openstring:focus-visible { color: var(--ink); } .openstring:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; border-radius: 3px; }
+figure.room > .openstring { position: absolute; left: 0; top: calc(100% + .35rem); margin: 0; max-width: 46%; }
+figure.room:has(> .openstring:not([hidden])) { margin-bottom: 4.6rem; }
