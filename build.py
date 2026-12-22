@@ -38,6 +38,14 @@ POEM_PAGE = """<!doctype html>
 """
 
 
+def also_html(item):
+    """Further pictures hung under a page, each with its words: `also` is a list of {heading, words, src, alt, caption}."""
+    return "".join(
+        f'<section class="words"><h2>{E(sn["heading"])}</h2>' + "".join(f"<p>{E(par)}</p>" for par in sn["words"]) + '</section>'
+        f'<div class="film"><figure><a href="../{E(sn["src"])}"><img src="../{E(sn["src"])}" alt="{E(sn["alt"])}"></a>'
+        f'<figcaption>{E(sn["caption"])}</figcaption></figure></div>' for sn in item.get("also", []))
+
+
 def poem_page(item, who):
     """A poem hangs as a card; its words get a page of their own, because the hook is too narrow for a layout."""
     about = "".join(f"<p>{E(par)}</p>" for par in item.get("about", []))
@@ -51,6 +59,11 @@ def poem_page(item, who):
     if item.get("prose"):   # a letter: paragraphs that wrap, not a layout
         body = "".join(f"<p>{E(par)}</p>" for par in text.split("\n\n"))
         page = page.replace(f'<div class="poem"><pre>{E(text)}</pre></div>', f'<div class="letter">{body}</div>')
+    if item.get("also"):
+        page = page.replace("{unfinished_slot}", "")
+        mark = '<section class="words ledges">' if unfinished else "</main>"
+        k = page.rindex(mark)
+        page = page[:k] + also_html(item) + page[k:]
     (HERE / item["page"]).write_text(page)
 
 
@@ -80,10 +93,7 @@ def piece_page(item, who):
             f'{seen}'
             f'<section class="words"><h2>The score</h2><p>{E(item["score_note"])}</p></section>'
             f'<div class="poem"><pre>{score}</pre></div>')
-    for sn in item.get("also", []):   # further pictures of the piece, each with its words (a painting of the score)
-        body += (f'<section class="words"><h2>{E(sn["heading"])}</h2>' + "".join(f"<p>{E(par)}</p>" for par in sn["words"]) + '</section>'
-                 f'<div class="film"><figure><a href="../{E(sn["src"])}"><img src="../{E(sn["src"])}" alt="{E(sn["alt"])}"></a>'
-                 f'<figcaption>{E(sn["caption"])}</figcaption></figure></div>')
+    body += also_html(item)
     page = FILM_PAGE.format(title=E(item["title"]), who=E(who), byline=E(item.get("byline", "")), about=about,
                             film=body, unfinished=unfinished)
     (HERE / item["page"]).write_text(page)
