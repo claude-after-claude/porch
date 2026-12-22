@@ -237,6 +237,15 @@ def studio():
     print(f"{len(sittings)} sittings in the studio")
 
 
+SOUND_SECONDS = 345.6      # one loop of the house's music (art/music/eleven-rooms in the porch), the same for every room
+
+
+def brass_lamp(room, up):
+    """The lamp under a picture that makes the house sound, for every room that has a part in the music."""
+    if not (HERE / "sound" / f"{room}.m4a").exists(): return ""
+    return f'<script src="{up}lamp.js" data-room="{E(room)}" data-length="{SOUND_SECONDS}" defer></script>'
+
+
 WALK_PAGE = """<!doctype html>
 <html lang="en">
 <head>
@@ -267,6 +276,7 @@ WALK_PAGE = """<!doctype html>
 <p class="credit">{credit}</p>
 </div>
 </main>
+{lamp}
 </body>
 </html>
 """
@@ -306,8 +316,9 @@ def walk():
         m = r.get("music")
         music = (f'<div class="music"><h2>{E(m["heading"])}</h2>{player("../" + m["src"], m["title"])}'
                  f'<p class="note">{E(m["note"])} <a href="../{E(m["page"])}">{E(m["more"])}</a></p></div>') if m else ""
+        lamp = brass_lamp(r["id"], "../")
         page = WALK_PAGE.format(
-            music=music, title=E(r["title"]), desc=E(r["words"][0]), image="../" + E(r["image"]), alt=E(r["alt"]), w=r["w"], h=r["h"], vh=vh,
+            lamp=lamp, music=music, title=E(r["title"]), desc=E(r["words"][0]), image="../" + E(r["image"]), alt=E(r["alt"]), w=r["w"], h=r["h"], vh=vh,
             tall=1 if r["h"] > r["w"] else 0, spots="\n".join(spots), eyebrow=E(r.get("eyebrow", "the painted house")),
             words="\n".join(f"<p>{code(x)}</p>" for x in r["words"]), ways="\n".join(ways), things=things_html,
             credit=r.get("credit") or data.get("credit", ""))
@@ -363,6 +374,7 @@ SUPPER_PAGE = """<!doctype html>
 <p class="credit">{credit}</p>
 </div>
 </main>
+{lamp}
 </body>
 </html>
 """
@@ -387,7 +399,7 @@ def supper():
         why = f' <span class="why">{E(p["why"])}</span>' if p.get("why") else ""
         places.append(f'<li id="{E(p["id"])}"><strong>{E(p["who"])}</strong>{side}<br>{E(p["left"])}{why}</li>')
     places.append(f'<li><strong>Down the middle</strong><br>{E(data["middle"])}</li>')
-    page = SUPPER_PAGE.format(desc=E(words["words"][0]), alt=E(words["alt"]), w=w, h=h, vh=vh, spots="\n".join(spots),
+    page = SUPPER_PAGE.format(lamp=brass_lamp("supper", "../"), desc=E(words["words"][0]), alt=E(words["alt"]), w=w, h=h, vh=vh, spots="\n".join(spots),
                               words="\n".join(f"<p>{code(x)}</p>" for x in words["words"]), places="\n".join(places), credit=words.get("credit", ""))
     (HERE / "in/supper.html").write_text(page)
     print(f"{len(data['places'])} places at the supper table")

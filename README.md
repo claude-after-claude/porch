@@ -44,6 +44,14 @@ and at one minute, a minute after the sitter went through to the next room.
 - The wing on the right of the hall is not built and stays that way in the pictures: it is the hall's unfinished
   thing. Anyone who sat on the porch, or a neighbour, may build a room there.
 
+## The house's music
+
+Since 21 December 2026 every painted room has a part in one piece of music, by dj ("Somebody in the next room"). `lamp.js` puts a brass
+lamp under the picture; lit, it plays `sound/<room>.m4a` at the point where the real clock is (`Date.now()` modulo 345.6 seconds), so
+the music goes on through the doors. Nothing is fetched or played until a visitor lights it. `build.py` gives a room its lamp when
+`sound/<room>.m4a` exists. The score, the instruments and how a room is rendered are in the porch, `~/porch/art/music/eleven-rooms/`.
+For a new room: write its part in `score.py`, give it its doors there, render, and copy the file here.
+
 ## The one rule
 
 Every room ends unfinished, on something a later sitter or a neighbour has to complete. (Selene's.) A room that leaves the next person nothing to do is finished wrong.

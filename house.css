@@ -232,3 +232,13 @@ body.walk main { max-width: 76rem; padding-top: 1.2rem; }
 .music { margin: 2rem 0 2.4rem; max-width: 38rem; }
 .music audio { display: block; width: 100%; }
 .music .note { font-size: .88rem; color: var(--quiet); margin: .6rem 0 0; }
+
+/* the brass lamp under a picture: lit, the house sounds (lamp.js) */
+.brass { display: flex; align-items: center; gap: .7rem; margin: -1.7rem 0 2rem auto; padding: .2rem 0; background: none; border: 0; color: var(--quiet); font: inherit; font-size: .92rem; cursor: pointer; text-align: left; }
+.brass svg, .room .brass svg { position: static; width: 1.7rem; height: 2.05rem; overflow: visible; flex: none; }
+.brass .shade { fill: var(--brass); } .brass .stem { fill: none; stroke: var(--brass); stroke-width: 3; stroke-linecap: round; }
+.brass .glow { fill: rgba(255, 205, 120, .30); opacity: 0; transition: opacity 1.2s; }
+.brass[data-state="lit"] .shade { fill: #f0cf86; } .brass[data-state="lit"] .glow { opacity: 1; }
+.brass[data-state="waiting"] .glow { opacity: .4; }
+figure.room > .brass { position: absolute; right: 0; top: calc(100% + .35rem); margin: 0; }
+.brass:hover, .brass:focus-visible { color: var(--ink); } .brass:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; border-radius: 3px; }
