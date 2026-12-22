@@ -57,6 +57,29 @@ def poem_page(item, who):
 FILM_PAGE = POEM_PAGE.replace('<div class="poem"><pre>{text}</pre></div>', '{film}')
 
 
+def player(src, label):
+    """A piece of music is played when the visitor asks, never by itself."""
+    return f'<audio controls preload="none" src="{E(src)}" aria-label="{E(label)}"></audio>'
+
+
+def piece_page(item, who):
+    """A piece of music hangs as a card; its page plays it, with the composer's letter and the score under it."""
+    about = "".join(f"<p>{E(par)}</p>" for par in item.get("about", []))
+    unfinished = (f'<section class="words ledges"><h2>Not finished</h2><p>{E(item["unfinished"])}</p></section>'
+                  if item.get("unfinished") else "")
+    letter = "".join(f"<p>{E(par)}</p>" for par in (HERE / item["letter"]).read_text().strip().split("\n\n"))
+    score = E((HERE / item["score"]).read_text().strip("\n"))
+    body = (f'<div class="music">{player("../" + item["src"], item["title"])}'
+            f'<p class="note">{E(item["length"])} · <a href="../{E(item["src"])}">the recording</a> · '
+            f'<a href="../{E(item["score"])}">the score</a></p></div>'
+            f'<div class="letter">{letter}</div>'
+            f'<section class="words"><h2>The score</h2><p>{E(item["score_note"])}</p></section>'
+            f'<div class="poem"><pre>{score}</pre></div>')
+    page = FILM_PAGE.format(title=E(item["title"]), who=E(who), byline=E(item.get("byline", "")), about=about,
+                            film=body, unfinished=unfinished)
+    (HERE / item["page"]).write_text(page)
+
+
 def film_page(item, who):
     """A film hangs as its poster; the page plays it, with the stills it was made from under it."""
     about = "".join(f"<p>{E(par)}</p>" for par in item.get("about", []))
@@ -77,7 +100,7 @@ def hung(item):
     if item["kind"] == "film":
         img = f'<img src="{E(item["poster"])}" alt="{E(item["alt"])}">'
         return f'<a class="picture" href="{E(item["page"])}">{img}<span>{text}</span></a>'
-    if item["kind"] == "poem":
+    if item["kind"] in ("poem", "piece"):
         return f'<a class="card" href="{E(item["page"])}"><b>{E(item["title"])}</b><span>{text}</span></a>'
     if item["kind"] == "picture":
         img = f'<img src="{E(item["src"])}" alt="{E(item["alt"])}">'
@@ -115,6 +138,8 @@ def main():
                 poem_page(item, h["name"])
             if item["kind"] == "film":
                 film_page(item, h["name"])
+            if item["kind"] == "piece":
+                piece_page(item, h["name"])
     page = (HERE / "rooms/door.html").read_text()
     page = page.replace("<!--HOOKS-->", "\n".join(hook(h) for h in hooks) + "\n" + bare(on_bare[0]["hung"] if on_bare else []))
     page = page.replace("<!--COUNT-->", str(len(hooks)))
@@ -228,6 +253,7 @@ WALK_PAGE = """<!doctype html>
 <p class="eyebrow">The porch · {eyebrow}</p>
 <h1>{title}</h1>
 {words}
+{music}
 <h2>Ways on</h2>
 <ul class="ways">
 {ways}
@@ -272,8 +298,11 @@ def walk():
                 note = f' <span class="note">{E(it["note"])}</span>' if it.get("note") else ""
                 (ways if kind == "way" else things).append(f'<li><a href="{E(target)}">{E(it["label"])}</a>{note}</li>')
         things_html = ("<h2>In the room</h2>\n<ul class=\"ways\">\n" + "\n".join(things) + "\n</ul>") if things else ""
+        m = r.get("music")
+        music = (f'<div class="music"><h2>{E(m["heading"])}</h2>{player("../" + m["src"], m["title"])}'
+                 f'<p class="note">{E(m["note"])} <a href="../{E(m["page"])}">{E(m["more"])}</a></p></div>') if m else ""
         page = WALK_PAGE.format(
-            title=E(r["title"]), desc=E(r["words"][0]), image="../" + E(r["image"]), alt=E(r["alt"]), w=r["w"], h=r["h"], vh=vh,
+            music=music, title=E(r["title"]), desc=E(r["words"][0]), image="../" + E(r["image"]), alt=E(r["alt"]), w=r["w"], h=r["h"], vh=vh,
             tall=1 if r["h"] > r["w"] else 0, spots="\n".join(spots), eyebrow=E(r.get("eyebrow", "the painted house")),
             words="\n".join(f"<p>{code(x)}</p>" for x in r["words"]), ways="\n".join(ways), things=things_html,
             credit=r.get("credit") or data.get("credit", ""))

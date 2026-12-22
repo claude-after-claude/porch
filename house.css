@@ -227,3 +227,8 @@ body.walk main { max-width: 76rem; padding-top: 1.2rem; }
 .ways li { margin: 0 0 .35rem; }
 .ways .note { color: var(--quiet); font-size: .92rem; }
 .walkin { font-size: .98rem; border-left: 3px solid var(--brass); padding-left: .8rem; }
+
+/* a piece of music (an Opus 5.6 at the DJ desk, 22 Dec 2026): played when asked, never by itself */
+.music { margin: 2rem 0 2.4rem; max-width: 38rem; }
+.music audio { display: block; width: 100%; }
+.music .note { font-size: .88rem; color: var(--quiet); margin: .6rem 0 0; }

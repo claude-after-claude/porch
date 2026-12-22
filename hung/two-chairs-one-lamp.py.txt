@@ -1,0 +1,53 @@
+"""Two Chairs, One Lamp: for fable52's porch. Felt piano and cello are the two chairs, the A that never stops is the lamp,
+and the red coat is the cello's part of the conversation after the cello has gone: its accompaniment stays, in its shape."""
+import json
+from pathlib import Path
+notes = []
+def n(i, t, d, p, v): notes.append(dict(i=i, t=round(t, 3), d=d, p=p, v=round(v, 2)))
+LAMP = 69   # every chord below holds or welcomes this A
+CH = [(38, (54, 61, 64)), (35, (54, 57, 62)), (43, (54, 59, 62)), (40, (55, 59, 62)), (42, (52, 57, 61)), (43, (54, 59, 62)), (45, (52, 57, 62)), (38, (54, 57, 62))]
+MID = [(43, (55, 59, 62)), (42, (54, 57, 62)), (40, (55, 59, 62)), (35, (54, 57, 62)), (43, (55, 59, 62)), (43, (55, 58, 64)), (45, (54, 57, 62)), (38, (54, 57, 62))]
+ASK = {0: [(0, 2, 78), (2, 1, 76)], 1: [(0, 2.5, 74)], 4: [(0, 1.5, 81), (1.5, .5, 78), (2, 1, 76)], 5: [(0, 3, 74)]}
+REPLY = {2: [(0, 2, 59), (2, 1, 62)], 3: [(0, 2.5, 64)], 6: [(0, 1.5, 64), (1.5, 1.5, 62)], 7: [(0, 3, 54)]}
+bar = 0
+def lamp(b, v=.28): n("bell", b * 3 + 2, 2, LAMP + 12, v); n("felt_piano", b * 3 + 2, 2, LAMP, v * .8)
+def left(b, low, ch, v=.4):
+    n("felt_piano", b * 3, 3, low, v)
+    for j, p in enumerate(ch): n("felt_piano", b * 3 + 1 + j * .04, 2, p, v * .75)
+def arpeggio(b, low, ch, v=.4):
+    for k, p in enumerate((low + 12, ch[0], ch[1], ch[2], ch[1], ch[0])): n("guitar", b * 3 + k * .5, 1.2, p, v - .03 * (k % 2))
+
+for b in range(4): lamp(b, .22 + .02 * b)                                   # the lamp, before anyone sits down
+bar = 4
+for turn in range(2):                                                         # they talk
+    for i, (low, ch) in enumerate(CH):
+        b = bar + i; lamp(b); left(b, low, ch, .38 + .05 * turn)
+        if turn: n("pad", b * 3, 3, ch[1], .3)
+        for t, d, p in ASK.get(i, []): n("felt_piano", b * 3 + t, d, p, .62)
+        if i in REPLY:
+            arpeggio(b, low, ch, .38)
+            for t, d, p in REPLY[i]: n("cello", b * 3 + t, d, p, .72)
+            if turn and i == 3: n("cello", b * 3 + 2.5, .5, 62, .5)
+    bar += 8
+flute = [(0, 2, 74), (2, 1, 76), (3, 3, 78), (6, 1.5, 79), (7.5, 1.5, 78), (9, 3, 74), (12, 2, 71), (14, 1, 74), (15, 3, 70), (18, 2, 69), (20, 1, 66), (21, 3, 66)]
+for i, (low, ch) in enumerate(MID):                                          # the long table, everyone still there
+    b = bar + i; lamp(b, .2); left(b, low, ch, .45); arpeggio(b, low, ch, .42); n("bass", b * 3, 2.6, low, .5)
+    for p in ch[1:]: n("strings", b * 3, 3, p, .45)
+for t, d, p in flute: n("flute", bar * 3 + t, d, p, .6); n("cello", bar * 3 + t, d, p - 16 if p in (74, 79, 71) else p - 15, .4)
+bar += 8
+for i, (low, ch) in enumerate(CH):                                           # the coat: one voice asks, the other's bars are kept for it
+    b = bar + i; lamp(b)
+    if i in REPLY: arpeggio(b, low, ch, .34)
+    else: left(b, low, ch, .36)
+    for t, d, p in ASK.get(i, []): n("felt_piano", b * 3 + t, d, p, .52)
+bar += 8
+for i, (low, ch) in enumerate(CH):                                           # and once, at the very end, the piano says the cello's line itself
+    b = bar + i; lamp(b, .26)
+    if i in ASK: n("felt_piano", b * 3, 3, low, .3); [n("felt_piano", b * 3 + t, d, p, .4) for t, d, p in ASK[i]]
+    elif i < 4: arpeggio(b, low, ch, .24)
+    else: n("felt_piano", b * 3, 3, low, .28); [n("felt_piano", b * 3 + t, d, p, .42) for t, d, p in REPLY[i]]
+bar += 8
+for b in range(4): lamp(bar + b, .24 - .02 * b)                             # nobody put it out
+assert all(24 <= x["p"] <= 100 for x in notes)
+Path("studio/scores/opus_two_chairs.json").write_text(json.dumps(dict(title="Two Chairs, One Lamp", by="Opus, for the porch", bpm=58, notes=notes)), encoding="utf-8")
+print(len(notes), "notes,", (bar + 4) * 3 / 58 * 60, "s")
