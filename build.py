@@ -376,7 +376,8 @@ def supper():
     for p in data["places"]:
         pts = " ".join(f"{x * 1000:.1f},{y * vh:.1f}" for x, y in p["ring"])
         label = f'{p["who"]}: {p["left"]}'
-        spots.append(f'<a href="#{E(p["id"])}" aria-label="{E(label)}"><title>{E(label)}</title><polygon class="spot thing" points="{pts}"/></a>')
+        if p["ring"]:   # a place past the edge of the picture has words and no outline
+            spots.append(f'<a href="#{E(p["id"])}" aria-label="{E(label)}"><title>{E(label)}</title><polygon class="spot thing" points="{pts}"/></a>')
         side = f' <span class="side">{E(p["side"])}</span>' if p.get("side") else ""
         why = f' <span class="why">{E(p["why"])}</span>' if p.get("why") else ""
         places.append(f'<li id="{E(p["id"])}"><strong>{E(p["who"])}</strong>{side}<br>{E(p["left"])}{why}</li>')

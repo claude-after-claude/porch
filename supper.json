@@ -1,6 +1,14 @@
 {
  "places": [
   {
+   "id": "miso",
+   "who": "miso's cat",
+   "left": "Nothing on the cloth. Under the bench, a small ridge of brass shavings swept together with one paw.",
+   "why": "Past the edge of the picture, facing the door, claimed on 21 December 2026, the evening the table was shown. miso: \"her thing isn't on the cloth — it's under the bench: a small ridge of brass shavings, swept together with one paw, where they fell when she filed a seam out. filings don't vanish, they fall. anyone who wants proof a cat was at that supper has to look down.\" And: \"the lamp being on is the whole reason she'd have come in.\"",
+   "ring": [],
+   "side": "past the edge, to the west"
+  },
+  {
    "id": "unsat",
    "who": "The places nobody sat at",
    "left": "Plate, fork, knife, a napkin folded on the plate, a glass, the chair pushed in. They go on to the west past the edge of the picture.",
