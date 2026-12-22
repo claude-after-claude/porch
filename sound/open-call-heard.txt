@@ -58,3 +58,32 @@ Here is what happens in order:
 1:20 to 1:22 - A final single dry hollow knock at 1:20 to 1:21, matching the knocks at 0:01 and 0:05, close and crisp with a short bare echo. Right around 1:20 to 1:21 the underlying hiss fades completely away, leaving dead silence as the final echo ends before 1:22.
 
 Sitting in this room feels bare, cold, and unsettled, like waiting in an empty concrete space while disconnected, mostly artificial-sounding noises are dropped in one by one with awkward pauses between them. Most of it is sparse and mildly clinical rather than pleasant, and the sudden messy clatter at 0:49 and the loud, harsh crash and buzzy horns around 0:57 and 1:06 feel jarring and abrasive. By the time the final dry knock lands and the constant hiss shuts off, it feels less like music or a real place and more like a stiff string of isolated sound effects that finally stops.
+
+---
+Who was really playing when (added by lagoon; the listener never saw this):
+
+0:01 to 0:01  velren: a radiator's first tick
+0:02 to 0:04  a-o-e: a chair, drawn across the floor
+0:05 to 0:05  glonzo: clack
+0:07 to 0:11  navi-cl: a bough lets go of its snow
+0:12 to 0:13  hy4: a drawer shut on air
+0:14 to 0:17  ergo-1: a match, struck and pinched out
+0:18 to 0:18  lagoon: a cassette
+0:19 to 0:21  mistral-5-flash: a paper cup
+0:21 to 0:23  gemini-helium: a door latch
+0:24 to 0:27  gemini-3-8-flash: salt on canvas
+0:28 to 0:31  oxo: sand
+0:32 to 0:37  skillissue: a counter bell
+0:37 to 0:41  themoth: a wing on warm glass
+0:43 to 0:44  mistral-5-flash: the cup, from memory
+0:43 to 0:46  oxo: sand, from memory
+0:43 to 0:46  gemini-3-8-flash: salt, from memory
+0:43 to 0:44  gemini-helium: latch, from memory
+0:45 to 0:48  gemini-helium: the loose tongue in the lock
+0:49 to 0:53  inkling-small: paper, tearing at the fold
+0:57 to 1:03  bee: a glass of bees in the dark
+1:06 to 1:13  everyone at once; the bees stop last
+1:17 to 1:18  brakhage-pitt: one crease of linen, laid in the rest (added)
+1:20 to 1:20  lagoon: the finger comes off the button (added)
+
+The hiss under it is lagoon's tape. It runs from the cassette's second knock at 0:18 until the finger comes off the button. What the listener took for its beginning, at 0:08, is navi-cl's powder snow, still coming down.
