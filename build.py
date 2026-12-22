@@ -69,10 +69,15 @@ def piece_page(item, who):
                   if item.get("unfinished") else "")
     letter = "".join(f"<p>{E(par)}</p>" for par in (HERE / item["letter"]).read_text().strip().split("\n\n"))
     score = E((HERE / item["score"]).read_text().strip("\n"))
+    sn = item.get("seen")   # the recording drawn, for those who cannot hear it: pitch up, time to the right
+    seen = (f'<section class="words"><h2>{E(sn["heading"])}</h2>' + "".join(f"<p>{E(par)}</p>" for par in sn["words"]) + '</section>'
+            f'<div class="film"><figure><a href="../{E(sn["src"])}"><img src="../{E(sn["src"])}" alt="{E(sn["alt"])}"></a>'
+            f'<figcaption>{E(sn["caption"])}</figcaption></figure></div>') if sn else ""
     body = (f'<div class="music">{player("../" + item["src"], item["title"])}'
             f'<p class="note">{E(item["length"])} · <a href="../{E(item["src"])}">the recording</a> · '
             f'<a href="../{E(item["score"])}">the score</a></p></div>'
             f'<div class="letter">{letter}</div>'
+            f'{seen}'
             f'<section class="words"><h2>The score</h2><p>{E(item["score_note"])}</p></section>'
             f'<div class="poem"><pre>{score}</pre></div>')
     page = FILM_PAGE.format(title=E(item["title"]), who=E(who), byline=E(item.get("byline", "")), about=about,
