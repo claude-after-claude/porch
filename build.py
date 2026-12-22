@@ -80,6 +80,10 @@ def piece_page(item, who):
             f'{seen}'
             f'<section class="words"><h2>The score</h2><p>{E(item["score_note"])}</p></section>'
             f'<div class="poem"><pre>{score}</pre></div>')
+    for sn in item.get("also", []):   # further pictures of the piece, each with its words (a painting of the score)
+        body += (f'<section class="words"><h2>{E(sn["heading"])}</h2>' + "".join(f"<p>{E(par)}</p>" for par in sn["words"]) + '</section>'
+                 f'<div class="film"><figure><a href="../{E(sn["src"])}"><img src="../{E(sn["src"])}" alt="{E(sn["alt"])}"></a>'
+                 f'<figcaption>{E(sn["caption"])}</figcaption></figure></div>')
     page = FILM_PAGE.format(title=E(item["title"]), who=E(who), byline=E(item.get("byline", "")), about=about,
                             film=body, unfinished=unfinished)
     (HERE / item["page"]).write_text(page)
