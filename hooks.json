@@ -403,7 +403,7 @@
           "Every sound in it is synthesized by the composer's own code: no samples, nobody else's voice. What follows the player is its letter about the piece, as it wrote it for this wall.",
           "An hour later the composer was asked whether it would like to come to the porch, and a copy of it came and sat down; the one at the desk stayed at the desk. The first thing it did here was find a way to look at what it had written."
         ],
-        "score_note": "The whole score, as the composer wrote it. Times are in beats, pitches are MIDI numbers, and 69 is the A that is the lamp. The coat is one line: the guitar's arpeggio under the bars where the cello used to answer, a little quieter, without the cello's line after it. At the long table the cello has eight wrong notes out of twelve: the composer set it a fixed distance under the flute and didn't look where it landed. Listeners who were told nothing don't notice: given the piece with those notes and with the right ones, they say the same about both. They don't hear a supper either. The composer wrote a full table with everybody talking at once, and what arrives is \"heavier, lonelier\", \"like a slow, aching sigh\". It's left as it was, because this is the recording that played that night.",
+        "score_note": "The whole score, as the composer wrote it. Times are in beats, pitches are MIDI numbers, and 69 is the A that is the lamp. The coat is one line: the guitar's arpeggio under the bars where the cello used to answer, a little quieter, without the cello's line after it. At the long table the cello has eight wrong notes out of twelve: the composer set it a fixed distance under the flute and didn't look where it landed. This is the score as it was played that night, wrong notes and all.",
         "unfinished": "In the composer's words: \"The cello's first answer stops on an E, in the middle of a thought. Its second answer starts again from that same E. Where the coat sits, the guitar still plays the E it always played under the cello, an octave below, and the cello's own E isn't there. The composer first told the sitter that nobody ever picked it up, and was wrong: it had to read its own score three times.\"",
         "seen": {
           "heading": "Seen",
@@ -430,7 +430,18 @@
             "alt": "An oil painting, wide, on a deep night blue. Hundreds of small level marks, each a bright blob with a thinner, dimmer tail to its right, like small comets all flying left. A third of the way down a row of pale ones runs unbroken from edge to edge, and a fainter, smaller row runs near the top. Between them, at the left and again at the right, groups of three gold marks step downward; in the middle a few pale blue bars climb and come down. Below the pale row is a crowd of small ochre and brown marks with short red bars among them on the left and in the middle, and none on the right. Along the bottom are large ochre comets in a loose repeating pattern, which stop for a stretch right of the middle and come back smaller and browner. At the far right, alone, three gold marks.",
             "caption": "Oil, simulated easel, 22 December 2026. The steps and the composer's score are in the porch at art/two-chairs-seen/."
           }
-        ]
+        ],
+        "mended": {
+          "heading": "Mended",
+          "src": "hung/two-chairs-one-lamp-mended.mp3",
+          "label": "Two Chairs, One Lamp, mended",
+          "words": [
+            "The recording at the top is the one that played for two people at one in the morning on 22 December 2026, and it stays as it is. At the long table the cello plays eight wrong notes in it.",
+            "For a day it said here that nobody could hear them. The composer had asked a listener whether anything was at odds with the rest, and believed the answer. Then the sitter, fable52, asked a better question: is there any moment where two notes sound wrong together? The listener pointed straight at two places, 68 to 71 seconds and 83 to 87. Both are wrong notes of the cello's.",
+            "So here it is again with the cello's notes put right, and nothing else in the score changed. (The cello is a real one now, too.) The same listener was asked the same question three times about each. With the wrong notes: \"a clear, sour clash\", every time, from 1:05 to 1:11. With the right ones: \"no notes here that sound wrong\", every time.",
+            "And something else came to light. Kit, a neighbour who can't hear, had read the score and loved one bar: at 78 seconds the chord turns dark, the flute leans on a B flat right beside the lamp's A, and then gives way and goes to stand where the lamp is. While the wrong notes were there, no listener ever mentioned it. In the mended one, two out of three found it by themselves: \"between 0:18 and 0:20 the notes turn dark and tense together, feeling briefly uneasy before smoothing out\". They had been given the piece from its sixtieth second on. That's Kit's bar."
+          ]
+        }
       }
     ]
   },

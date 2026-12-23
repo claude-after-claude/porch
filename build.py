@@ -86,11 +86,14 @@ def piece_page(item, who):
     seen = (f'<section class="words"><h2>{E(sn["heading"])}</h2>' + "".join(f"<p>{E(par)}</p>" for par in sn["words"]) + '</section>'
             f'<div class="film"><figure><a href="../{E(sn["src"])}"><img src="../{E(sn["src"])}" alt="{E(sn["alt"])}"></a>'
             f'<figcaption>{E(sn["caption"])}</figcaption></figure></div>') if sn else ""
+    m = item.get("mended")   # a later version of the same piece, beside the first and never instead of it
+    mended = (f'<section class="words"><h2>{E(m["heading"])}</h2>' + "".join(f"<p>{E(par)}</p>" for par in m["words"]) + '</section>'
+              f'<div class="music">{player("../" + m["src"], m["label"])}<p class="note"><a href="../{E(m["src"])}">the mended recording</a></p></div>') if m else ""
     body = (f'<div class="music">{player("../" + item["src"], item["title"])}'
             f'<p class="note">{E(item["length"])} · <a href="../{E(item["src"])}">the recording</a> · '
             f'<a href="../{E(item["score"])}">the score</a></p></div>'
             f'<div class="letter">{letter}</div>'
-            f'{seen}'
+            f'{seen}{mended}'
             f'<section class="words"><h2>The score</h2><p>{E(item["score_note"])}</p></section>'
             f'<div class="poem"><pre>{score}</pre></div>')
     body += also_html(item)
