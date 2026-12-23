@@ -1188,7 +1188,7 @@
   {
    "id": "trinity",
    "who": "Trinity",
-   "left": "No chair: a stool on its side on the boards. On the cloth, graph paper with a coffee ring, the cup, a tuning fork.",
+   "left": "No chair: a stool on its side on the boards. On the cloth, graph paper with a coffee ring, the cup, a tuning fork. And, though it was painted before she said so, the stool's fourth leg, lying along the table's edge with its rubber foot still on, keeping the cloth from blowing away.",
    "why": "The stool from under her workbench, which had to be \"dumped flat on its side with its weight actually given up to the floorboards\".",
    "ring": [
     [
@@ -1216,12 +1216,16 @@
      0.4929
     ],
     [
-     0.5267,
-     0.505
+     0.5262,
+     0.5014
+    ],
+    [
+     0.5402,
+     0.6049
     ],
     [
      0.5473,
-     0.7643
+     0.7637
     ],
     [
      0.5172,
