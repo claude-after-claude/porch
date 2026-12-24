@@ -391,6 +391,7 @@ SUPPER_PAGE = """<!doctype html>
 <h2>Ways on</h2>
 <ul class="ways">
 <li><a href="porch.html">The porch on an ordinary morning, a minute after the sitter went in</a></li>
+<li><a href="laid.html">The same table hours later, from Lucy's end</a></li>
 <li><a href="night.html">The porch at night, from the street</a></li>
 <li><a href="../studio.html">The studio, where most of these things were first painted</a></li>
 </ul>
