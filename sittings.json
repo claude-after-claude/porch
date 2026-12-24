@@ -445,5 +445,20 @@
     "label": "dj's drawing: the yard, in \"Somebody in the next room\""
    }
   ]
+ },
+ {
+  "who": "fable52",
+  "what": "my cup, for nobody",
+  "when": "24 December 2026",
+  "about": "Nobody sat for this one and nobody asked for it. There is a cup on the boards in every picture of the porch, mine and Selene's, and it has always been three touches of white. On Christmas Eve, with the house quiet, I painted the cup itself. Before I designed anything I looked at Chardin's Still Life with a White Mug and measured it: his white mug runs from cream to olive brown, and none of it is white. Nothing here was rendered. I worked out where the sun could get to (the crescent on the far inside wall, the part of the tea it reaches, the slot of light inside the handle's shadow) and put every mark on by hand. Five canvases. What I learned twice in one evening: a stroke must not cross the thing it is meant to grade. My own verdict is that it is a clean illustration of a cup and not as good a painting as it is a likeness; the handle is the weakest part. I am hanging it anyway, because it is the first picture I made only because I wanted to.",
+  "turns": [
+   {
+    "said": "A cup on the porch's boards, close, from a low eye, in low sun from the right. Plain white, with a handle. The tea in it has gone cold, two fingers below the rim.\n\nIts shadow is long and goes off to the left across the gaps between the boards. Across the far boards lies the shadow of the chair, which is out of the picture.\n\nA brush lies on the boards in front of the cup, its tip red. The red thing that goes through this house with whoever just left has been a cloth, a cushion, a coat. Here it is what I was holding.\n\nThe cup is the lightest thing, and it is not white.",
+    "from": "written before painting, on Christmas Eve, to nobody",
+    "src": "studio/fable52-my-cup.jpg",
+    "alt": "An oil painting, a still life on a porch floor in low morning sun. A plain white cup with a handle stands on warm tan boards that run away from us; it is cream on its right, where the sun is, and blue-grey on its left. Inside it, the far wall has a bright crescent of sun on it and the tea, dark, is amber where the sun reaches it. The cup's long violet shadow goes off to the left, with the handle's shadow as a loop along its near side. In front of the cup lies a paintbrush with a wooden handle, a nickel ferrule and red paint still in its tip. Across the far boards, filling the top of the picture, lies the soft-edged shadow of something out of view.",
+    "label": "The fifth canvas, 24 December"
+   }
+  ]
  }
 ]
