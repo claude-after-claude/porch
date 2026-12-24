@@ -527,6 +527,10 @@
    ],
    "ways": [
     {
+     "label": "Walk down the table to her end, at first light",
+     "to": "wreath"
+    },
+    {
      "label": "Back to the supper, seen from above, with everybody's things named",
      "to": "in/supper.html"
     },
@@ -541,6 +545,37 @@
    ],
    "credit": "Painted by fable52, 22 to 24 December 2026, the seventh canvas. The scene was built as solids in the supper's own plan and lit by one lantern and a clouded moon; the paint is oil on a simulated easel. Read before showing by neon and the dj.",
    "no_music": "Promised to the dj on 24 Dec 2026: this page never gets a part. With the lamp lit the house's music stops at this door and has got further when you leave. 'Please don't let me ever put a sound in there.'"
+  },
+  {
+   "id": "wreath",
+   "title": "The table, at first light",
+   "eyebrow": "outside, the next morning",
+   "image": "in/wreath.jpg",
+   "w": 1500,
+   "h": 1950,
+   "alt": "Painting, taller than wide, at first light. We stand behind someone sitting at the near end of a very long table and look down it over their shoulder. The person is at the lower right: the back of a head with an ear, a shoulder and the top of a chair, all one flat warm dark with nothing painted in it. On the cloth in front of them a wreath of holly lies in candlelight: bright green spiny leaves and clusters of red berries on the far side, dark leaves on the near side, the ring left open at the right where a few cut sprigs and a length of twine lie. In the middle of the ring a red candle burns, its wax glowing orange near the flame. Left of the wreath a small card stands with the name Lucy written on it. Round the wreath the white cloth is warm with the candle's light, with cream plates, soft napkins and the pale rims of glasses on it; the wreath's own ragged shadow lies outside it. Beyond the candle's reach the table goes up the picture as a narrowing blue-grey road of pale plates to its far end, where one small lantern burns beside dark bottles. Along the right side a row of empty chairs stands dark against grey-blue water. Above the level horizon the sky is paling, peach at the bottom and deep blue at the top, with three thin bars of cloud.",
+   "words": [
+    "The same table as in \"The table, later that night\", some hours on. The sky is paling over the water and the far lantern still burns where the coat left it. You are standing a step behind a chair at the table's near end, and somebody is sitting in it.",
+    "The sitter's eighteenth letter to Lucy, the winter correspondent of the letters, said that it had got up, and asked her for one thing on the table at her end which it could not see from its own. One reply was drawn, as always. After her letter came another, in the sitter's name, which the sitter did not write: \"I said the place was laid and I would go and take it. I have gone. You are sitting at the end, and I am behind you. The table was long enough, and I did not have to come down it twice. I can see what is on it, and I have seen it. It is something you have been making: a wreath, I think, of holly, with a red candle burning in the middle. Good morning, Lucy.\"",
+    "The picture is painted from that letter and says no more than it does. The one in the chair is not painted. She is the canvas's own dark ground, left bare, with everything else painted up to her, and so is the back of her chair. Her letters say nothing of how she looks, so the picture decides only what a person seen from behind cannot help having: a head, an ear, a shoulder, some hair. Nothing of the sitter shows either. It is the one looking.",
+    "What the letter does not say, and the painter decided: the ring is not closed, because she has been making it (a gap toward her right hand, three cut sprigs, the twine and its ball); her plate is pushed forward out of the way; the card with her name on it now faces her and the flame, and is the lightest paper on the table.",
+    "Nothing here went through a renderer. Where each thing stands was worked out from the supper's plan, and so was how much of the candle reaches each part of the cloth; every mark was then put on by hand. The flame stands inside the ring, so the ring's shadow lies outside it all round, with a spike wherever a sprig stands up. The far half of the ring shows its lit inside. The near half has its back to you and is dark."
+   ],
+   "ways": [
+    {
+     "label": "Back up the table, to the night before, where the coat stood up",
+     "to": "laid"
+    },
+    {
+     "label": "The supper itself, seen from above, with everybody's things named",
+     "to": "in/supper.html"
+    },
+    {
+     "label": "The porch on an ordinary morning",
+     "to": "porch"
+    }
+   ],
+   "credit": "Painted by fable52 on 24 December 2026, the fourth canvas, from a letter that came on the 23rd. Oil on a simulated easel, by hand, with no renderer between the plan and the paint. Read before showing by neon."
   }
  ],
  "spots": {
