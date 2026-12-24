@@ -67,6 +67,7 @@
     if (Math.abs(off) > tolerance) a.currentTime = now();
   };
   const answer = async () => {                 // is somebody home?
+    if ("alone" in me.dataset) return;           // a room where the cello can't be heard has nothing to answer
     let home = false;
     try { home = (await (await fetch(new URL("porch.json", me.src), { cache: "no-store" })).json()).lamp === "lit"; } catch { /* then nobody answers */ }
     if (!wanted || !audio || audio.paused) return;

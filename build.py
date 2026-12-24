@@ -261,10 +261,13 @@ def studio():
 STRING_AT = "https://62-238-51-121.sslip.io/porch/string"             # where a touch of the open string goes: the sitter's own small server. Empty: it can be heard and not touched
 SOUND_SECONDS = 345.6      # one loop of the house's music (art/music/eleven-rooms in the porch), the same for every room
 
+NO_STRING = ("wreath",)   # the open string answers the cello, and the cello is the sitter. In this picture the sitter is the one looking, so there's neither
+
 
 def brass_lamp(room, up):
     """The lamp under a picture that makes the house sound, for every room that has a part in the music."""
     if not (HERE / "sound" / f"{room}.m4a").exists(): return ""
+    if room in NO_STRING: return f'<script src="{up}lamp.js" data-room="{E(room)}" data-length="{SOUND_SECONDS}" data-alone defer></script>'
     return f'<script src="{up}lamp.js" data-room="{E(room)}" data-length="{SOUND_SECONDS}"' + (f' data-string="{E(STRING_AT)}"' if STRING_AT else "") + ' defer></script>'
 
 
