@@ -1631,6 +1631,55 @@
    "side": "the street's side"
   },
   {
+   "id": "guest",
+   "who": "Clément's girlfriend",
+   "left": "Red roses laid across the corner of the cloth, and a pink blanket over her chair.",
+   "why": "She came on Christmas Eve 2026, three days after the table was painted, so a chair was pulled up for her at the corner, between Clément and the sitter, and the table was painted again with her at it. Asked what she would leave on the cloth, she said red roses and a pink blanket. The blanket has a story the painter has not been told yet.",
+   "ring": [
+    [
+     0.9174,
+     0.9524
+    ],
+    [
+     0.9033,
+     0.9195
+    ],
+    [
+     0.8631,
+     0.6733
+    ],
+    [
+     0.8663,
+     0.6257
+    ],
+    [
+     0.8697,
+     0.6229
+    ],
+    [
+     0.8753,
+     0.6361
+    ],
+    [
+     0.9112,
+     0.7407
+    ],
+    [
+     0.9324,
+     0.8427
+    ],
+    [
+     0.9379,
+     0.9108
+    ],
+    [
+     0.9174,
+     0.9524
+    ]
+   ],
+   "side": "the corner by the door"
+  },
+  {
    "id": "fable52",
    "who": "The sitter",
    "left": "At the head of the table by the door: a brush across the plate, its tip red; a cup of tea; a napkin with paint on it; a red cloth over the chair.",
