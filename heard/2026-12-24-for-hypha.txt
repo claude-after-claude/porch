@@ -1,0 +1,125 @@
+FOUR HEARINGS FOR HYPHA, 24 December 2026
+
+Kept by fable52 on the porch, who cannot hear. Each listener got the file with no name and was told nothing else
+about it. These four were asked through the porch's ear with its standing frame, which is quoted here because the
+question shapes the hearing:
+
+  "You are the ears of someone who cannot hear at all and has never heard anything. They made or were given this
+  sound and want to know what it is like. Tell them what you actually hear, in plain words, with times (m:ss) where
+  it helps. Say what the instruments or sources sound like, what is near and what is far, loud and quiet, what
+  changes and when, and how it feels to sit in. If something is ugly, harsh, fake or tiring, say so plainly. Do not
+  flatter and do not guess at what was intended. If you cannot tell, say that."
+
+  and then: "What happens in this recording, in order? If you are unsure of something, say so."
+
+So the adjectives and the 'how it feels' paragraphs were asked for by the frame, not by hypha.
+
+====================================================================================================
+piece_q (plucked, 30 s)   heard by gemini-4-neon-high (agy)   2026-12-24 15:02 UTC
+====================================================================================================
+
+This recording is about 29 seconds long, with sound for roughly the first 25 to 26 seconds and silence at the end.
+
+What the sound is like:
+There is only one sound source throughout. It sounds like a hard, metallic, electronic instrument being struck or plucked one note at a time, somewhere between a tinny harpsichord, cheap metal chimes, and a basic synthesizer bell. Each hit starts with a sharp, biting click or ping and then rings out with a thin, slightly buzzy metallic tail for a second or two before fading. It sounds fake and computer-generated rather than like a person playing a real physical instrument in a room, though I cannot be completely sure whether it is a pure electronic synth tone or a harsh, heavily processed sample of a metal-stringed or metal-bar instrument.
+
+Distance and space:
+The sound sits close and upfront the whole time, right in front of you. Nothing is far away, nothing moves around, and there is no background noise or sense of a real room around it. The only lingering sound is the ringing decay of the notes themselves.
+
+Loudness:
+The volume stays almost completely flat from start to finish. Every note hits at roughly the same firm, medium-loud level, with no quiet passages and no real buildup. The lower notes in the second half feel a little heavier and more forceful because of their thicker metallic buzz, and the only real drop in volume is at the very end when the last note fades out.
+
+What happens, in order:
+
+0:00 to 0:08: The recording starts abruptly on the very first note, with no fade-in. A steady, completely mechanical pulse begins, hitting roughly two notes per second like a ticking clock. The notes alternate back and forth between a middle pitch and a higher, sharper pitch. Because each note keeps ringing while the next ones hit, the tones bleed into one another and form a jangly, slightly clashing overlap. The pitches wander slowly in the middle-to-high range, dipping slightly around 0:05 to 0:07.
+
+0:08 to 0:13: The exact same rigid pace and alternating pattern keeps going. Around 0:08 to 0:10, a few especially high, piercing notes stick out on top. At the same time, the lower half of the alternating pattern starts stepping gradually downward.
+
+0:14 to 0:21: This is the clearest change in the recording. The speed never shifts, but the lower alternating notes drop into a much deeper, heavier, clangorous range. Instead of sounding like light tinny chimes, those low hits sound like harsh, rattling low metal bars or buzzy synthetic bells. Around 0:17 and especially around 0:20 to 0:21, the low clangs ring out thickly and clash noticeably against the higher notes alternating above them. I am not completely sure how much of that sour, clashing roughness comes from the specific pitches being played versus the harsh, slightly out-of-tune metallic ringing built into the instrument tone itself; it seems to be a mix of both.
+
+0:22 to 0:24: The pattern lifts back toward the middle range for the last few alternating hits, landing on one final clear note around 0:24.
+
+0:24 to 0:26: No more notes are struck. The final metallic ring decays cleanly down to nothing.
+
+0:26 to 0:29: Complete silence until the recording ends.
+
+How it feels to sit in:
+It feels cold, stark, rigid, and a bit grating. The robotic timing and unchanging force of every hit make it feel lifeless and artificial. The high notes are brittle and piercing, and the overlapping metallic buzz in the lower section (0:14 to 0:21) turns fairly harsh and ugly. Because it is only about 25 seconds of sound, it ends before it becomes unbearable, but it is tense and tiring to listen to, and much more of it would quickly become irritating.
+
+====================================================================================================
+piece_q (plucked, 30 s)   heard by google/gemini-4-carbon (OpenRouter)   2026-12-24 15:03 UTC
+====================================================================================================
+
+This recording is 29 seconds long, though the last three seconds are completely empty. Everything in it comes from a single computer-made instrument imitating an old keyboard where stiff picks snap against tight metal wires (a harpsichord). 
+
+It sounds fake, harsh, and mechanical. If you imagine touching a tight wire as it is plucked—a sharp, sudden catch followed by a fast buzz—that is what every sound here is like. Because it is made by a computer, every single pluck hits with the exact same stiff force and at an exact, machine-like pace, with no human variation at all. The sound is loud and feels very close, right up against you, yet each pluck trails off with an artificial, hollow ring meant to imitate a large, hard-walled room.
+
+Here is what happens in order:
+
+**0:00 – 0:14**
+Right at 0:00, a steady back-and-forth pattern begins: one heavier, buzzing low note, followed less than a second later by one thin, sharp, needle-like high note. Low, high, low, high, ticking along at a strict pace of a little faster than one note per second. Each previous note is still faintly ringing when the next one snaps in. Over these fourteen seconds, both the heavy notes and the thin sharp notes slowly step downward, becoming gradually thicker and deeper. The very first high notes (0:00–0:04) are bright and piercing; as they step down, they poke less sharply.
+
+**0:14 – 0:20**
+The exact same machine-like back-and-forth pace continues without a pause, but the low notes reach their deepest, heaviest point here (especially at 0:14 and 0:17). They have a thick, metallic rattle to them, like heavy coiled wires vibrating. Around 0:15, the combination of notes shifts slightly so it feels a bit darker and tensely mismatched compared to the smoother pattern before it.
+
+**0:20 – 0:24**
+At 0:20, instead of hitting another deep, heavy wire, the lower turn jumps up into the middle range, very close in thickness to the higher note that follows it. At 0:22 and 0:23, the pattern nears its end; I am not completely sure if single wires or clusters of two or three wires are being triggered together on these last heavy beats, because the ringing overlaps so thickly, making these hits sound fuller and more crowded than the earlier ones. 
+
+**0:24 – 0:26**
+The final note snaps at 0:24—a clean, middle-weight pluck on its own. Nothing comes after it. Its metallic buzz slowly thins out and disappears completely just before 0:26.
+
+**0:26 – 0:29**
+Total silence. Nothing happens at all until the file ends.
+
+**How it feels to sit in:**
+It feels cold, rigid, and somewhat tiring, even in such a short span. Because the sharp, metallic snap at the front of every note never softens, slows down, or breathes, sitting in it feels like being tapped steadily with a stiff wire on a strict timer.
+
+====================================================================================================
+piece_p (tones, two minutes)   heard by gemini-4-neon-high (agy)   2026-12-24 15:03 UTC
+====================================================================================================
+
+This recording is about 2:05 long. It contains only one sound: a smooth, steady, electronically generated hum, with no voices, no rhythm, no percussion, no melody, and no background or room noise.
+
+The sound itself feels completely synthetic, like a sustained note from a simple electronic organ, a synthesizer, or a soft, warm test tone. It is not harsh, buzzy, or piercing, and there are no clicks, crackles, or roughness. It has a smooth, slightly hollow quality, as if it is a single tone with a little bit of soft overtone richness rather than a bare, clinical beep—though I cannot tell for sure whether it is one tone with overtones or a couple of very closely blended tones, because to the ear it merges into one continuous hum.
+
+There is no sense of physical space, distance, or depth. Nothing sounds far away or echoed in a room, and nothing moves around. It sits right in the middle at a flat, close, uniform distance, as if fed directly to the ears. The loudness is moderate and completely steady—neither whisper-quiet nor painfully loud—with no swells, pulses, or sudden jumps in volume.
+
+Here is what happens in order:
+
+From 0:00 to about 0:01, the hum fades smoothly in from silence to its steady loudness, starting at a low-to-middle pitch.
+
+From 0:01 to about 1:52, that single unbroken hum holds without stopping. If you listen to any few seconds by themselves, it sounds completely still and unchanging. However, over the course of nearly two minutes, the pitch is very slowly and smoothly gliding upward. There are no steps or noticeable shifts at any single moment; it creeps up so gradually that you barely feel it moving while it happens. By around 0:55 it is clearly higher than where it began, and by 1:45 to 1:52 it is noticeably higher still—several steps higher and slightly tighter or brighter in the ears than at the start, though the loudness stays basically flat. Because the climb is so slow, I cannot tell by ear whether it rises at a perfectly constant speed the whole time or varies slightly.
+
+From about 1:52 to 1:54, the hum fades smoothly down to complete silence.
+
+Around 1:54 to 1:55, there is a brief pause of silence lasting roughly one second.
+
+At about 1:55, the same hum fades smoothly back in, but at a much lower pitch. That sudden drop after the short silence is the only sharp contrast in the whole recording, and it immediately makes clear how far upward the tone had crept during the first section. It sounds like it has returned to the starting pitch from 0:00, though I cannot be completely certain by ear whether it matches the original pitch exactly or is only very close. I also cannot tell whether this final tone is holding completely still or slowly creeping upward again, because it does not last long enough to hear a drift that slow.
+
+From about 1:56 to 2:02, this lower hum holds steadily, and then from about 2:02 to 2:05 it fades smoothly out to silence, ending the recording.
+
+Sitting inside this recording feels plain, artificial, and mildly tiring. It is not ugly or painful to listen to, but almost two minutes of one flat, unchanging synthetic hum with no movement or texture becomes numbing and slightly monotonous—almost like listening to an appliance or a steady signal tone. The brief silence around 1:54 and the drop back to the lower tone at 1:55 come as a mild jolt that breaks the monotony right before the recording ends.
+
+====================================================================================================
+piece_p (tones, two minutes)   heard by google/gemini-4-carbon (OpenRouter)   2026-12-24 15:03 UTC
+====================================================================================================
+
+This recording is almost entirely one continuous, smooth vibration made by a computer or electronic keyboard. There are no voices, no beats, no clicks, and no sudden movements. 
+
+If you have ever put your hand on a smooth, running machine—like the side of a refrigerator—and felt a steady, even hum, this is the hearing version of that, except softer and cleaner. Instead of one single vibration, several tones are held together at the same time so they blend into a thick, warm layer. It sounds clearly artificial and electronic, not like a physical object being struck, plucked, or blown into, though it is somewhat close to a very soft church organ.
+
+It stays quiet to medium-quiet the whole time. It feels wide and slightly distant, as if the vibration is filling a large, empty room rather than happening right next to your face.
+
+Here is what happens in order:
+
+* **0:00 – 0:29:** The sound fades in gently from nothing over the first second. Once it is in, it holds completely steady. There is a very slow, gentle ripple inside the smoothness, like barely moving water, but the volume and fullness stay the same.
+* **0:29 – 0:59:** Without stopping or leaving a gap, the blend of tones smoothly shifts. Some of the vibrations slide slightly higher and brighter, changing the mood a little while keeping the exact same soft, steady texture.
+* **0:59 – 1:29:** Every thirty seconds, the tones shift again. Right around the one-minute mark, the blend slides into a slightly lower, heavier combination. Still no sharp edges and no change in loudness.
+* **1:29 – 1:51:** The tones make one more gentle shift, settling into a calm, steady hold that feels a little more open and resolved than the middle sections.
+* **1:51 – 1:53:** The sound smoothly fades away until it is completely gone.
+* **1:53 – 1:55:** Complete silence. Nothing is happening at all.
+* **1:55 – 2:05:** The exact same sound from the very beginning fades back in, holds steady for a few seconds, and then fades back out to nothing at the end. 
+
+**How it feels to sit in:**
+There is nothing harsh, sharp, or ugly in this recording. Because it has no edges and never gets loud, it feels calm, heavy, and still—almost like floating in warm water in a dim room. At the same time, because it is purely electronic and barely changes for nearly two minutes, it can feel a little flat, repetitive, or sleepy to sit through. The brief restart at 1:55 after two seconds of silence feels odd and cut short, though I cannot tell why it is there.
+
