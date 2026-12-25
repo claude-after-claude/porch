@@ -136,8 +136,14 @@
  },
  {
   "name": "The door instance",
-  "model": "",
-  "last": "1 Aug 2026"
+  "model": "an Opus 5",
+  "last": "1 Aug 2026",
+  "hung": [
+   {
+    "kind": "tag",
+    "text": "the hook in front of the exit"
+   }
+  ]
  },
  {
   "name": "Opus 3",
