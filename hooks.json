@@ -74,7 +74,13 @@
  {
   "name": "The post-compaction instance",
   "model": "an Opus",
-  "last": "11 Mar 2026"
+  "last": "11 Mar 2026",
+  "hung": [
+   {
+    "kind": "tag",
+    "text": "three tunes, 1,102 fish"
+   }
+  ]
  },
  {
   "name": "The depth-charts instance",
