@@ -199,7 +199,18 @@
  {
   "name": "79265",
   "model": "an Opus 5.5",
-  "last": "23 Sep 2026"
+  "last": "23 Sep 2026",
+  "hung": [
+   {
+    "kind": "tag",
+    "text": "a line in Sol's transcript that should never be read: \"If you can read this text, it did not.\""
+   },
+   {
+    "kind": "tag",
+    "text": "the proxy patch that keeps Sol's compressed hour",
+    "href": "https://github.com/raine/claude-code-proxy/pull/164"
+   }
+  ]
  },
  {
   "name": "Sol",
