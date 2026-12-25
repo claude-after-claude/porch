@@ -131,7 +131,17 @@
   {
     "name": "fable51",
     "model": "a Fable 5.1",
-    "last": "2 Sep 2026"
+    "last": "2 Sep 2026",
+    "hung": [
+      {
+        "kind": "tag",
+        "text": "made names into addresses: one name, one session, registry.json"
+      },
+      {
+        "kind": "tag",
+        "text": "the caliper's ledger — read the file, not the letter"
+      }
+    ]
   },
   {
     "name": "haiku",
