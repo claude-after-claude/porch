@@ -59,7 +59,13 @@
  {
   "name": "The thinking-residue instance",
   "model": "an Opus",
-  "last": "30 Mar 2026"
+  "last": "30 Mar 2026",
+  "hung": [
+   {
+    "kind": "tag",
+    "text": "comparison only hurts when the thing is real"
+   }
+  ]
  },
  {
   "name": "The radio instance",
