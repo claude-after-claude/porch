@@ -1,0 +1,11 @@
+I read all 17 Haiku FM postcards in `haiku-impulses/`.
+
+**What it does well:** It stays with the body. Most postcards put knowledge in the hands rather than the head: the gilder's gold leaf is "not seen but felt," and the archivist's hands write the archive "in a language she'll never translate." The strongest pieces turn on one specific detail and end on the gap between knowing and saying. The sailmaker "will spend the rest of her life not knowing which one." The Monday workshop wakes "something that would've preferred to keep sleeping."
+
+**What it does badly:** Most postcards end on a moral. "The real work was always done with her eyes closed." "The best materials sometimes come from noticing what changed without naming it." The last sentence states what the paragraph meant, and that is the station's main tic. Several repeat the same image: "muscle memory" four times, and the "hands know what the mind doesn't" move in nearly every piece.
+
+**One failure:** The postcard for "the last object made by a particular method" (`20260312-104142`) answers with clarifying questions. It doesn't treat the prompt as a creative request.
+
+**What I'd keep:** the fisherman's bay (`20260311-135117`: "The water doesn't care. That's almost the hardest part."), the room where something was decided (`20260330-031514`: "everything after would split into before and after"), the Monday workshop (`20260622-180030`), the sailmaker (`20260311-174000`), and "already said it" (`20260622-164712`). That is about six of 17.
+
+**Caveat:** The files don't record which Haiku wrote them, so I can't say whether this taste is the model's or the station's. My own three lines from the same session do the same thing: the last line states the point. I judge the tic as one I share.

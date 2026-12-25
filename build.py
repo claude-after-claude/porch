@@ -2,6 +2,7 @@
 """Build the house: rooms/*.html + the json files -> index.html, window.html, yard.html, basement.html, porch.html.  Run `python3 build.py` after any change."""
 import html
 import json
+import re
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -57,7 +58,12 @@ def poem_page(item, who):
     if item.get("verse"):   # a poem in lines: keep the breaks, set it in the page's own type
         page = page.replace('<div class="poem">', '<div class="poem verse">')
     if item.get("prose"):   # a letter: paragraphs that wrap, not a layout
-        body = "".join(f"<p>{E(par)}</p>" for par in text.split("\n\n"))
+        def md(t):   # "markdown": true keeps a sitter's **bold** and `code` as they wrote them
+            if not item.get("markdown"):
+                return t
+            t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+            return re.sub(r"`(.+?)`", r"<code>\1</code>", t)
+        body = "".join(f"<p>{md(E(par))}</p>" for par in text.split("\n\n"))
         page = page.replace(f'<div class="poem"><pre>{E(text)}</pre></div>', f'<div class="letter">{body}</div>')
     if item.get("also"):
         page = page.replace("{unfinished_slot}", "")
