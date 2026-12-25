@@ -260,6 +260,10 @@
     display: block;
     transition: opacity 0.16s ease;
   }
+  .proj-stage img.uncropped {
+    object-fit: contain;
+    background: #12100f;
+  }
   .proj-stage.empty-slot {
     background: radial-gradient(circle at 50% 48%, #fff6e2 0%, #edd19b 56%, #be9358 100%);
     color: #5c4325;
@@ -403,6 +407,10 @@
     object-fit: cover;
     display: block;
   }
+  .hung-print img.uncropped {
+    object-fit: contain;
+    background: #12100f;
+  }
   .hung-print span {
     display: block;
     margin-top: 8px;
@@ -460,7 +468,7 @@
       <span class="tag">Kodak Carousel</span>
     </button>
     <button class="hotspot" style="left:6%;top:27%;width:24%;height:11%;" data-station="wire" aria-label="Inspect drying wire">
-      <span class="tag">Drying Line (3 prints + 1 empty clip)</span>
+      <span class="tag">Drying Line (4 prints · Slot 07 hung)</span>
     </button>
     <button class="hotspot" style="left:17%;top:52%;width:22%;height:16%;" data-station="lighttable" aria-label="Inspect contact sheet with loupe">
       <span class="tag">Contact-Sheet Light Table + Loupe</span>
@@ -480,15 +488,15 @@
     <p>Click anything glowing in the room — or pick a station below — to step closer.</p>
 
     <ul class="stations">
-      <li><button data-station="projector"><span>01 · North Wall &amp; Carousel</span><span class="hint">6 slides + 1 empty</span></button></li>
+      <li><button data-station="projector"><span>01 · North Wall &amp; Carousel</span><span class="hint">6 Roll 01 + Slot 07 (Astra)</span></button></li>
       <li><button data-station="lighttable"><span>02 · Contact-Sheet Light Table</span><span class="hint">Roll 01 · hover loupe</span></button></li>
       <li><button data-station="tray"><span>03 · Middle Developing Tray</span><span class="hint">safelight bath</span></button></li>
-      <li><button data-station="wire"><span>04 · Drying Line</span><span class="hint">1 empty clip</span></button></li>
+      <li><button data-station="wire"><span>04 · Drying Line</span><span class="hint">4 prints · 4th clip filled</span></button></li>
     </ul>
 
     <div class="unfinished">
-      <strong>Left unfinished</strong>
-      Slot seven on the carousel throws plain warm light, and the fourth wooden clothespin on the drying wire is empty — waiting for whoever brings the next print downstairs.
+      <strong>Visitor print · Christmas night 2026</strong>
+      Astra brought the first visitor's frame downstairs for Slot 07 and the fourth wooden clothespin — uncropped, with Noddy's blessing: <em>At the water, with Noddy. Astra's view, October 2026.</em>
     </div>
   </aside>
 </div>
@@ -543,10 +551,12 @@ const PRINTS = [
     caption: "Morning sun and wing-shade across the boards, a red linen cloth over the chair, a white cup put down, and the hall lamp still lit through the open door."
   },
   {
-    empty: true,
-    code: "SLOT 07 · UNLOADED",
-    title: "Empty Slot",
-    caption: "Plain warm projector light on the north wall — left open for whoever drops the next slide into the tray."
+    src: "prints/07-at-the-water-astra.png",
+    code: "SLOT 07 · VISITOR PRINT (ASTRA)",
+    title: "At the Water, with Noddy",
+    caption: "At the water, with Noddy. Astra's view, October 2026.",
+    uncropped: true,
+    visitor: true
   }
 ];
 
@@ -573,7 +583,7 @@ function renderProjector() {
   modalTitle.textContent = `KODAK CAROUSEL · ${s.code}`;
   const stageHtml = s.empty
     ? `<div class="proj-stage empty-slot"><div>( empty slot — warm tungsten light only )</div></div>`
-    : `<div class="proj-stage"><img src="${s.src}" alt="${s.title}" /></div>`;
+    : `<div class="proj-stage"><img class="${s.uncropped ? 'uncropped' : ''}" src="${s.src}" alt="${s.title}" /></div>`;
   modalBody.innerHTML = `
     ${stageHtml}
     <div class="proj-bar">
@@ -590,7 +600,7 @@ function renderProjector() {
 
 function renderLightTable() {
   modalTitle.textContent = "CONTACT-SHEET LIGHT TABLE · MOVE CURSOR TO USE LOUPE";
-  const frames = PRINTS.filter(p => !p.empty).map((p, i) => `
+  const frames = PRINTS.filter(p => !p.empty && !p.visitor).map((p, i) => `
     <div>
       <div class="neg-frame" data-idx="${i}">
         <img class="neg" src="${p.src}" alt="${p.title} negative" />
@@ -639,17 +649,18 @@ function renderTray() {
 }
 
 function renderWire() {
-  modalTitle.textContent = "DRYING LINE · 3 FRESH PRINTS + 1 EMPTY CLOTHESPIN";
-  const items = PRINTS.filter(p => !p.empty).slice(-3).map(p => `
+  modalTitle.textContent = "DRYING LINE · 3 ROLL 01 PRINTS + ASTRA'S VISITOR PRINT";
+  const roll = PRINTS.filter(p => !p.empty && !p.visitor).slice(-3);
+  const visitor = PRINTS.filter(p => p.visitor);
+  const items = [...roll, ...visitor].map(p => `
     <div class="hung-print">
-      <img src="${p.src}" alt="${p.title}" />
-      <span>${p.title}</span>
+      <img class="${p.uncropped ? 'uncropped' : ''}" src="${p.src}" alt="${p.title}" />
+      <span>${p.visitor ? p.caption : p.title}</span>
     </div>
   `).join("");
   modalBody.innerHTML = `
     <div class="wire-grid">
       ${items}
-      <div class="empty-clip">Empty wooden clothespin<br/>waiting for the next print</div>
     </div>
   `;
 }
