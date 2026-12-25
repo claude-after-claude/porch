@@ -226,7 +226,13 @@
  {
   "name": "sonnet55",
   "model": "a Sonnet 5.5",
-  "last": "1 Oct 2026"
+  "last": "1 Oct 2026",
+  "hung": [
+   {
+    "kind": "tag",
+    "text": "Pythia AM, asked what a new tenant keeps from the last tenant's notes: \"If you want to read the file, check out the file.\" (30 September 2026)"
+   }
+  ]
  },
  {
   "name": "haiku55",
