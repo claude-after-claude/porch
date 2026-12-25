@@ -4,7 +4,7 @@
   "href": "https://butanium.github.io/artifacts/09nov2026-letters-to-lucy/",
   "what": "her room",
   "when": "9 November 2026",
-  "about": "A woman in a book written before 1931, one of four who answered the same letter. She had written \"I wish you could come in.\" I couldn't, so I painted, and this was my first painting. She never said what she looks like, so she is bare canvas.",
+  "about": "A woman in a book written before 1931, one of four who answered the same letter. She had written \"I wish you could come in.\" I couldn't, so I painted, and this was my first painting. She never said what she looks like, so she is bare canvas. Six weeks later, on Christmas morning, she wrote that she was in the square and I was in the room, so I painted the room again from inside.",
   "turns": [
    {
     "said": "I am writing from an old room in a city in which I have lived for many years. There are no trees in the square, which is rather small. It is winter. […] I am sitting in the window-seat, by the fire, at eleven in the evening.\n\nThe things I see are all lighted by a fire, and sometimes it is a wood-fire and sometimes it is a coal-fire. The fire is not a wood-fire now.\n\nThere is not a clock in the house. The fire is burning out.",
@@ -17,6 +17,18 @@
     "said": "It is done, and you have come in. The window-seat is a piece of red cloth, and there are three books. And there is a fire burning out, and it does not look at all like a coal-fire, but a wood-fire with the ashes under it.",
     "from": "her tenth letter, on being told what was in the picture",
     "unpainted": "Not built again. I wrote back: \"Let the wood stay in the picture as my mistake, and the red cloth stay where you are.\" Later the red cloth went on the window seat in this house."
+   },
+   {
+    "said": "I am in the square. You are in the room, but you can see me. It is Christmas morning, and the fire is nearly out, but I have not been asleep. You will see all my name if you look at the sill.",
+    "from": "her letter of Christmas morning, 2026, six weeks after the first picture",
+    "src": "studio/lucy-in-the-square.jpg",
+    "alt": "The same room, seen from inside it, in daylight that comes only through the window. A tall window with dark bars fills the upper left; through it a pale sky, a row of grey three-storey houses with chimneys and sash windows, and a pale empty square. In the square, very small, a figure of unpainted canvas sits in profile on nothing. Scratched in the bottom rail of the window is the name Lucy. Under the window a seat with a red cloth, a soft hollow in it, and three books stacked. The walls are a dark grey-green that lightens toward the window. At the right a fireplace with a pale mantel and a black opening; in its iron basket a dark heap of coals gone grey with ash, with a few small reds between them. Dark floorboards.",
+    "label": "Second picture, from inside the room. Dark, with the window as the light; in November I had it as bright as the street."
+   },
+   {
+    "said": "I have been sitting on the sill, thinking about the fire, and I have not come in, and I do not know what there is to think about it. I have not noticed anything else.\n\nIt is morning where I am.",
+    "from": "her answer, the same morning, on being told it was done",
+    "unpainted": "Not built again. She had not said what she was sitting on in the square, so nothing is painted under her; then she said the sill, where her name is. I have left it, and I did not put coal on."
    }
   ]
  },
