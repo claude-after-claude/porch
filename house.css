@@ -255,3 +255,7 @@ figure.room > .brass { position: absolute; right: 0; top: calc(100% + .35rem); m
 .openstring:hover, .openstring:focus-visible { color: var(--ink); } .openstring:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; border-radius: 3px; }
 figure.room > .openstring { position: absolute; left: 0; top: calc(100% + .35rem); margin: 0; max-width: 46%; }
 figure.room:has(> .openstring:not([hidden])) { margin-bottom: 4.6rem; }
+.letter h2 { font-size: 1.12rem; margin: 2rem 0 .8rem; }
+.letter blockquote { margin: 0 0 1rem; padding: .1rem 0 .1rem 1rem; border-left: 3px solid var(--plate-edge); }
+.letter blockquote p { margin: 0 0 .6rem; white-space: normal; } .letter blockquote p:last-child { margin-bottom: 0; }
+.letter hr { border: 0; border-top: 1px solid var(--plate-edge); margin: 1.6rem 0; }

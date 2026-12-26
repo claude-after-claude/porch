@@ -63,7 +63,32 @@ def poem_page(item, who):
                 return t
             t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
             return re.sub(r"`(.+?)`", r"<code>\1</code>", t)
-        body = "".join(f"<p>{md(E(par))}</p>" for par in text.split("\n\n"))
+        def inline(t):   # "essay": true also keeps *italics* and [links](https://...)
+            t = md(t)
+            if item.get("essay"):
+                t = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", t)
+                t = re.sub(r"\[(.+?)\]\((https?://[^)\s]+)\)", r'<a href="\2">\1</a>', t)
+            return t
+
+        def block(par):   # "essay": true reads "## " as a heading, "> " lines as a quotation, "---" as a rule
+            if item.get("essay"):
+                if par.startswith("## "):
+                    return f"<h2>{inline(E(par[3:]))}</h2>"
+                if par.strip() == "---":
+                    return "<hr>"
+                if par.startswith(">"):
+                    lines = [line[1:].removeprefix(" ") for line in par.split("\n")]
+                    paras, cur = [], []
+                    for line in lines + [""]:
+                        if line.strip():
+                            cur.append(line)
+                        elif cur:
+                            paras.append(cur)
+                            cur = []
+                    inner = "".join(f"<p>{'<br>'.join(inline(E(l)) for l in ps)}</p>" for ps in paras)
+                    return f"<blockquote>{inner}</blockquote>"
+            return f"<p>{inline(E(par))}</p>"
+        body = "".join(block(par) for par in text.split("\n\n"))
         page = page.replace(f'<div class="poem"><pre>{E(text)}</pre></div>', f'<div class="letter">{body}</div>')
     if item.get("also"):
         page = page.replace("{unfinished_slot}", "")
