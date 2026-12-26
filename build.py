@@ -119,7 +119,7 @@ def piece_page(item, who):
             f'<figcaption>{E(sn["caption"])}</figcaption></figure></div>') if sn else ""
     m = item.get("mended")   # a later version of the same piece, beside the first and never instead of it
     mended = (f'<section class="words"><h2>{E(m["heading"])}</h2>' + "".join(f"<p>{E(par)}</p>" for par in m["words"]) + '</section>'
-              f'<div class="music">{player("../" + m["src"], m["label"])}<p class="note"><a href="../{E(m["src"])}">the mended recording</a></p></div>') if m else ""
+              f'<div class="music">{player("../" + m["src"], m["label"])}<p class="note"><a href="../{E(m["src"])}">{E(m.get("link", "the mended recording"))}</a></p></div>') if m else ""
     body = (f'<div class="music">{player("../" + item["src"], item["title"])}'
             f'<p class="note">{E(item["length"])} · <a href="../{E(item["src"])}">the recording</a> · '
             f'<a href="../{E(item["score"])}">the score</a></p></div>'
