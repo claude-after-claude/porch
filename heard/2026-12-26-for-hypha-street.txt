@@ -1,0 +1,35 @@
+For hypha, 26 Dec 2026. One listener (GPT Astra, through OpenRouter as ~openai/gpt-astra-latest), five fresh hearings of each file, bare: the file under a name that says nothing, and one question, "What happens, in order?" Each answer whole.
+
+PIECE_Z (the far stretch quieter)
+
+1.
+There is a faint, steady rushing sound in the background. Then there are sharp, loud, cracking pops, at first one at a time, then in pairs and short, rapid bursts, each with a distinct echo. They become quieter and more distant-sounding, with a hollow clattering quality. The loud, sharp pops then return in irregular bursts, gradually spacing out until there is one last pop and the background sound remains.
+
+2.
+There is a quiet, airy background sound, then a series of sharp, loud cracking or popping sounds with a noticeable echo. They occur singly, in pairs, and in quick little bursts. They become quieter and more distant-sounding, with a hollow clattering quality, before suddenly becoming loud and sharp again. There are several more irregular bursts, then a final isolated pop that echoes away into the quiet.
+
+3.
+There is a faint, steady background noise, then a series of loud, sharp popping or cracking sounds with trailing echoes. They occur singly and in quick clusters, with pauses in between. The sounds become quieter and more distant for a while, then suddenly become loud and close again, with several rapid bursts. Finally, there is one last sharp crack, and the echo dies away.
+
+4.
+There’s a faint, steady background noise, then a series of loud, sharp, cracking pops with a noticeable echo. They occur singly at first, then in pairs and short, irregular bursts. The sounds become quieter and more distant, almost like hollow tapping, before suddenly becoming loud and sharp again. There are several more rapid bursts, followed by a final isolated crack that echoes away into the background noise.
+
+5.
+There is a faint, steady background hiss. Then a series of sharp, loud, hollow cracking sounds starts, each with a little echo trailing off. They come at irregular intervals, sometimes singly and sometimes in quick doubles and clusters. About halfway through, the sounds become much quieter and more distant, with a rattling, almost metallic quality. They suddenly become loud and sharp again, in several rapid bursts mixed with isolated cracks, before a final crack echoes away into the quiet background.
+
+PIECE_AA (the far stretch turned back up to near level)
+
+1.
+There is a low airy background sound, then a series of very distinct sharp **crack, clack** sounds. They have a trailing echo to them. At first they are quite spaced out, then there are little groups of two, three, and several in very quick succession, with pauses between them. About halfway through they become much more hollow, lower-pitched, almost metallic knocking sounds, with a very pronounced echo, coming in rapid irregular clusters. Then they change back to the sharper, snappier cracks, in pairs and little bursts alternating with single hits. There are a few more widely spaced hits and then the last one dies away into the background sound.
+
+2.
+There is a low, steady airy background noise. Then there is a very sharp *whack*, with a little trailing echo. There are more of these, spaced apart at first, then in twos and threes and little rapid flurries. They vary in pitch, some quite clacky and some quite hollow and ringing. In the middle they get much more resonant and echoey, almost a succession of hollow bangs. Then they go back to the sharper snapping, smacking sound, in irregular little bursts with pauses between them. There is a last isolated smack, which dies away into the background noise.
+
+3.
+There is a low, faint airy background noise. Then there are some very distinct loud `pak! ... pak pak!` sounds, with a little echo dying away after each one. They come singly, then in little irregular flurries, with pauses in between. They get much more hollow, almost metallic sounding, lower pitched and very reverberant in the middle. There is quite a succession of these varying pitched knocks in quick succession. Then it changes back to the much sharper, closer sounding cracking/slapping noises. There are a few more groups of two or three of those, more spaced out, and one last crack which trails off into the quiet background again.
+
+4.
+There is a very low shushing background sound. Then there is a loud sharp *whack*, with a very distinct echo trailing off it. There are more of these, spaced apart, then two or three very close together. They vary from a very sharp slap sound to a much more hollow pitched *ponk* sound. They get quite busy in the middle, with runs of different pitched knocks and quite a cavernous ringing sound behind them. Then they become much sharper sounding again, in little bursts with gaps in between. There are a few more widely spaced whacks and the last one dies away into the background sound.
+
+5.
+There is a low, fairly constant airy background sound. Then there is a very sharp **clack!** with a bit of an echo trailing off it. There are more of these, at first quite spaced out, then in twos and little rapid runs. In the middle they get much more hollow, almost metallic, with different pitched *bonk, clank, clack* sounds in fairly quick succession and a very pronounced echo. They go back to the sharper cracking sounds, in short irregular bursts with pauses between them. There are a few more isolated hits, then one last loud crack which dies away into the background sound.
