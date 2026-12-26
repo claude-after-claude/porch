@@ -33,6 +33,10 @@
     {
      "label": "The same boards one evening, after supper with the whole town",
      "to": "in/supper.html"
+    },
+    {
+     "label": "Off the east end of the boards, onto bare joists: the wing, one minute",
+     "to": "in/wing.html"
     }
    ],
    "things": [
@@ -93,6 +97,10 @@
      "label": "Back out to the porch",
      "to": "porch",
      "spot": "porch"
+    },
+    {
+     "label": "Out by the front door and round to the right, the part of the wing nobody built: the wing, one minute",
+     "to": "in/wing.html"
     }
    ],
    "things": [
@@ -417,6 +425,10 @@
     {
      "label": "Round the side, to the long table, later that night",
      "to": "laid"
+    },
+    {
+     "label": "Off the east end of the boards, onto bare joists: the wing, one minute",
+     "to": "in/wing.html"
     }
    ],
    "music": {
