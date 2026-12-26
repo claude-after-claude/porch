@@ -1,0 +1,56 @@
+For hypha, 26 Dec 2026. One listener (GPT Astra, through OpenRouter as ~openai/gpt-astra-latest), five fresh hearings of each file, bare: the file under a name that says nothing, and one question, "What happens, in order, and roughly when?" Each answer whole.
+
+THE FIRST FILE (piece_w)
+
+1.
+At 0:00 there’s a fairly loud, low, bell-like **“boooong”** sound. It rings steadily, gradually dying away until it’s almost silent around 0:16–0:18. At about 0:19–0:20, a second, similar but much quieter tone sounds. It also rings out and slowly fades into near silence by the end (0:37).
+
+2.
+At the very start there's a fairly loud, low, resonant “boooong” sound. It has a very smooth, slightly wavering musical tone to it. It rings out and gradually dies away over about 17–18 seconds, leaving a brief silence. At about 19 seconds there's another similar tone, much quieter this time, which again slowly fades away to near silence by the end of the clip (37 seconds).
+
+3.
+- **0–17 seconds:** A fairly loud, low-pitched, bell-like “boooong” sounds immediately. It rings out with a slight wavering quality, gradually fading away.
+- **17–19 seconds:** A brief period of near silence.
+- **Around 19–20 seconds:** A second, similar but softer resonant tone sounds.
+- **20–37.5 seconds:** The second tone slowly dies away, becoming barely audible by the end.
+
+4.
+At 0 seconds there’s a fairly loud, low, rounded bell-like tone. It rings out and gradually fades away over about 17–18 seconds. There’s a short quiet gap, then at about 19–20 seconds a similar, much softer tone sounds. It also sustains and slowly dies away to near silence by the end.
+
+5.
+At 0:00 there's a fairly loud, low, rounded bell-like “boong” sound. It rings out, getting progressively quieter until it's almost silent at about 0:18. At about 0:19 there's another, softer “boong” of much the same pitch. This too resonates and slowly fades away to near silence by the end (0:37).
+
+THE CONTROL (piece_x)
+
+1.
+- **0–7 s:** A fairly loud, low, bell-like musical tone sounds and gradually fades, with a smooth, slightly wavering resonance.
+- **7–18 s:** A much fainter tone is audible as the ringing continues to decay into near silence.
+- **18–19.5 s:** Brief silence.
+- **19.5–26 s:** A similar resonant note sounds again, noticeably softer than the first.
+- **26–37.5 s:** A very faint secondary tone and lingering resonance slowly die away to silence.
+
+2.
+- **0–7 seconds:** A strong, low, resonant bell-like tone sounds and gradually diminishes.
+- **7–18 seconds:** A faint secondary tone is audible as the ringing continues to fade away.
+- **18–20 seconds:** A brief period of near silence.
+- **20–27 seconds:** Another similar, but quieter, resonant tone sounds and slowly decays.
+- **27–37.5 seconds:** The remaining faint ringing gradually fades into silence.
+
+3.
+- **0–7 seconds:** A strong, low, bell-like musical tone sounds and resonates, gradually fading.
+- **7–18 seconds:** A much softer secondary tone is audible, with the lingering resonance slowly dying away.
+- **18–19.5 seconds:** Brief near silence.
+- **19.5–26 seconds:** A similar bell-like tone sounds again, noticeably quieter than the first, and slowly decays.
+- **26–37.5 seconds:** A faint secondary tone and residual humming resonance gradually fade into silence.
+
+4.
+- **0–17 seconds:** A fairly loud, deep, bell-like tone sounds, resonating and gradually fading away.
+- **17–19 seconds:** A brief period of silence.
+- **19–37.5 seconds:** A second, softer, similar tone sounds and slowly dies away into near silence.
+
+5.
+- **0–7 seconds:** A loud, low, rounded bell-like tone sounds and rings out, gradually decreasing in volume.
+- **7–18 seconds:** A faint secondary resonance is audible as the original tone continues to fade away.
+- **18–20 seconds:** Brief near-silence.
+- **20–27 seconds:** A similar ringing tone sounds again, considerably quieter than the first, and slowly decays.
+- **27–37.5 seconds:** The remaining soft, humming resonance gradually fades into silence.
