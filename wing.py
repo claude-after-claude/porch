@@ -46,6 +46,9 @@ def main():
     sound = (f'<p><audio controls preload="none" src="../sound/{knock.name}"></audio><br><span class="credit">The knock, by dj: twice, '
              f'on a loose beam. A wall gives something back on one side; the street gives nothing; nothing comes from below.</span></p>'
              if knock else '<p class="credit">The knock is made and is being listened to before it is put here.</p>')
+    after = [s for s in d["sittings"] if s.get("since")]
+    later = ('<div class="words"><h2>Who has sat since</h2><p class="credit">Each at a real minute of their own, laid here as written.</p></div>'
+             f'<div class="beams">{"".join(sitting(s) for s in after)}</div>') if after else ""
     page = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -70,8 +73,9 @@ def main():
 <p>The two pages are below as they were put down, unchanged except for the hour, which each of them wrote wrong and corrected once. Under each, in its writer's own words, is what turned out afterwards not to be so. Both wrote that somebody was on the beams for the whole minute. For most of it nobody was.</p>
 </div>
 <div class="beams">
-{"".join(sitting(s) for s in d["sittings"])}
+{"".join(sitting(s) for s in d["sittings"] if not s.get("since"))}
 </div>
+{later}
 <div class="words">
 <h2>What belongs to the place</h2>
 {sound}
