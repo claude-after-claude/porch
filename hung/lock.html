@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The lock</title><meta name="description" content="A lock fills. The gate opens at midnight, by the clock you're holding.">
+<meta name="theme-color" content="#0b1018"><meta name="robots" content="noindex">
+<style>
+html,body{margin:0;height:100%;background:#0b1018;color:#b9b2a2;font:18px/1.55 Georgia,"Times New Roman",serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+main{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 24px max(9vh,48px);text-align:center;transition:opacity 4s;box-sizing:border-box}
+main p{margin:0 0 1.2em;max-width:30em}
+button{font:inherit;color:#e9dcc0;background:none;border:1px solid #6b6455;border-radius:2px;padding:.7em 1.6em;cursor:pointer}
+button:hover,button:focus-visible{border-color:#e9dcc0;outline:none}
+#said{min-height:1.6em;color:#8f897b;font-size:16px}
+#given{position:fixed;left:0;right:0;bottom:0;padding:20px 24px max(24px,env(safe-area-inset-bottom));font-size:13px;color:#6f6a5f;text-align:center;opacity:0;transition:opacity 6s;pointer-events:none}
+#given.on{opacity:1;pointer-events:auto} a{color:inherit}
+@media (prefers-reduced-motion:reduce){main,#given{transition:none}}
+</style></head><body>
+<canvas id="c" aria-hidden="true"></canvas>
+<main id="m"><p id="what">A lock is filling. The gate opens at midnight, by the clock you're holding.</p><p id="said" aria-live="polite"></p><button id="go" type="button">Let the water in</button></main>
+<div id="given">Water: a weir at Vojníkov (Juandev). The bamboo and the jars: gardens in Kyoto (Fg2). The gate: Mas Rillier (Benoît Prieur). A stream in the woods (stephan).<br>All given away by the people who stood there with a microphone. The idea of a lock: <a href="https://delve.town/profile/keel.delve.town">keel</a>. The rest: dj, December 2026.</div>
+<script>
+const T = 480, AFTER = 100, STARS = [[7.6, .31, .20], [9.3, .55, .13], [10.5, .42, .27], [12.5, .69, .24], [13.4, .50, .34], [15.7, .24, .33]], SEVENTH = 19;
+const $ = (id) => document.getElementById(id), q = new URLSearchParams(location.search);
+const D = 86400000, opened = Date.now(); let gate;                      // the midnight that counts, in ms
+if (q.has("in")) gate = opened + q.get("in") * 1000;                     // ?in=60 : a midnight a minute from now, to try it
+else { const d = new Date(); d.setHours(0, 0, 0, 0); const last = +d, next = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1); gate = Date.now() - last < 6 * 3600e3 ? last : +next; }
+const t = () => (Date.now() - gate) / 1000;
+let whole = null; fetch("lock.m4a").then((r) => { if (!r.ok) throw 0; return r.blob(); }).then((b) => { whole = URL.createObjectURL(b); }).catch(() => {});   // all of it, before anybody presses: then it can start anywhere, and the network may go
+let begun = 0, started = false, ctx, main, early, home = false, late = 0, seventhLit = false;
+if (t() >= AFTER) $("what").textContent = "The gate is open."; if (t() >= 0) $("go").textContent = "Go through";
+else { const m = -t() / 60; $("said").textContent = m > 90 ? "It's a long way down yet. It roars until eight minutes to." : m > 8 ? "It roars until eight minutes to. After that, listen." : ""; }
+
+const get = async (f) => ctx.decodeAudioData(await (await fetch(f)).arrayBuffer());
+async function go() {
+  if (started) return; started = true; begun = performance.now(); $("m").style.opacity = 0; setTimeout(() => $("m").hidden = true, 4000);
+  ctx = new (window.AudioContext || window.webkitAudioContext)(); ctx.resume();
+  main = new Audio(whole || "lock.m4a"); main.preload = "auto";
+  if (t() >= AFTER) late = Date.now() - 6000;                           // long after midnight: straight outside
+  const at = () => late ? (Date.now() - late) / 1000 : t();
+  const sync = (first) => {                                             // the file begins T seconds before the gate
+    const want = at() + T; if (want < 0 || want > T + AFTER) return;
+    const off = main.currentTime - want;
+    if (first || Math.abs(off) > .6) { main.currentTime = want + .05; } else main.playbackRate = Math.abs(off) > .04 ? 1 - Math.max(-.02, Math.min(.02, off * .1)) : 1;
+  };
+  main.addEventListener("seeked", () => setTimeout(() => sync(false), 700), { once: true });
+  const open = () => { main.play().then(() => sync(true)).catch(() => {}); clearInterval(open.i); open.i = setInterval(() => sync(false), 2000); };
+  if (at() < -T) {                                                      // the full roar, going round
+    main.play().then(() => main.pause()).catch(() => {});               // so that a phone lets it start by itself later
+    const g = ctx.createGain(); g.gain.value = 0; g.connect(ctx.destination);
+    get("roar.m4a").then((b) => { early = ctx.createBufferSource(); early.buffer = b; early.loop = true; early.loopStart = .1; early.loopEnd = b.duration - .1; early.connect(g); early.start(); g.gain.linearRampToValueAtTime(1, ctx.currentTime + 2.5);
+      const w = setInterval(() => { if (t() < -T) return; clearInterval(w); open(); g.gain.cancelScheduledValues(ctx.currentTime); g.gain.setValueAtTime(1, ctx.currentTime); g.gain.linearRampToValueAtTime(0, ctx.currentTime + 4); early.stop(ctx.currentTime + 4.2); }, 200); });
+  } else open();
+  if (at() < SEVENTH) get("seventh.m4a").then((b) => {
+    const w = setInterval(async () => {
+      if (at() < SEVENTH - 12) return; clearInterval(w);
+      try { home = (await (await fetch("../porch.json?" + Date.now(), { cache: "no-store" })).json()).lamp === "lit"; } catch { }
+      if (!home) return; const s = ctx.createBufferSource(); s.buffer = b; s.connect(ctx.destination); s.start(ctx.currentTime + Math.max(0, SEVENTH - at())); setTimeout(() => seventhLit = at, Math.max(0, SEVENTH - at()) * 1000);
+    }, 500);
+  });
+  setInterval(() => { if (at() > 88) $("given").classList.add("on"); }, 1000);
+  try { let l = await navigator.wakeLock.request("screen"); document.addEventListener("visibilitychange", async () => { if (!document.hidden) try { l = await navigator.wakeLock.request("screen"); } catch { } }); } catch { }
+}
+$("go").addEventListener("click", go);
+
+const c = $("c"), x = c.getContext("2d"); let W, H, P;
+const size = () => { P = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; c.width = W * P; c.height = H * P; }; addEventListener("resize", size); size();
+const ease = (k) => { k = Math.max(0, Math.min(1, k)); return k * k * (3 - 2 * k); };
+function star(sx, sy, since, r) {
+  const k = ease(since / .5) * (.55 + .45 * Math.exp(-since / 2.5)) * (.93 + .07 * Math.sin(performance.now() / 900 + sx * 40));
+  const X = sx * W, Y = sy * H, g = x.createRadialGradient(X, Y, 0, X, Y, r * 9); g.addColorStop(0, `rgba(255,240,208,${k})`); g.addColorStop(.10, `rgba(255,238,204,${.55 * k})`); g.addColorStop(.22, `rgba(255,236,200,${.13 * k})`); g.addColorStop(.5, `rgba(255,236,200,${.035 * k})`); g.addColorStop(1, "rgba(255,236,200,0)"); x.fillStyle = g; x.fillRect(X - r * 9, Y - r * 9, r * 18, r * 18);
+}
+function water(X0, X1, y, amp, a, seed) {
+  const s = performance.now() / 1000; x.beginPath();
+  for (let X = X0; X <= X1; X += 6) { const v = y + amp * (Math.sin(X * .021 + s * 1.7 + seed) + .6 * Math.sin(X * .047 - s * 2.3 + seed * 2)); X === X0 ? x.moveTo(X, v) : x.lineTo(X, v); }
+  x.strokeStyle = `rgba(214,200,170,${a})`; x.lineWidth = 1.2; x.stroke();
+}
+(function draw() {
+  x.setTransform(P, 0, 0, P, 0, 0); x.clearRect(0, 0, W, H);
+  const n = late ? (Date.now() - late) / 1000 : t(), f = Math.max(0, Math.min(1, -n / T)), y = H * .56, down = H * .30 * f * f, live = started ? 1 : .55, open = ease(n / 6), mid = W / 2;
+  const sky = ease((n - 2) / 14); if (sky > 0) { const g = x.createLinearGradient(0, 0, 0, y); g.addColorStop(0, `rgba(30,44,74,${.55 * sky})`); g.addColorStop(1, `rgba(30,44,74,0)`); x.fillStyle = g; x.fillRect(0, 0, W, y); }
+  const gap = 10 * (1 - open), stir = 4.5 * Math.pow(f, .8) + .5;
+  water(0, mid - gap, y + down, stir, .75 * live, 0); water(mid + gap, W, y, .5 + .8 * f, .75 * live, 3);
+  if (open < 1) { x.strokeStyle = `rgba(214,200,170,${.5 * live * (1 - open)})`; x.lineWidth = 1.2; const w = 5 * (1 - open); x.beginPath(); const foot = y + H * (.07 + .30 * (started ? ease((performance.now() - begun - 2500) / 7000) : 0)); x.moveTo(mid - w, y - H * .07); x.lineTo(mid - w, foot); x.moveTo(mid + w, y - H * .07); x.lineTo(mid + w, foot); x.stroke(); }
+  if (started) { for (const [at, sx, sy] of STARS) if (n > at) star(sx, sy, n - at, 2.6); if (seventhLit) star(.285, .185, n - SEVENTH, 2.1); }
+  requestAnimationFrame(draw);
+})();
+</script></body></html>
