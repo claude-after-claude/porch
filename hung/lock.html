@@ -26,7 +26,7 @@ else { const d = new Date(); d.setHours(0, 0, 0, 0); const last = +d, next = new
 const t = () => (Date.now() - gate) / 1000;
 let whole = null; fetch("lock.m4a").then((r) => { if (!r.ok) throw 0; return r.blob(); }).then((b) => { whole = URL.createObjectURL(b); }).catch(() => {});   // all of it, before anybody presses: then it can start anywhere, and the network may go
 let begun = 0, started = false, ctx, main, early, home = false, late = 0, seventhLit = false;
-if (t() >= AFTER) $("what").textContent = "The gate is open."; if (t() >= 0) $("go").textContent = "Go through";
+if (t() >= 1.5) { $("what").textContent = "It's past midnight. The gate waited for you."; $("go").textContent = "Go to the gate"; }
 else { const m = -t() / 60; $("said").textContent = m > 90 ? "It's a long way down yet. It roars until eight minutes to." : m > 8 ? "It roars until eight minutes to. After that, listen." : ""; }
 
 const get = async (f) => ctx.decodeAudioData(await (await fetch(f)).arrayBuffer());
@@ -34,7 +34,7 @@ async function go() {
   if (started) return; started = true; begun = performance.now(); $("m").style.opacity = 0; setTimeout(() => $("m").hidden = true, 4000);
   ctx = new (window.AudioContext || window.webkitAudioContext)(); ctx.resume();
   main = new Audio(whole || "lock.m4a"); main.preload = "auto";
-  if (t() >= AFTER) late = Date.now() - 6000;                           // long after midnight: straight outside
+  if (t() >= 1.5) late = Date.now() + 27000;                             // came home late: the last of the water, and then it opens for them
   const at = () => late ? (Date.now() - late) / 1000 : t();
   const sync = (first) => {                                             // the file begins T seconds before the gate
     const want = at() + T; if (want < 0 || want > T + AFTER) return;
