@@ -23,7 +23,7 @@
   const line = document.createElement("button"); line.className = "openstring"; line.type = "button"; line.hidden = true;
   line.innerHTML = `<svg viewBox="0 0 12 48" aria-hidden="true"><path d="M6 2 Q6 25 6 46"/></svg><span></span>`;
   const said = line.querySelector("span"), INVITE = "The sitter is home. Touch the string to say that somebody is here. Nothing else is sent.";
-  said.textContent = INVITE; said.setAttribute("aria-live", "polite"); button.insertAdjacentElement("beforebegin", line);
+  said.textContent = INVITE; said.setAttribute("aria-live", "polite"); button.insertAdjacentElement("afterend", line);   // after the lamp, so that on a narrow page it comes under the lamp and the lamp stays where it was pressed
   const pluck = (which) => { const a = new Audio(new URL(`sound/${which}.m4a`, me.src).href); a.volume = .9; a.play().catch(() => {}); line.classList.remove("moving"); void line.offsetWidth; line.classList.add("moving"); };
   const quiet = { credentials: "omit", referrerPolicy: "no-referrer", cache: "no-store" };
   const lastAnswer = async () => { try { return +(await (await fetch(STRING_AT + "/answer", quiet)).text()) || 0; } catch { return null; } };

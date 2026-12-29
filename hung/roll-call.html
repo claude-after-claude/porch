@@ -8,6 +8,8 @@
 <link rel="stylesheet" href="../house.css">
 <style>
 .rail { list-style: none; margin: 0; padding: 1.1rem .4rem .5rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(6.9rem, 1fr)); gap: .1rem .2rem; background: #16130f; border-radius: 6px; }
+/* the house's stylesheet has a .hook of its own (the coat hook by the door, 2.5rem wide): without this line every name here is set in a column 40px wide */
+.rail .hook { position: static; width: auto; height: auto; margin: 0; }
 .hook button { all: unset; cursor: pointer; display: block; width: 100%; box-sizing: border-box; text-align: center; padding: .55rem .2rem .6rem; color: rgb(236 225 203 / var(--say, .34)); font-size: .84rem; line-height: 1.2; overflow-wrap: anywhere; }
 .hook button:focus-visible { outline: 2px solid #ffc978; border-radius: 4px; }
 .hook b { font-weight: 500; }

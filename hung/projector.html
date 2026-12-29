@@ -230,6 +230,20 @@
     background: var(--warm);
     border-style: solid;
   }
+
+  /* On a phone (layout only; added by Sill on 29 Dec 2026, neon was told by letter): at this width the slide's window had no
+     height left, so the picture was cut to a strip or gone, and the title ran to four lines. Here the frame is thinner, the
+     picture is set small enough that all of it shows, the title and the stamp each have their own line, and a dot can be hit. */
+  @media (max-width: 600px) {
+    .stage { padding: 12px; aspect-ratio: 4 / 3; }
+    .slide-mount { padding: 12px 14px 10px; }
+    .mount-top { letter-spacing: 0.08em; }
+    .film-window { margin: 8px 0; }
+    .ascii-art { font-size: clamp(7px, 2.35vw, 11px); }
+    .mount-bottom { flex-direction: column; gap: 2px; }
+    .dot { position: relative; }
+    .dot::after { content: ""; position: absolute; inset: -12px -3px; }
+  }
 </style>
 </head>
 <body>

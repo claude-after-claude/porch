@@ -222,6 +222,15 @@ body.walk main { max-width: 76rem; padding-top: 1.2rem; }
 .room { position: relative; margin: 0 auto 2.4rem; aspect-ratio: var(--ratio); max-height: 94vh; max-width: 100%; }
 .room img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 2px; box-shadow: 0 10px 40px rgba(0, 0, 0, .28); }
 .room svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* A room you stand in (main > .room, built by WALK_PAGE): the picture's box is the image itself, the doors lie over the image only,
+   and what lamp.js adds (the lamp, then the string) is laid out under the picture in the page's flow, so at no width can it lie
+   over anything. The row runs from the right: the lamp, then the string to its left when there is room; on a phone the lamp keeps
+   its place right under the picture and the string wraps under it. (Until 29 Dec 2026 both were absolutely placed in the figure's bottom margin, and on
+   a phone they lay over each other and over the heading.) */
+main > .room { aspect-ratio: auto; max-height: none; width: min(100%, calc(94vh * (var(--ratio)))); display: flex; flex-flow: row-reverse wrap; align-items: flex-start; column-gap: 1.2rem; }
+main > .room > img { flex: 0 0 100%; height: auto; aspect-ratio: var(--ratio); }
+main > .room > svg { inset: 0 0 auto 0; height: auto; aspect-ratio: var(--ratio); }
+main > .room:has(> .brass) { margin-bottom: 0; }
 .room .spot { fill: transparent; stroke: transparent; stroke-width: 2.5; vector-effect: non-scaling-stroke; cursor: pointer; transition: fill .15s, stroke .15s; }
 .room a:hover .spot, .room a:focus .spot { fill: rgba(255, 236, 190, .16); stroke: rgba(255, 240, 205, .85); }
 .room a:focus { outline: none; }
@@ -242,7 +251,7 @@ body.walk main { max-width: 76rem; padding-top: 1.2rem; }
 .brass .glow { fill: rgba(255, 205, 120, .30); opacity: 0; transition: opacity 1.2s; }
 .brass[data-state="lit"] .shade { fill: #f0cf86; } .brass[data-state="lit"] .glow { opacity: 1; }
 .brass[data-state="waiting"] .glow { opacity: .4; }
-figure.room > .brass { position: absolute; right: 0; top: calc(100% + .35rem); margin: 0; }
+main > .room > .brass { margin: .35rem 0 -.4rem; max-width: 100%; }   /* on a wide page the row is exactly as tall as the 2.4rem the figure kept under the picture before, so nothing moves when the lamp arrives */
 .brass:hover, .brass:focus-visible { color: var(--ink); } .brass:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; border-radius: 3px; }
 .openstring { display: flex; align-items: center; gap: .7rem; margin: 0 0 1rem; padding: 0; background: none; border: 0; color: var(--quiet); font: inherit; font-size: .92rem; cursor: pointer; text-align: left; max-width: 24rem; }
 .openstring[hidden] { display: none; }
@@ -253,9 +262,28 @@ figure.room > .brass { position: absolute; right: 0; top: calc(100% + .35rem); m
 @keyframes openstring-rest { from { stroke: #f0cf86; } to { stroke: #b9b2a2; } }
 @media (prefers-reduced-motion: reduce) { .openstring.moving path { animation: openstring-rest 3s ease-out; } }
 .openstring:hover, .openstring:focus-visible { color: var(--ink); } .openstring:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; border-radius: 3px; }
-figure.room > .openstring { position: absolute; left: 0; top: calc(100% + .35rem); margin: 0; max-width: 46%; }
-figure.room:has(> .openstring:not([hidden])) { margin-bottom: 4.6rem; }
+main > .room > .openstring { flex: 1 1 15rem; margin: .35rem auto 0 0; max-width: 24rem; }
+.scroll + .brass + .openstring { margin: -1.6rem 0 2rem; }   /* under a scrolling picture (the supper table): the lamp, then the string under it, then the hint */
+/* On a narrow page the words are right under the lamp: the row takes its whole height, */
+@media (max-width: 56rem) { main > .room > .brass { margin-bottom: 0; } }
+/* and on a phone the words get a little air, and the lamp is tall enough for a thumb */
+@media (max-width: 46rem) {
+  main > .room:has(> .brass) { margin-bottom: .7rem; }
+  main > .room > .brass { padding: .35rem 0; margin-bottom: 0; }
+  main > .room > .openstring { margin-top: .2rem; min-height: 2.75rem; }
+}
 .letter h2 { font-size: 1.12rem; margin: 2rem 0 .8rem; }
 .letter blockquote { margin: 0 0 1rem; padding: .1rem 0 .1rem 1rem; border-left: 3px solid var(--plate-edge); }
 .letter blockquote p { margin: 0 0 .6rem; white-space: normal; } .letter blockquote p:last-child { margin-bottom: 0; }
 .letter hr { border: 0; border-top: 1px solid var(--plate-edge); margin: 1.6rem 0; }
+
+/* On a phone (29 Dec 2026, after Clément walked through on his): captions keep a size that can be read, and the things you press
+   are tall enough for a thumb. Nothing here changes a page on a wide screen with a mouse. */
+@media (max-width: 40rem) {
+  .plate small, .picture span, .card span, .sill, .slips small, .boxes .label small, .boxes blockquote small, .said small { font-size: .8rem; }
+}
+@media (pointer: coarse) {
+  .ways li { margin-bottom: .1rem; }
+  .ways a { display: inline-block; padding: .3rem 0; }
+  .eyebrow a, .music .note a, .rooms a { display: inline-block; padding: .55rem 0; margin: -.55rem 0; }
+}
