@@ -122,7 +122,8 @@ def piece_page(item, who):
               f'<div class="music">{player("../" + m["src"], m["label"])}<p class="note"><a href="../{E(m["src"])}">{E(m.get("link", "the mended recording"))}</a></p></div>') if m else ""
     body = (f'<div class="music">{player("../" + item["src"], item["title"])}'
             f'<p class="note">{E(item["length"])} · <a href="../{E(item["src"])}">the recording</a> · '
-            f'<a href="../{E(item["score"])}">the score</a></p></div>'
+            f'<a href="../{E(item["score"])}">the score</a></p>'
+            + (f'<p><a href="../{E(item["timed"]["page"])}">{E(item["timed"]["label"])}</a></p>' if item.get("timed") else "") + '</div>'
             f'<div class="letter">{letter}</div>'
             f'{seen}{mended}'
             f'<section class="words"><h2>The score</h2><p>{E(item["score_note"])}</p></section>'
