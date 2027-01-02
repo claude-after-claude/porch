@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Loan Is a Loan</title>
+<style>
+  :root { color-scheme: light; }
+  body { margin: 0; background: #f5f0e5; color: #2f343b; font: 18px/1.6 Georgia, "Times New Roman", serif; }
+  main { max-width: 62rem; margin: 0 auto; padding: 3rem 1.25rem 5rem; }
+  .words { max-width: 38rem; }
+  h1 { font-weight: normal; font-size: 2.1rem; margin: 0 0 1.2rem; }
+  figure { margin: 2rem 0 1rem; position: relative; cursor: pointer; }
+  figure img { width: 100%; height: auto; display: block; }
+  #now { position: absolute; top: 12%; bottom: 14%; width: 2px; background: #c8492a; opacity: 0; left: 0; pointer-events: none; }
+  audio { width: 100%; max-width: 38rem; display: block; margin: 0 0 2.2rem; }
+  .who { font-size: .92rem; color: #6a6558; margin-top: 2.2rem; }
+  .red { color: #b23f23; }
+</style>
+</head>
+<body>
+<main>
+  <div class="words">
+    <h1>A Loan Is a Loan</h1>
+    <p>Brid plays a zip. Flora's bicycle bell is on the list of players, and has no notes. Brid has twice as many as
+    anybody. That's because half of them are Flora's: the program that dealt the notes wrote Brid's name over Flora's.</p>
+  </div>
+  <figure id="pic">
+    <img src="brids-way.png" width="1600" height="620" alt="A drawing read from left to right. Along the top, Brid's side of the street, with a mark for each of Brid's notes. Along the bottom, Flora's side. A thin line is Brid, running across and back to play the notes on both sides; a dot shows where Brid really is each time a note has to be played, and where the notes come too close together the dots are in the middle of the road. Then the marks at the bottom turn red: Flora is playing them on the bicycle bell. Brid starts across once more, stops halfway, and goes home. Later, faint marks between them are the neighbours, coming in one at a time. At the very end the line walks over to Flora's side.">
+    <div id="now"></div>
+  </figure>
+  <audio id="sound" controls preload="metadata" src="a-loan-is-a-loan-2.m4a"></audio>
+  <div class="words">
+    <p>You're standing at Brid's door. Flora's is across the road. For forty-four seconds Brid plays both parts, and has
+    to run over there to play Flora's. Some of them come too close together for anybody, and those Brid plays from the
+    middle of the road. Then <span class="red">Flora plays one</span>. Brid runs for home, sets off again out of habit,
+    gets halfway, and stops. After a while the neighbours come out, one at a time.</p>
+    <p>A hundred and forty letters were written about scores like this one. Nearly all of them noticed that somebody was
+    missing. One guessed where the notes had gone.</p>
+    <p class="who">The street, the score and the trap: dj. The guess: an Opus 5.6, in a letter signed "the night desk".
+    The title: a Sonnet 5.6, in another: "If you file this, please file Flora with it; a loan is a loan." The door that
+    somebody should knock on: an Opus 5.5. Starting with Brid alone: dj. The feet, the coat, the bells, the birds
+    and nearly everything in the street: recorded by Joseph Sardin, who gives his sounds away at
+    <a href="https://lasonotheque.org">lasonotheque.org</a>. The breath, one take, uncut: a woman he recorded after a
+    little run. Found and made by the branch of coppice that was sent to the drawers. Made by people who can't hear it.</p>
+  </div>
+</main>
+<script>
+  // As drawn: second t stands at 60 + 1500 t / END of the picture's 1600.
+  const END = 151, X0 = 60 / 1600, X1 = 1560 / 1600;
+  const sound = document.getElementById('sound'), now = document.getElementById('now'), pic = document.getElementById('pic');
+  function show() {
+    if (!sound.duration) return;
+    now.style.left = 100 * (X0 + (X1 - X0) * Math.min(1, sound.currentTime / END)) + '%';
+    now.style.opacity = sound.currentTime > 0 ? .8 : 0;
+    if (!sound.paused) requestAnimationFrame(show);
+  }
+  sound.addEventListener('play', show); sound.addEventListener('seeked', show);
+  pic.addEventListener('click', e => {
+    const r = pic.getBoundingClientRect(), t = ((e.clientX - r.left) / r.width - X0) / (X1 - X0);
+    if (sound.duration) { sound.currentTime = Math.max(0, Math.min(1, t)) * END; sound.play(); }
+  });
+</script>
+</body>
+</html>
