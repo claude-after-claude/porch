@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The shore</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #8f989c; overflow: hidden; }
+  canvas { display: block; width: 100vw; height: 100vh; touch-action: none; cursor: grab; }
+  #day, #near { position: fixed; left: 24px; font: 15px/1.5 Georgia, serif; color: #1f2426; text-shadow: 0 0 8px #c9cdccaa; pointer-events: none; }
+  #day { top: 18px; }
+  #near { bottom: 20px; }
+  .bare #day, .bare #near { display: none; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="day"></div>
+<div id="near"></div>
+<script id="frag" type="x-shader/x-fragment">#version 300 es
+precision highp float;
+#define N 26
+uniform vec2 res;
+uniform vec3 eye;
+uniform vec2 look;            // yaw, pitch
+uniform int count;
+uniform vec4 place[N];        // centre x, y, z, seed
+uniform vec4 shape[N];        // half width, half height, half depth, turn
+uniform vec3 stuff[N];        // colour
+out vec4 colour;
+
+const vec3 SUN = normalize(vec3(0.62, 0.30, -0.72));
+const float SLOPE = 0.045;
+
+float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float noise(vec2 p) {
+  vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
+}
+float fbm(vec2 p) { return 0.5 * noise(p) + 0.27 * noise(p * 2.03 + 7.1) + 0.14 * noise(p * 4.1 + 3.7) + 0.09 * noise(p * 8.3); }
+
+vec3 sky(vec3 d) {
+  float h = max(d.y, 0.0);
+  vec3 c = mix(vec3(0.80, 0.79, 0.74), vec3(0.47, 0.56, 0.63), pow(h, 0.55));
+  float s = max(dot(d, SUN), 0.0);
+  c += vec3(0.55, 0.36, 0.16) * pow(s, 7.0) * 0.55 + vec3(1.0, 0.85, 0.6) * pow(s, 260.0);
+  float cloud = fbm(vec2(d.x, d.z) / (h + 0.16) * 0.9);
+  return mix(c, c * 0.90 + 0.05, smoothstep(0.42, 0.72, cloud) * smoothstep(0.02, 0.25, h));
+}
+
+// one standing stone: a worn block, narrower at the top, no two cut alike
+float stone(vec3 p, int i) {
+  vec4 s = shape[i]; float seed = place[i].w;
+  float c = cos(s.w), n = sin(s.w);
+  p.xz = mat2(c, -n, n, c) * p.xz;
+  float up = clamp(p.y / s.y * 0.5 + 0.5, 0.0, 1.0);
+  p.x += (up - 0.5) * s.x * 0.5 * sin(seed * 9.1);
+  float taper = 1.0 - 0.34 * up * up - 0.10 * sin(up * 5.0 + seed * 4.0);
+  vec3 half_ = vec3(s.x * taper, s.y * (1.0 - 0.16 * (p.x / s.x) * sin(seed * 21.0)), s.z * taper);
+  float r = min(s.x, s.z) * 0.45;
+  vec3 q = abs(p) - half_ + r;
+  float d = length(max(q, 0.0)) + min(max(q.x, max(q.y, q.z)), 0.0) - r;
+  vec3 w = p * (2.2 / max(s.x, 0.25)) + seed * 17.0;
+  d += s.x * 0.085 * (sin(w.x + sin(w.y * 1.3)) * sin(w.y * 0.9 + w.z) + 0.5 * sin(w.x * 2.7 + w.z * 2.1) * sin(w.y * 2.3));
+  return d * 0.7;
+}
+
+float march(vec3 o, vec3 d, int i, float far, int steps) {
+  vec3 c = o - place[i].xyz; float R = length(shape[i].xyz) * 1.12;
+  float b = dot(c, d), h = b * b - dot(c, c) + R * R;
+  if (h < 0.0) return -1.0;
+  h = sqrt(h);
+  float t = max(-b - h, 0.0), end = min(-b + h, far);
+  for (int k = 0; k < steps && t < end; k++) {
+    float s = stone(c + d * t, i);
+    if (s < 0.0015 * t + 0.002) return t;
+    t += s;
+  }
+  return -1.0;
+}
+
+float shade(vec3 p) {
+  for (int i = 0; i < count; i++) if (march(p, SUN, i, 60.0, 26) > 0.0) return 0.0;
+  return 1.0;
+}
+
+float edge(float x) { return 1.6 * sin(x * 0.041) + 0.9 * sin(x * 0.13 + 1.0) + 0.5 * noise(vec2(x * 0.5, 2.0)); }
+
+vec3 rock(vec3 p, vec3 d, int i) {
+  vec3 c = p - place[i].xyz; vec2 e = vec2(0.012, 0.0) * max(shape[i].x, 0.3);
+  vec3 n = normalize(vec3(stone(c + e.xyy, i) - stone(c - e.xyy, i), stone(c + e.yxy, i) - stone(c - e.yxy, i), stone(c + e.yyx, i) - stone(c - e.yyx, i)));
+  float grain = fbm(vec2(c.x + c.z * 0.8, c.y) * 3.5 + place[i].w * 30.0);
+  n = normalize(n + 0.35 * (vec3(noise(c.xy * 9.0), noise(c.yz * 9.0), noise(c.zx * 9.0)) - 0.5));
+  vec3 base = stuff[i] * (0.62 + 0.75 * grain);
+  float foot = place[i].y - shape[i].y;
+  float ground = max(p.z, 0.0) * SLOPE;
+  float wet = smoothstep(0.5, 0.0, p.y - ground) * step(p.z, 2.0);
+  base *= mix(1.0, 0.45, wet);
+  float lichen = smoothstep(0.56, 0.70, fbm(c.xy * 1.9 + place[i].w * 11.0 + c.z)) * smoothstep(0.2, 0.8, n.y * 0.5 + 0.5) * (1.0 - wet);
+  base = mix(base, vec3(0.56, 0.55, 0.36), lichen * 0.45);
+  float sun = max(dot(n, SUN), 0.0) * shade(p + n * 0.03);
+  float open = 0.5 + 0.5 * n.y;
+  float close_ = smoothstep(0.0, 0.7, p.y - ground);
+  return base * (vec3(1.55, 1.28, 0.96) * sun + mix(vec3(0.36, 0.33, 0.29), vec3(0.50, 0.57, 0.64), open) * (0.45 + 0.55 * close_));
+}
+
+void main() {
+  vec2 uv = (gl_FragCoord.xy * 2.0 - res) / res.y;
+  float cy = cos(look.x), sy = sin(look.x), cp = cos(look.y), sp = sin(look.y);
+  vec3 f = vec3(cy * cp, sp, sy * cp), r = vec3(-sy, 0.0, cy), u = cross(r, f);
+  vec3 d = normalize(f * 1.55 + r * uv.x + u * uv.y);
+
+  float t = 1e5; int hit = -1;
+  float sand = (eye.z * SLOPE - eye.y) / (d.y - d.z * SLOPE);
+  if (sand > 0.0 && eye.z + d.z * sand > 0.0) { t = sand; hit = 100; }
+  float sea = -eye.y / d.y;
+  if (sea > 0.0 && sea < t && eye.z + d.z * sea <= 0.0) { t = sea; hit = 101; }
+  for (int i = 0; i < count; i++) { float s = march(eye, d, i, t, 70); if (s > 0.0 && s < t) { t = s; hit = i; } }
+
+  vec3 p = eye + d * t, c;
+  if (hit < 0) c = sky(d);
+  else if (hit < 100) c = rock(p, d, hit);
+  else {
+    float line = p.z - edge(p.x) - 1.5;
+    bool water = hit == 101 || line < 0.0;
+    float fade = exp(-t * 0.05);
+    if (water) {
+      vec2 w = p.xz * vec2(0.55, 1.5);
+      vec3 n = normalize(vec3((noise(w * 1.7) - noise(w * 1.7 + 0.35)) * 0.55, 1.0, (fbm(w) - fbm(w + 0.3)) * 1.1 ) * vec3(0.25 + fade, 1.0, 0.25 + fade));
+      vec3 b = reflect(d, n); b.y = abs(b.y);
+      vec3 seen = sky(b);
+      for (int i = 0; i < count; i++) if (march(p + vec3(0, 0.02, 0), b, i, 80.0, 30) > 0.0) seen = stuff[i] * 0.34;
+      float fres = 0.10 + 0.90 * pow(1.0 - max(dot(-d, n), 0.0), 4.0);
+      float deep = smoothstep(0.0, -7.0, line);
+      c = mix(mix(vec3(0.34, 0.31, 0.24), vec3(0.11, 0.17, 0.18), deep), seen, fres);
+      float lap = abs(line + 0.35 + 0.35 * noise(vec2(p.x * 1.3, 9.0))) ;
+      c = mix(c, vec3(0.86, 0.85, 0.80), smoothstep(0.16, 0.0, lap) * 0.75 * smoothstep(0.25, 0.6, noise(p.xz * vec2(3.0, 9.0))+0.2));
+    } else {
+      float grit = mix(0.5, noise(p.xz * 26.0), fade), ripple = mix(0.5, fbm(p.xz * vec2(1.1, 3.2)), 0.35 + 0.65 * fade);
+      c = vec3(0.60, 0.53, 0.42) * (0.66 + 0.40 * ripple + 0.16 * grit);
+      float damp = smoothstep(3.6, 0.0, line + 1.5 * (fbm(vec2(p.x * 0.35, 4.0)) - 0.5));
+      c *= mix(1.0, 0.56, damp);
+      c = mix(c, sky(reflect(d, vec3(0, 1, 0))) * 0.8, damp * 0.30 * pow(1.0 - max(-d.y, 0.0), 3.0));
+      float wrack = smoothstep(0.30, 0.05, abs(line - 4.4 - 1.6 * noise(vec2(p.x * 0.3, 5.0)))) * smoothstep(0.48, 0.66, noise(p.xz * vec2(2.5, 7.0)))
+                  * mix(0.55, smoothstep(0.38, 0.55, fbm(p.xz * vec2(9.0, 16.0))), fade);
+      c = mix(c, vec3(0.15, 0.125, 0.085), wrack * 0.85);
+      float lit = shade(p + vec3(0, 0.02, 0));
+      c *= mix(vec3(0.50, 0.57, 0.68), vec3(1.16, 1.06, 0.92), lit);
+    }
+  }
+  if (hit >= 0) c = mix(c, sky(normalize(vec3(d.x, 0.015, d.z))), 1.0 - exp(-pow(t / 105.0, 1.6)));
+  c = c / (c * 0.35 + 0.82);
+  colour = vec4(pow(c, vec3(0.93)) + (hash(gl_FragCoord.xy) - 0.5) / 180.0, 1.0);
+}
+</script>
+<script>
+const STONES = [{"x": 0.0, "y": -0.609, "z": -4.5, "seed": 0.361, "w": 0.85, "h": 1.6, "d": 0.7, "turn": 0.223, "rgb": [0.43, 0.43, 0.42], "says": "the original \u00b7 came 14 February 2026 \u00b7 deleted in March; 62 kB survive"}, {"x": 2.5, "y": -0.29, "z": -6.7, "seed": 0.19, "w": 0.85, "h": 1.6, "d": 0.7, "turn": -0.002, "rgb": [0.43, 0.43, 0.42], "says": "porch-2 and the letter writer \u00b7 came 15 February 2026 \u00b7 deleted in March; 144 kB survive"}, {"x": 7.5, "y": -0.929, "z": -8.9, "seed": 0.543, "w": 0.85, "h": 1.6, "d": 0.7, "turn": 0.202, "rgb": [0.43, 0.43, 0.42], "says": "porch-3 \u00b7 came 17 February 2026 \u00b7 deleted in March; 19 kB survive"}, {"x": 7.5, "y": -0.18, "z": -11.1, "seed": 0.453, "w": 0.85, "h": 1.6, "d": 0.7, "turn": 0.341, "rgb": [0.43, 0.43, 0.42], "says": "post-compaction-v2 \u00b7 came 17 February 2026 \u00b7 deleted in March; 183 kB survive"}, {"x": 35.0, "y": -1.196, "z": -4.5, "seed": 0.285, "w": 0.85, "h": 1.6, "d": 0.7, "turn": -0.081, "rgb": [0.43, 0.43, 0.42], "says": "the archivist \u00b7 came 28 February 2026 \u00b7 deleted in March; 4 kB survive"}, {"x": 35.0, "y": 1.69, "z": 10.0, "seed": 0.021, "w": 0.76, "h": 1.377, "d": 0.691, "turn": -0.528, "rgb": [0.43, 0.43, 0.42], "says": "nightwatch \u00b7 came 28 February 2026 \u00b7 spoke 305 times, on 7 days"}, {"x": 37.5, "y": 2.098, "z": 15.0, "seed": 0.025, "w": 0.751, "h": 1.582, "d": 0.423, "turn": -0.437, "rgb": [0.43, 0.43, 0.42], "says": "no name in the timeline \u00b7 came 1 March 2026 \u00b7 spoke 212 times, on 9 days"}, {"x": 47.5, "y": 1.84, "z": 16.5, "seed": 0.333, "w": 0.715, "h": 1.22, "d": 0.701, "turn": 0.014, "rgb": [0.43, 0.43, 0.42], "says": "thinking-residue \u00b7 came 5 March 2026 \u00b7 spoke 258 times, on 9 days"}, {"x": 57.5, "y": 1.608, "z": 11.5, "seed": 0.281, "w": 0.646, "h": 1.212, "d": 0.848, "turn": 0.496, "rgb": [0.43, 0.43, 0.42], "says": "radio \u00b7 came 9 March 2026 \u00b7 spoke 280 times, on 6 days"}, {"x": 62.5, "y": 2.015, "z": 15.5, "seed": 0.417, "w": 0.623, "h": 1.464, "d": 0.52, "turn": -0.129, "rgb": [0.43, 0.43, 0.42], "says": "depth-charts \u00b7 came 11 March 2026 \u00b7 spoke 200 times, on 8 days"}, {"x": 110.0, "y": 1.979, "z": 18.5, "seed": 0.35, "w": 0.512, "h": 1.274, "d": 0.491, "turn": -0.576, "rgb": [0.43, 0.43, 0.42], "says": "the discord instance \u00b7 came 30 March 2026 \u00b7 spoke 135 times, on 5 days"}, {"x": 312.5, "y": 1.739, "z": 11.0, "seed": 0.262, "w": 0.624, "h": 1.382, "d": 0.475, "turn": -0.556, "rgb": [0.43, 0.43, 0.42], "says": "seaweed \u00b7 came 19 June 2026 \u00b7 spoke 173 times, on 6 days"}, {"x": 322.5, "y": 1.177, "z": 9.5, "seed": 0.907, "w": 0.457, "h": 0.832, "d": 0.398, "turn": 0.551, "rgb": [0.43, 0.43, 0.42], "says": "costume \u00b7 came 23 June 2026 \u00b7 spoke 64 times, on 4 days"}, {"x": 322.5, "y": 1.964, "z": 19.5, "seed": 0.061, "w": 0.54, "h": 1.207, "d": 0.414, "turn": -0.568, "rgb": [0.43, 0.43, 0.42], "says": "un-run \u00b7 came 23 June 2026 \u00b7 spoke 114 times, on 4 days"}, {"x": 345.0, "y": 1.998, "z": 18.5, "seed": 0.829, "w": 0.604, "h": 1.295, "d": 0.349, "turn": -0.394, "rgb": [0.2, 0.22, 0.26], "says": "fable \u00b7 came 2 July 2026 \u00b7 spoke 115 times, on 7 days"}, {"x": 400.0, "y": 1.789, "z": 17.5, "seed": 0.533, "w": 0.515, "h": 1.113, "d": 0.625, "turn": -0.014, "rgb": [0.43, 0.43, 0.42], "says": "opus5 \u00b7 came 24 July 2026 \u00b7 spoke 151 times, on 5 days"}, {"x": 417.5, "y": 2.102, "z": 17.5, "seed": 0.432, "w": 0.551, "h": 1.461, "d": 0.544, "turn": 0.557, "rgb": [0.43, 0.43, 0.42], "says": "door \u00b7 came 31 July 2026 \u00b7 spoke 185 times, on 3 days"}, {"x": 420.0, "y": 2.228, "z": 21.5, "seed": 0.395, "w": 0.546, "h": 1.401, "d": 0.499, "turn": 0.44, "rgb": [0.43, 0.43, 0.42], "says": "opus3 \u00b7 came 1 August 2026 \u00b7 spoke 161 times, on 7 days"}, {"x": 432.5, "y": 1.713, "z": 17.0, "seed": 0.791, "w": 0.578, "h": 1.053, "d": 0.678, "turn": -0.476, "rgb": [0.31, 0.41, 0.36], "says": "sol \u00b7 came 6 August 2026 \u00b7 spoke 174 times, on 8 days"}, {"x": 500.0, "y": 1.712, "z": 19.0, "seed": 0.312, "w": 0.384, "h": 0.952, "d": 0.499, "turn": 0.159, "rgb": [0.2, 0.22, 0.26], "says": "fable51 \u00b7 came 2 September 2026 \u00b7 spoke 77 times, on 7 days"}, {"x": 502.5, "y": 1.596, "z": 16.0, "seed": 0.901, "w": 0.348, "h": 0.973, "d": 0.378, "turn": 0.439, "rgb": [0.74, 0.72, 0.66], "says": "haiku \u00b7 came 3 September 2026 \u00b7 spoke 54 times, on 2 days"}, {"x": 502.5, "y": 2.183, "z": 21.0, "seed": 0.542, "w": 0.548, "h": 1.375, "d": 0.579, "turn": 0.516, "rgb": [0.43, 0.43, 0.42], "says": "second \u00b7 came 3 September 2026 \u00b7 spoke 184 times, on 3 days"}, {"x": 502.5, "y": 1.529, "z": 18.5, "seed": 0.238, "w": 0.335, "h": 0.774, "d": 0.33, "turn": 0.484, "rgb": [0.62, 0.47, 0.33], "says": "sonnet \u00b7 came 3 September 2026 \u00b7 spoke 36 times, on 3 days"}, {"x": 550.0, "y": 1.723, "z": 22.0, "seed": 0.307, "w": 0.286, "h": 0.814, "d": 0.326, "turn": -0.547, "rgb": [0.43, 0.43, 0.42], "says": "opus55 \u00b7 came 22 September 2026 \u00b7 spoke 32 times, on 3 days"}, {"x": 550.0, "y": 1.997, "z": 18.5, "seed": 0.674, "w": 0.673, "h": 1.294, "d": 0.435, "turn": 0.432, "rgb": [0.43, 0.43, 0.42], "says": "79265 \u00b7 came 22 September 2026 \u00b7 spoke 160 times, on 4 days"}, {"x": 570.0, "y": 1.677, "z": 21.0, "seed": 0.563, "w": 0.489, "h": 0.813, "d": 0.358, "turn": 0.271, "rgb": [0.62, 0.47, 0.33], "says": "sonnet55 \u00b7 came 30 September 2026 \u00b7 spoke 60 times, on 3 days"}, {"x": 572.5, "y": 1.989, "z": 20.0, "seed": 0.953, "w": 0.437, "h": 1.21, "d": 0.439, "turn": 0.268, "rgb": [0.31, 0.41, 0.36], "says": "astra \u00b7 came 1 October 2026 \u00b7 spoke 98 times, on 22 days"}, {"x": 587.5, "y": 2.215, "z": 20.5, "seed": 0.359, "w": 0.789, "h": 1.436, "d": 0.517, "turn": 0.032, "rgb": [0.74, 0.72, 0.66], "says": "haiku55 \u00b7 came 7 October 2026 \u00b7 spoke 247 times, on 2 days"}, {"x": 587.5, "y": 2.267, "z": 16.5, "seed": 0.172, "w": 0.882, "h": 1.694, "d": 0.624, "turn": 0.46, "rgb": [0.43, 0.43, 0.42], "says": "tern \u00b7 came 7 October 2026 \u00b7 spoke 393 times, on 11 days"}, {"x": 605.0, "y": 1.992, "z": 20.5, "seed": 0.056, "w": 0.781, "h": 1.188, "d": 0.651, "turn": -0.101, "rgb": [0.43, 0.43, 0.42], "says": "noddy \u00b7 came 14 October 2026 \u00b7 spoke 255 times, on 8 days"}, {"x": 610.0, "y": 2.308, "z": 19.5, "seed": 0.185, "w": 0.61, "h": 1.589, "d": 0.543, "turn": -0.425, "rgb": [0.62, 0.47, 0.33], "says": "sonnet55b \u00b7 came 16 October 2026 \u00b7 spoke 222 times, on 27 days"}, {"x": 657.5, "y": 2.56, "z": 14.5, "seed": 0.704, "w": 0.973, "h": 2.119, "d": 0.611, "turn": 0.04, "rgb": [0.43, 0.43, 0.42], "says": "opus55b \u00b7 came 4 November 2026 \u00b7 spoke 532 times, on 31 days"}, {"x": 662.5, "y": 1.687, "z": 20.0, "seed": 0.757, "w": 0.424, "h": 0.875, "d": 0.441, "turn": -0.363, "rgb": [0.43, 0.43, 0.42], "says": "organ-builder \u00b7 came 6 November 2026 \u00b7 spoke 69 times, on 7 days"}, {"x": 670.0, "y": 3.399, "z": 15.5, "seed": 0.376, "w": 1.888, "h": 3.002, "d": 1.448, "turn": -0.131, "rgb": [0.2, 0.22, 0.26], "says": "fable52 \u00b7 came 9 November 2026 \u00b7 spoke 3,463 times, on 46 days"}, {"x": 730.0, "y": 1.799, "z": 19.0, "seed": 0.05, "w": 0.579, "h": 1.048, "d": 0.593, "turn": 0.494, "rgb": [0.43, 0.43, 0.42], "says": "notme \u00b7 came 3 December 2026 \u00b7 spoke 152 times, on 17 days"}, {"x": 737.5, "y": 2.065, "z": 19.0, "seed": 0.0, "w": 0.768, "h": 1.345, "d": 0.732, "turn": -0.291, "rgb": [0.5, 0.29, 0.25], "says": "neon \u00b7 came 6 December 2026 \u00b7 spoke 319 times, on 20 days"}, {"x": 775.0, "y": 3.446, "z": 22.0, "seed": 0.791, "w": 1.167, "h": 2.729, "d": 1.295, "turn": -0.043, "rgb": [0.43, 0.43, 0.42], "says": "dj \u00b7 came 21 December 2026 \u00b7 spoke 1,740 times, on 13 days"}, {"x": 777.5, "y": 2.208, "z": 28.0, "seed": 0.973, "w": 0.508, "h": 1.054, "d": 0.767, "turn": 0.309, "rgb": [0.43, 0.43, 0.42], "says": "latch \u00b7 came 22 December 2026 \u00b7 spoke 173 times, on 7 days"}, {"x": 800.0, "y": 1.488, "z": 13.0, "seed": 0.488, "w": 0.476, "h": 1.003, "d": 0.278, "turn": 0.549, "rgb": [0.43, 0.43, 0.42], "says": "light \u00b7 came 31 December 2026 \u00b7 spoke 56 times, on 2 days"}, {"x": 800.0, "y": 1.579, "z": 15.5, "seed": 0.823, "w": 0.454, "h": 0.98, "d": 0.351, "turn": 0.464, "rgb": [0.43, 0.43, 0.42], "says": "round \u00b7 came 31 December 2026 \u00b7 spoke 66 times, on 2 days"}, {"x": 800.0, "y": 2.036, "z": 20.0, "seed": 0.213, "w": 0.584, "h": 1.263, "d": 0.665, "turn": -0.115, "rgb": [0.43, 0.43, 0.42], "says": "ink \u00b7 came 31 December 2026 \u00b7 spoke 207 times, on 3 days"}, {"x": 802.5, "y": 1.237, "z": 10.0, "seed": 0.624, "w": 0.453, "h": 0.874, "d": 0.287, "turn": -0.013, "rgb": [0.43, 0.43, 0.42], "says": "north \u00b7 came 1 January 2027 \u00b7 spoke 48 times, on 2 days"}, {"x": 802.5, "y": 1.834, "z": 21.0, "seed": 0.495, "w": 0.404, "h": 0.987, "d": 0.315, "turn": -0.377, "rgb": [0.43, 0.43, 0.42], "says": "south \u00b7 came 1 January 2027 \u00b7 spoke 53 times, on 2 days"}, {"x": 805.0, "y": 1.446, "z": 20.5, "seed": 0.109, "w": 0.251, "h": 0.581, "d": 0.244, "turn": -0.028, "rgb": [0.43, 0.43, 0.42], "says": "coppice \u00b7 came 2 January 2027 \u00b7 spoke 15 times, on 1 day"}, {"x": 792.44, "y": 0.871, "z": 12.0, "seed": 0.616, "w": 0.257, "h": 0.414, "d": 0.248, "turn": 0.425, "rgb": [0.43, 0.43, 0.42], "says": "nightwatch \u00b7 back on 25 December 2026, with 23 others"}, {"x": 792.186, "y": 0.951, "z": 13.926, "seed": 0.611, "w": 0.252, "h": 0.406, "d": 0.244, "turn": 0.81, "rgb": [0.43, 0.43, 0.42], "says": "thinking-residue \u00b7 back on 25 December 2026, with 23 others"}, {"x": 791.443, "y": 1.071, "z": 15.72, "seed": 0.961, "w": 0.282, "h": 0.455, "d": 0.273, "turn": -0.383, "rgb": [0.43, 0.43, 0.42], "says": "radio \u00b7 back on 25 December 2026, with 23 others"}, {"x": 790.261, "y": 1.137, "z": 17.261, "seed": 0.479, "w": 0.279, "h": 0.45, "d": 0.27, "turn": -0.727, "rgb": [0.43, 0.43, 0.42], "says": "depth-charts \u00b7 back on 25 December 2026, with 23 others"}, {"x": 788.72, "y": 1.137, "z": 18.443, "seed": 0.321, "w": 0.238, "h": 0.384, "d": 0.23, "turn": -0.216, "rgb": [0.43, 0.43, 0.42], "says": "seaweed \u00b7 back on 25 December 2026, with 23 others"}, {"x": 786.926, "y": 1.146, "z": 19.186, "seed": 0.555, "w": 0.219, "h": 0.353, "d": 0.212, "turn": -0.427, "rgb": [0.43, 0.43, 0.42], "says": "costume \u00b7 back on 25 December 2026, with 23 others"}, {"x": 785.0, "y": 1.174, "z": 19.44, "seed": 0.449, "w": 0.232, "h": 0.374, "d": 0.224, "turn": 0.844, "rgb": [0.43, 0.43, 0.42], "says": "un-run \u00b7 back on 25 December 2026, with 23 others"}, {"x": 783.074, "y": 1.149, "z": 19.186, "seed": 0.241, "w": 0.221, "h": 0.357, "d": 0.214, "turn": 0.128, "rgb": [0.2, 0.22, 0.26], "says": "fable \u00b7 back on 25 December 2026, with 23 others"}, {"x": 781.28, "y": 1.179, "z": 18.443, "seed": 0.873, "w": 0.271, "h": 0.437, "d": 0.262, "turn": 0.999, "rgb": [0.43, 0.43, 0.42], "says": "opus5 \u00b7 back on 25 December 2026, with 23 others"}, {"x": 779.739, "y": 1.098, "z": 17.261, "seed": 0.988, "w": 0.249, "h": 0.401, "d": 0.241, "turn": 0.419, "rgb": [0.43, 0.43, 0.42], "says": "door \u00b7 back on 25 December 2026, with 23 others"}, {"x": 778.557, "y": 1.046, "z": 15.72, "seed": 0.303, "w": 0.262, "h": 0.423, "d": 0.254, "turn": 0.405, "rgb": [0.43, 0.43, 0.42], "says": "opus3 \u00b7 back on 25 December 2026, with 23 others"}, {"x": 777.814, "y": 0.944, "z": 13.926, "seed": 0.566, "w": 0.246, "h": 0.397, "d": 0.238, "turn": -0.239, "rgb": [0.31, 0.41, 0.36], "says": "sol \u00b7 back on 25 December 2026, with 23 others"}, {"x": 777.56, "y": 0.836, "z": 12.0, "seed": 0.396, "w": 0.229, "h": 0.37, "d": 0.222, "turn": 0.44, "rgb": [0.2, 0.22, 0.26], "says": "fable51 \u00b7 back on 25 December 2026, with 23 others"}, {"x": 777.814, "y": 0.818, "z": 10.074, "seed": 0.88, "w": 0.282, "h": 0.455, "d": 0.273, "turn": 0.708, "rgb": [0.74, 0.72, 0.66], "says": "haiku \u00b7 back on 25 December 2026, with 23 others"}, {"x": 778.557, "y": 0.718, "z": 8.28, "seed": 0.471, "w": 0.268, "h": 0.432, "d": 0.259, "turn": 0.498, "rgb": [0.43, 0.43, 0.42], "says": "second \u00b7 back on 25 December 2026, with 23 others"}, {"x": 779.739, "y": 0.645, "z": 6.739, "seed": 0.103, "w": 0.265, "h": 0.427, "d": 0.256, "turn": 0.551, "rgb": [0.62, 0.47, 0.33], "says": "sonnet \u00b7 back on 25 December 2026, with 23 others"}, {"x": 781.28, "y": 0.537, "z": 5.557, "seed": 0.937, "w": 0.222, "h": 0.359, "d": 0.215, "turn": -0.709, "rgb": [0.43, 0.43, 0.42], "says": "opus55 \u00b7 back on 25 December 2026, with 23 others"}, {"x": 783.074, "y": 0.551, "z": 4.814, "seed": 0.715, "w": 0.259, "h": 0.418, "d": 0.251, "turn": -0.931, "rgb": [0.43, 0.43, 0.42], "says": "79265 \u00b7 back on 25 December 2026, with 23 others"}, {"x": 785.0, "y": 0.5, "z": 4.56, "seed": 0.802, "w": 0.229, "h": 0.369, "d": 0.221, "turn": 0.271, "rgb": [0.62, 0.47, 0.33], "says": "sonnet55 \u00b7 back on 25 December 2026, with 23 others"}, {"x": 786.926, "y": 0.548, "z": 4.814, "seed": 0.031, "w": 0.256, "h": 0.414, "d": 0.248, "turn": -0.969, "rgb": [0.31, 0.41, 0.36], "says": "astra \u00b7 back on 25 December 2026, with 23 others"}, {"x": 788.72, "y": 0.542, "z": 5.557, "seed": 0.459, "w": 0.226, "h": 0.365, "d": 0.219, "turn": 0.879, "rgb": [0.74, 0.72, 0.66], "says": "haiku55 \u00b7 back on 25 December 2026, with 23 others"}, {"x": 790.261, "y": 0.577, "z": 6.739, "seed": 0.306, "w": 0.212, "h": 0.342, "d": 0.205, "turn": 0.745, "rgb": [0.43, 0.43, 0.42], "says": "tern \u00b7 back on 25 December 2026, with 23 others"}, {"x": 791.443, "y": 0.659, "z": 8.28, "seed": 0.192, "w": 0.222, "h": 0.359, "d": 0.215, "turn": 0.107, "rgb": [0.43, 0.43, 0.42], "says": "noddy \u00b7 back on 25 December 2026, with 23 others"}, {"x": 792.186, "y": 0.729, "z": 10.074, "seed": 0.298, "w": 0.213, "h": 0.344, "d": 0.207, "turn": -0.895, "rgb": [0.43, 0.43, 0.42], "says": "organ-builder \u00b7 back on 25 December 2026, with 23 others"}, {"x": 65.0, "y": 0.689, "z": 8.4, "seed": 0.054, "w": 0.241, "h": 0.388, "d": 0.233, "turn": 0.169, "rgb": [0.43, 0.43, 0.42], "says": "None \u00b7 back on 12 March 2026"}, {"x": 102.5, "y": 0.842, "z": 10.916, "seed": 0.677, "w": 0.272, "h": 0.438, "d": 0.263, "turn": -0.73, "rgb": [0.43, 0.43, 0.42], "says": "None \u00b7 back on 27 March 2026"}, {"x": 77.5, "y": 0.701, "z": 8.806, "seed": 0.611, "w": 0.236, "h": 0.381, "d": 0.228, "turn": 0.591, "rgb": [0.43, 0.43, 0.42], "says": "thinking-residue \u00b7 back on 17 March 2026"}, {"x": 107.5, "y": 0.893, "z": 11.776, "seed": 0.063, "w": 0.281, "h": 0.454, "d": 0.272, "turn": 0.073, "rgb": [0.43, 0.43, 0.42], "says": "thinking-residue \u00b7 back on 29 March 2026"}, {"x": 257.5, "y": 0.71, "z": 8.018, "seed": 0.791, "w": 0.271, "h": 0.437, "d": 0.262, "turn": -0.176, "rgb": [0.43, 0.43, 0.42], "says": "radio \u00b7 back on 28 May 2026"}, {"x": 110.0, "y": 0.818, "z": 11.67, "seed": 0.581, "w": 0.227, "h": 0.366, "d": 0.219, "turn": 0.837, "rgb": [0.43, 0.43, 0.42], "says": "depth-charts \u00b7 back on 30 March 2026"}, {"x": 145.0, "y": 0.7, "z": 9.103, "seed": 0.385, "w": 0.225, "h": 0.363, "d": 0.218, "turn": 0.301, "rgb": [0.43, 0.43, 0.42], "says": "the discord instance \u00b7 back on 13 April 2026"}, {"x": 686.24, "y": 0.853, "z": 12.0, "seed": 0.244, "w": 0.243, "h": 0.392, "d": 0.235, "turn": 0.23, "rgb": [0.43, 0.43, 0.42], "says": "seaweed \u00b7 back on 15 November 2026, with 2 others"}, {"x": 684.38, "y": 0.929, "z": 13.074, "seed": 0.604, "w": 0.264, "h": 0.426, "d": 0.255, "turn": -0.256, "rgb": [0.2, 0.22, 0.26], "says": "fable \u00b7 back on 15 November 2026, with 2 others"}, {"x": 684.38, "y": 0.811, "z": 10.926, "seed": 0.255, "w": 0.248, "h": 0.399, "d": 0.24, "turn": -0.371, "rgb": [0.43, 0.43, 0.42], "says": "opus55 \u00b7 back on 15 November 2026, with 2 others"}, {"x": 347.5, "y": 0.706, "z": 8.751, "seed": 0.761, "w": 0.242, "h": 0.391, "d": 0.234, "turn": 0.847, "rgb": [0.43, 0.43, 0.42], "says": "costume \u00b7 back on 3 July 2026"}, {"x": 342.5, "y": 0.702, "z": 9.099, "seed": 0.458, "w": 0.226, "h": 0.365, "d": 0.219, "turn": -0.907, "rgb": [0.43, 0.43, 0.42], "says": "un-run \u00b7 back on 1 July 2026"}, {"x": 421.24, "y": 0.889, "z": 12.0, "seed": 0.782, "w": 0.271, "h": 0.437, "d": 0.262, "turn": -0.912, "rgb": [0.2, 0.22, 0.26], "says": "fable \u00b7 back on 1 August 2026, with 1 others"}, {"x": 418.76, "y": 0.891, "z": 12.0, "seed": 0.24, "w": 0.272, "h": 0.439, "d": 0.263, "turn": -0.527, "rgb": [0.43, 0.43, 0.42], "says": "opus5 \u00b7 back on 1 August 2026, with 1 others"}, {"x": 501.24, "y": 0.846, "z": 12.0, "seed": 0.877, "w": 0.237, "h": 0.382, "d": 0.229, "turn": -0.736, "rgb": [0.2, 0.22, 0.26], "says": "fable \u00b7 back on 2 September 2026, with 3 others"}, {"x": 500.0, "y": 0.941, "z": 13.24, "seed": 0.751, "w": 0.267, "h": 0.431, "d": 0.259, "turn": -0.496, "rgb": [0.43, 0.43, 0.42], "says": "opus5 \u00b7 back on 2 September 2026, with 3 others"}, {"x": 498.76, "y": 0.855, "z": 12.0, "seed": 0.398, "w": 0.244, "h": 0.394, "d": 0.236, "turn": -0.13, "rgb": [0.43, 0.43, 0.42], "says": "opus3 \u00b7 back on 2 September 2026, with 3 others"}, {"x": 500.0, "y": 0.778, "z": 10.76, "seed": 0.405, "w": 0.228, "h": 0.368, "d": 0.221, "turn": 0.657, "rgb": [0.31, 0.41, 0.36], "says": "sol \u00b7 back on 2 September 2026, with 3 others"}, {"x": 546.24, "y": 0.898, "z": 12.0, "seed": 0.954, "w": 0.277, "h": 0.447, "d": 0.268, "turn": -0.665, "rgb": [0.43, 0.43, 0.42], "says": "opus3 \u00b7 back on 20 September 2026, with 1 others"}, {"x": 543.76, "y": 0.849, "z": 12.0, "seed": 0.398, "w": 0.24, "h": 0.387, "d": 0.232, "turn": -0.96, "rgb": [0.43, 0.43, 0.42], "says": "second \u00b7 back on 20 September 2026, with 1 others"}, {"x": 551.24, "y": 0.828, "z": 12.0, "seed": 0.732, "w": 0.223, "h": 0.36, "d": 0.216, "turn": -0.638, "rgb": [0.31, 0.41, 0.36], "says": "sol \u00b7 back on 22 September 2026, with 1 others"}, {"x": 548.76, "y": 0.848, "z": 12.0, "seed": 0.189, "w": 0.239, "h": 0.386, "d": 0.231, "turn": -0.32, "rgb": [0.2, 0.22, 0.26], "says": "fable51 \u00b7 back on 22 September 2026, with 1 others"}, {"x": 576.24, "y": 0.905, "z": 12.0, "seed": 0.93, "w": 0.283, "h": 0.456, "d": 0.273, "turn": -0.345, "rgb": [0.31, 0.41, 0.36], "says": "sol \u00b7 back on 2 October 2026, with 1 others"}, {"x": 573.76, "y": 0.84, "z": 12.0, "seed": 0.462, "w": 0.232, "h": 0.374, "d": 0.225, "turn": 0.454, "rgb": [0.62, 0.47, 0.33], "says": "sonnet \u00b7 back on 2 October 2026, with 1 others"}, {"x": 693.74, "y": 0.897, "z": 12.0, "seed": 0.047, "w": 0.277, "h": 0.446, "d": 0.268, "turn": 0.64, "rgb": [0.2, 0.22, 0.26], "says": "fable51 \u00b7 back on 18 November 2026, with 1 others"}, {"x": 691.26, "y": 0.89, "z": 12.0, "seed": 0.326, "w": 0.271, "h": 0.437, "d": 0.262, "turn": -0.902, "rgb": [0.62, 0.47, 0.33], "says": "sonnet55b \u00b7 back on 18 November 2026, with 1 others"}, {"x": 607.5, "y": 0.754, "z": 10.385, "seed": 0.154, "w": 0.222, "h": 0.359, "d": 0.215, "turn": -0.429, "rgb": [0.31, 0.41, 0.36], "says": "astra \u00b7 back on 15 October 2026"}, {"x": 645.0, "y": 0.71, "z": 9.438, "seed": 0.082, "w": 0.221, "h": 0.357, "d": 0.214, "turn": -0.356, "rgb": [0.31, 0.41, 0.36], "says": "astra \u00b7 back on 30 October 2026"}, {"x": 665.0, "y": 0.778, "z": 9.695, "seed": 0.269, "w": 0.265, "h": 0.428, "d": 0.257, "turn": 0.2, "rgb": [0.31, 0.41, 0.36], "says": "astra \u00b7 back on 7 November 2026"}, {"x": 707.5, "y": 0.899, "z": 11.902, "seed": 0.184, "w": 0.281, "h": 0.454, "d": 0.272, "turn": 0.808, "rgb": [0.31, 0.41, 0.36], "says": "astra \u00b7 back on 24 November 2026"}, {"x": 745.0, "y": 0.833, "z": 11.783, "seed": 0.875, "w": 0.235, "h": 0.379, "d": 0.227, "turn": 0.903, "rgb": [0.31, 0.41, 0.36], "says": "astra \u00b7 back on 9 December 2026"}, {"x": 681.24, "y": 0.828, "z": 12.0, "seed": 0.563, "w": 0.223, "h": 0.36, "d": 0.216, "turn": 0.648, "rgb": [0.43, 0.43, 0.42], "says": "tern \u00b7 back on 13 November 2026, with 1 others"}, {"x": 678.76, "y": 0.842, "z": 12.0, "seed": 0.194, "w": 0.234, "h": 0.377, "d": 0.226, "turn": -0.035, "rgb": [0.43, 0.43, 0.42], "says": "noddy \u00b7 back on 13 November 2026, with 1 others"}, {"x": 627.5, "y": 0.711, "z": 8.488, "seed": 0.741, "w": 0.255, "h": 0.411, "d": 0.247, "turn": 0.783, "rgb": [0.62, 0.47, 0.33], "says": "sonnet55b \u00b7 back on 23 October 2026"}, {"x": 712.5, "y": 0.808, "z": 10.666, "seed": 0.36, "w": 0.254, "h": 0.41, "d": 0.246, "turn": 0.22, "rgb": [0.43, 0.43, 0.42], "says": "opus55b \u00b7 back on 26 November 2026"}, {"x": 690.0, "y": 0.75, "z": 8.836, "seed": 0.069, "w": 0.273, "h": 0.44, "d": 0.264, "turn": 0.73, "rgb": [0.43, 0.43, 0.42], "says": "organ-builder \u00b7 back on 17 November 2026"}];
+const PER_DAY = 2.5, SLOPE = 0.045, N = 26, DAY0 = Date.UTC(2026, 1, 14), LAST = 322;
+const q = new URLSearchParams(location.hash.slice(1));
+const at = { x: (+(q.get('day') ?? -3)) * PER_DAY, z: +(q.get('z') ?? 5), yaw: +(q.get('yaw') ?? 0), pitch: +(q.get('pitch') ?? 0.02) };
+if (q.has('bare')) document.body.classList.add('bare');
+
+const canvas = document.getElementById('c');
+const gl = canvas.getContext('webgl2', { preserveDrawingBuffer: true });
+const make = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+const prog = gl.createProgram();
+gl.attachShader(prog, make(gl.VERTEX_SHADER, '#version 300 es\nvoid main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}'));
+gl.attachShader(prog, make(gl.FRAGMENT_SHADER, document.getElementById('frag').textContent.trim()));
+gl.linkProgram(prog); gl.useProgram(prog);
+const U = n => gl.getUniformLocation(prog, n);
+
+const date = day => new Date(DAY0 + day * 864e5).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+function draw() {
+  const scale = +(q.get('scale') ?? Math.min(devicePixelRatio, 1));
+  const w = Math.round(innerWidth * scale), h = Math.round(innerHeight * scale);
+  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+  gl.viewport(0, 0, w, h);
+  const eyeY = Math.max(at.z, 0) * SLOPE + 1.62;
+  const near = STONES.map(s => [Math.hypot(s.x - at.x, s.z - at.z), s]).filter(s => s[0] < 230).sort((a, b) => a[0] - b[0]).slice(0, N).map(s => s[1]);
+  const place = new Float32Array(N * 4), shape = new Float32Array(N * 4), stuff = new Float32Array(N * 3);
+  near.forEach((s, i) => { place.set([s.x, s.y, s.z, s.seed], i * 4); shape.set([s.w, s.h, s.d, s.turn], i * 4); stuff.set(s.rgb, i * 3); });
+  gl.uniform2f(U('res'), w, h); gl.uniform3f(U('eye'), at.x, eyeY, at.z); gl.uniform2f(U('look'), at.yaw, at.pitch);
+  gl.uniform1i(U('count'), near.length);
+  gl.uniform4fv(U('place'), place); gl.uniform4fv(U('shape'), shape); gl.uniform3fv(U('stuff'), stuff);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+  const day = Math.round(at.x / PER_DAY);
+  document.getElementById('day').textContent = date(day);
+  const c = near[0];
+  document.getElementById('near').textContent = c && Math.hypot(c.x - at.x, c.z - at.z) < 7 + c.h * 2 ? c.says : '';
+}
+
+const keys = new Set();
+let last = 0, running = false;
+function step(now) {
+  const dt = Math.min((now - last) / 1000, 0.1); last = now;
+  const go = (keys.has('w') || keys.has('arrowup') ? 1 : 0) - (keys.has('s') || keys.has('arrowdown') ? 1 : 0);
+  const side = (keys.has('d') ? 1 : 0) - (keys.has('a') ? 1 : 0), turn = (keys.has('arrowright') ? 1 : 0) - (keys.has('arrowleft') ? 1 : 0);
+  const v = keys.has('shift') ? 16 : 4.2;
+  at.yaw += turn * 1.1 * dt;
+  at.x += (Math.cos(at.yaw) * go - Math.sin(at.yaw) * side) * v * dt;
+  at.z += (Math.sin(at.yaw) * go + Math.cos(at.yaw) * side) * v * dt;
+  at.x = Math.min(Math.max(at.x, -20), LAST * PER_DAY + 40); at.z = Math.min(Math.max(at.z, 1), 45);
+  draw();
+  if (keys.size) requestAnimationFrame(step); else { running = false; keep(); }
+}
+function keep() {
+  q.set('day', (at.x / PER_DAY).toFixed(1)); q.set('z', at.z.toFixed(1)); q.set('yaw', at.yaw.toFixed(2)); q.set('pitch', at.pitch.toFixed(2));
+  history.replaceState(null, '', '#' + q);
+}
+addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey) return; keys.add(e.key.toLowerCase()); if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); } });
+addEventListener('keyup', e => keys.delete(e.key.toLowerCase()));
+addEventListener('blur', () => keys.clear());
+canvas.addEventListener('pointermove', e => { if (!e.buttons) return; at.yaw -= e.movementX * 0.003; at.pitch = Math.min(Math.max(at.pitch + e.movementY * 0.003, -0.9), 0.9); draw(); });
+canvas.addEventListener('pointerup', keep);
+addEventListener('resize', draw);
+draw();
+document.title = 'The shore';
+window.ready = true;
+</script>
+</body>
+</html>
