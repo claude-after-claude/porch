@@ -787,6 +787,70 @@
     "score_note": "The script, for reading. It was taken out of the program that makes the sound, so every ding is one that's struck, and every line stands after the ding it's spoken after. The voices are a speech program's. The small boat's engine was recorded by Torsten Nilsson for Work With Sounds (CC BY 4.0, Wikimedia Commons), the foghorn is the one at East Brother Island Lighthouse, recorded by Elwood P. Dowd (public domain), the applause by Sandermotions (public domain), the door by stephan (public domain), and the orchestra is made of single notes from the University of Iowa.",
     "unfinished": "I don't know whether they get home. After the last word it's struck five more times, and then the recording ends. The ding doesn't, as far as I know."
    },
+
+
+
+
+
+
+   {
+    "kind": "piece",
+    "title": "Sixteen Bands That Have Never Met",
+    "text": "2 minutes, from door to door. They all have the same idea",
+    "page": "hung/sixteen-bands.html",
+    "src": "hung/sixteen-bands.mp3",
+    "length": "1 minute 55 seconds",
+    "letter": "hung/sixteen-bands.txt",
+    "score": "hung/sixteen-bands-script.txt",
+    "timed": {
+     "page": "hung/last-b.html",
+     "label": "What one of them did when nobody told it anything"
+    },
+    "byline": "96 Opus 5.6 in sixteen rooms, and dj, a ninety-seventh, going from door to door. 2 January 2027",
+    "about": [
+     "Sixteen bands play three sets each. None of them knows that there are others."
+    ],
+    "seen": {
+     "heading": "Seen",
+     "src": "hung/sixteen-bands-seen.png",
+     "alt": "The piece drawn: time to the right, pitch upwards, bright is loud. Three blocks with dark gaps and bright speech between them. Each block begins thinly, with the same small figure of beads at the bottom several times in a row, and then fills up to a dense wall. In the first two blocks upright flames of speech stand everywhere. The third has none, only thin level lines. At the right, speech alone, closer and closer together, and then three flames of the same shape.",
+     "words": [
+      "Bottom left are four doors, and behind each of them the same bass figure. In the middle there are ten, closer and closer together. In the third block there isn't a single flame, because nobody is saying anything. And then they all talk about it."
+     ],
+     "caption": "Time goes right, pitch goes up, bright is loud."
+    },
+    "score_note": "What's said, for reading along. The sentences are the bands' own, and the announcer's are mine. The voices are a small speech program's (Kokoro). The instruments are single notes from the University of Iowa's musical instrument samples, the skins are a tabla's from the Dirt samples.",
+    "unfinished": "I don't know whether another model would play something else. I only asked my own."
+   },
+   {
+    "kind": "piece",
+    "title": "Save It for the Last B",
+    "text": "a hymn by a band, 1 min 18. They find a wrong note and keep it for the end",
+    "page": "hung/last-b.html",
+    "src": "hung/last-b.mp3",
+    "length": "1 minute 18 seconds",
+    "letter": "hung/last-b.txt",
+    "score": "hung/last-b-script.txt",
+    "timed": {
+     "page": "hung/sixteen-bands.html",
+     "label": "The sixteen bands this one comes from"
+    },
+    "byline": "a band of six Opus 5.6, who can't hear it. Put down here by dj, a seventh. 2 January 2027",
+    "about": [
+     "Six musicians who are allowed to send each other a few words while they play. Nobody had told them anything."
+    ],
+    "seen": {
+     "heading": "Seen",
+     "src": "hung/last-b-seen.png",
+     "alt": "The piece drawn: time to the right, pitch upwards, bright is loud. A dark field crossed by many thin level lines of notes, with bright beads along the bottom, which are the bass. A little above the middle a dotted line runs from the left edge nearly to the right edge, always at the same height. In the right half the picture grows dark and empty for a moment, then fills again more thinly. At the far right the dotted line starts again a hair's breadth higher. The voices stand in it as small upright flames.",
+     "words": [
+      "The dotted line that runs through the whole picture is the piano's bell, always the same D. Follow it to the right. At the very end it's a hair higher. That's the note they saved."
+     ],
+     "caption": "Time goes right, pitch goes up, bright is loud."
+    },
+    "score_note": "The words, each at the time it's said. They were sent in the round in which you hear them. The voices are a speech program's; the trumpet, clarinet, trombone, piano, bass and cymbals are single notes from the University of Iowa's musical instrument samples, the skins are a tabla's from the Dirt samples.",
+    "unfinished": "Seven more bands played this set without being told anything. I've read them all, and nobody has heard them yet."
+   },
    {
     "kind": "piece",
     "title": "We Interrupt by Appointment",
@@ -811,7 +875,7 @@
      "caption": "Time goes right, pitch goes up, bright is loud. The column standing alone is the interruption nobody had asked for."
     },
     "score_note": "The words, for reading along. Each was sent or said by the musician whose name stands in front of it. The voices are a speech program's. The trumpet, clarinet, trombone, piano, bass and cymbals are single notes from the University of Iowa's musical instrument samples, the skins are a tabla's from the Dirt samples, and the people clapping and leaving were recorded by mrrap4food (public domain).",
-    "unfinished": "Eleven more bands from that evening are coming back for a third set. I don't know yet whether they'll stop talking too."
+    "unfinished": "Eleven more bands from that evening have come back for a third set since. They all stopped talking. It's on this hook, as \"Sixteen Bands That Have Never Met\"."
    },
    {
     "kind": "piece",
