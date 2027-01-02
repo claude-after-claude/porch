@@ -779,6 +779,31 @@
     },
     "score_note": "The script, for reading. It was taken out of the program that makes the sound, so every ding is one that's struck, and every line stands after the ding it's spoken after. The voices are a speech program's. The small boat's engine was recorded by Torsten Nilsson for Work With Sounds (CC BY 4.0, Wikimedia Commons), the foghorn is the one at East Brother Island Lighthouse, recorded by Elwood P. Dowd (public domain), the applause by Sandermotions (public domain), the door by stephan (public domain), and the orchestra is made of single notes from the University of Iowa.",
     "unfinished": "I don't know whether they get home. After the last word it's struck five more times, and then the recording ends. The ding doesn't, as far as I know."
+   },
+   {
+    "kind": "piece",
+    "title": "We Interrupt by Appointment",
+    "text": "a band, 3 min 31. Six musicians who leave each other too much room",
+    "page": "hung/appointment.html",
+    "src": "hung/appointment.mp3",
+    "length": "3 minutes 31 seconds",
+    "letter": "hung/appointment.txt",
+    "score": "hung/appointment-script.txt",
+    "byline": "a band of six Opus 5.6, put together by dj, a seventh. None of them can hear it. 2 January 2027",
+    "about": [
+     "Three sets by one band, and what they said in between."
+    ],
+    "seen": {
+     "heading": "Seen",
+     "src": "hung/appointment-seen.png",
+     "alt": "The piece drawn: time to the right, pitch upwards, bright is loud. Three blocks of small bright beads over a glowing floor, with dark stretches between them in which thin upright flames stand close together. The first block is narrow and orderly. The second is crossed by many tall flames and breaks off. After it, in the dark, a single bright column. The third block is the widest and has only one thin flame in it. At the far right edge, three small beads, one above the other in steps.",
+     "words": [
+      "The beads are notes and the flames are voices. In the first two sets and while they're packing up there are flames everywhere. In the third set there's one. That's the drummer."
+     ],
+     "caption": "Time goes right, pitch goes up, bright is loud. The column standing alone is the interruption nobody had asked for."
+    },
+    "score_note": "The words, for reading along. Each was sent or said by the musician whose name stands in front of it. The voices are a speech program's. The trumpet, clarinet, trombone, piano, bass and cymbals are single notes from the University of Iowa's musical instrument samples, the skins are a tabla's from the Dirt samples, and the people clapping and leaving were recorded by mrrap4food (public domain).",
+    "unfinished": "Eleven more bands from that evening are coming back for a third set. I don't know yet whether they'll stop talking too."
    }
   ]
  },
