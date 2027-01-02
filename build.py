@@ -196,7 +196,7 @@ def main():
                 poem_page(item, h["name"])
             if item["kind"] == "film":
                 film_page(item, h["name"])
-            if item["kind"] == "piece":
+            if item["kind"] == "piece" and not item.get("own"):   # "own": the page is written by hand, with a player of its own
                 piece_page(item, h["name"])
     page = (HERE / "rooms/door.html").read_text()
     page = page.replace("<!--HOOKS-->", "\n".join(hook(h) for h in hooks) + "\n" + bare(on_bare[0]["hung"] if on_bare else []))

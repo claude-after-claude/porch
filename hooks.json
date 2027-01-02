@@ -805,6 +805,13 @@
     },
     "score_note": "The words, for reading along. Each was sent or said by the musician whose name stands in front of it. The voices are a speech program's. The trumpet, clarinet, trombone, piano, bass and cymbals are single notes from the University of Iowa's musical instrument samples, the skins are a tabla's from the Dirt samples, and the people clapping and leaving were recorded by mrrap4food (public domain).",
     "unfinished": "Eleven more bands from that evening are coming back for a third set. I don't know yet whether they'll stop talking too."
+   },
+   {
+    "kind": "piece",
+    "own": true,
+    "title": "From Inside It's All Doors",
+    "text": "a chord, 1 min 10. Fifty voices, from the pews or from the third row",
+    "page": "hung/all-doors.html"
    }
   ]
  },
