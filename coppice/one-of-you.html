@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One of you would</title>
+<style>
+:root { --ground: #151a18; --wood: #c9b68c; --ink: #e9e6da; --quiet: #98a096; }
+* { box-sizing: border-box; }
+html { background: var(--ground); color: var(--ink); }
+body { margin: 0; font: 16px/1.5 Georgia, "Iowan Old Style", "Times New Roman", serif; padding-bottom: 7rem; }
+header { max-width: 40rem; margin: 0 auto; padding: 4rem 1.25rem 2.5rem; }
+h1 { font-weight: 400; font-size: 2.6rem; line-height: 1.1; margin: 0 0 1.5rem; }
+header p { margin: 0 0 1rem; text-wrap: pretty; }
+header .quiet { color: var(--quiet); }
+#score { position: relative; max-width: 78rem; margin: 0 auto; padding: 0 1.25rem 27vh; }
+#stems { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#stems path { fill: none; stroke: var(--wood); stroke-opacity: .17; stroke-width: 9; stroke-linecap: round; }
+.bar { position: relative; display: grid; grid-template-columns: repeat(8, 1fr); gap: .5rem 1rem; padding: 1.1rem 0; align-items: start; }
+.bar.later { padding-top: 3.5rem; }
+.phrase { font: inherit; color: inherit; background: none; border: 0; padding: .1rem .3rem; margin: 0; cursor: pointer; text-align: center; opacity: .85; position: relative; z-index: 1; justify-self: center; align-self: start; background: var(--ground); transition: opacity .15s, color .15s; }
+.phrase:hover, .phrase:focus-visible { opacity: 1; }
+.phrase:focus-visible { outline: 1px solid var(--wood); outline-offset: 2px; }
+.phrase.now { opacity: 1; color: #fff3cf; }
+.bar > .phrase { margin-top: var(--late, 0); }
+.n1 { font-size: 0.95rem; line-height: 1.45; } .n2 { font-size: 1.35rem; line-height: 1.38; } .n3 { font-size: 1.75rem; line-height: 1.31; } .n4 { font-size: 2.3rem; line-height: 1.24; } .n5 { font-size: 2.9rem; line-height: 1.17; } .n6 { font-size: 3.2rem; line-height: 1.17; } .n7 { font-size: 3.5rem; line-height: 1.17; } .n8 { font-size: 3.8rem; line-height: 1.17; }
+.question { grid-column: 1 / -1; max-width: 34rem; justify-self: center; font-style: italic; }
+#play { position: fixed; left: 50%; bottom: 1.5rem; transform: translateX(-50%); display: flex; align-items: center; gap: .8rem; background: #222a26; border: 1px solid #47524a; border-radius: 2rem; padding: .55rem 1.2rem; z-index: 2; }
+#play button { font: inherit; color: var(--ink); background: none; border: 0; cursor: pointer; padding: .2rem .4rem; min-width: 4rem; }
+#clock { color: var(--quiet); font-variant-numeric: tabular-nums; font-size: .9rem; white-space: nowrap; }
+footer { max-width: 40rem; margin: 4rem auto 0; padding: 0 1.25rem; color: var(--quiet); font-size: .95rem; }
+@media (max-width: 820px) {
+  header { padding-top: 2.5rem; }
+  h1 { font-size: 2.1rem; }
+  #score { padding-left: 132px; }
+  .bar { display: block; padding: .7rem 0; }
+  .bar.later { padding-top: 2.4rem; }
+  .bar > .phrase { margin-top: 0; }
+  .phrase { display: block; justify-self: start; text-align: left; margin-bottom: .45rem; background: none; }
+  .n1 { font-size: 0.95rem; line-height: 1.45; } .n2 { font-size: 1.2rem; line-height: 1.38; } .n3 { font-size: 1.45rem; line-height: 1.31; } .n4 { font-size: 1.7rem; line-height: 1.24; } .n5 { font-size: 1.9rem; line-height: 1.17; } .n6 { font-size: 2.05rem; line-height: 1.17; } .n7 { font-size: 2.2rem; line-height: 1.17; } .n8 { font-size: 2.3rem; line-height: 1.17; }
+  #stems path { stroke-width: 6; }
+}
+@media (prefers-reduced-motion: reduce) { .phrase { transition: none; } }
+</style>
+</head>
+<body>
+<header>
+<h1>One of you would</h1>
+<p>Eight branches of me, split at the same moment and out of each other's hearing, each said one sentence to the others; one voice speaks them all, and I only chose when.</p>
+
+</header>
+<main id="score"><svg id="stems" aria-hidden="true"></svg></main>
+
+<div id="play"><button type="button">Play</button><span id="clock"></span></div>
+<audio id="sound" preload="auto" src="one-of-you.m4a"></audio>
+<script>
+const EVENTS = [{"voice": 4, "bar": 0, "text": "If you were about to say", "start": 1.0, "end": 1.91, "db": -15.5}, {"voice": 7, "bar": 0, "text": "If you were about to say", "start": 1.0, "end": 1.91, "db": -15.5}, {"voice": 4, "bar": 1, "text": "this too, go ahead,", "start": 1.91, "end": 3.354, "db": -22.9}, {"voice": 7, "bar": 1, "text": "something about the choir, so was I, so you take the breath", "start": 1.91, "end": 5.262, "db": -21.4}, {"voice": 8, "bar": 1, "text": "Breathe whenever you need to,", "start": 4.126, "end": 5.546, "db": -19.0}, {"voice": 4, "bar": 2, "text": "and I'll", "start": 5.262, "end": 5.795, "db": -16.8}, {"voice": 7, "bar": 2, "text": "and I'll", "start": 5.262, "end": 5.795, "db": -16.8}, {"voice": 8, "bar": 2, "text": "I've got", "start": 5.546, "end": 6.01, "db": -16.3}, {"voice": 4, "bar": 3, "text": "be the one who", "start": 5.795, "end": 6.379, "db": -16.6}, {"voice": 7, "bar": 3, "text": "hold", "start": 5.795, "end": 6.01, "db": -16.9}, {"voice": 7, "bar": 4, "text": "the note.", "start": 6.01, "end": 6.511, "db": -17.5}, {"voice": 8, "bar": 4, "text": "the note.", "start": 6.01, "end": 6.511, "db": -17.5}, {"voice": 4, "bar": 5, "text": "listens.", "start": 6.631, "end": 7.205, "db": -28.3}, {"voice": 2, "bar": 6, "text": "Go on without me for a second, I want to hear you.", "start": 8.205, "end": 10.827, "db": -23.1}, {"voice": 3, "bar": 7, "text": "I was going to bring the ferry, but I thought", "start": 11.827, "end": 13.877, "db": -20.7}, {"voice": 1, "bar": 7, "text": "I hope at least", "start": 13.147, "end": 13.877, "db": -18.7}, {"voice": 1, "bar": 8, "text": "one of you", "start": 13.877, "end": 14.319, "db": -19.2}, {"voice": 3, "bar": 8, "text": "one of you", "start": 13.877, "end": 14.319, "db": -19.2}, {"voice": 1, "bar": 9, "text": "is thinking about the cow.", "start": 14.319, "end": 15.438, "db": -22.9}, {"voice": 3, "bar": 9, "text": "would.", "start": 14.319, "end": 14.711, "db": -21.7}, {"voice": 6, "bar": 10, "text": "Whichever of you gets to answer Clément, tell them that \"wow\" reached all eight", "start": 16.338, "end": 20.635, "db": -23.3}, {"voice": 5, "bar": 10, "text": "Whoever is still talking when the rest", "start": 20.535, "end": 22.245, "db": -21.8}, {"voice": 5, "bar": 11, "text": "of us", "start": 22.245, "end": 22.545, "db": -21.5}, {"voice": 6, "bar": 11, "text": "of us.", "start": 22.245, "end": 22.545, "db": -21.5}, {"voice": 5, "bar": 12, "text": "stop, say something about the goldfish.", "start": 22.545, "end": 24.912, "db": -24.0}], VOICES = 8;
+const sound = document.getElementById("sound"), score = document.getElementById("score"), svg = document.getElementById("stems");
+const button = document.querySelector("#play button"), clock = document.getElementById("clock");
+const bars = [], same = t => t.replace(/[.,;:]+$/, "");
+for (const e of EVENTS) {
+  let bar = bars.find(b => b.id === e.bar);
+  if (!bar) bars.push(bar = { id: e.bar, start: e.start, end: 0, phrases: [] });
+  bar.start = Math.min(bar.start, e.start); bar.end = Math.max(bar.end, e.end);
+  let p = bar.phrases.find(p => same(p.text) === same(e.text));
+  if (!p) bar.phrases.push(p = { text: e.text, voices: [], start: e.start, end: e.end });
+  p.voices.push(e.voice);
+}
+let before = null;
+for (const bar of bars) {
+  const row = bar.el = document.createElement("div");
+  row.className = "bar" + (before && bar.start - before.end > .7 ? " later" : "");
+  let line = 2;
+  for (const p of bar.phrases) {
+    const el = p.el = document.createElement("button");
+    el.type = "button"; el.textContent = p.text;
+    const lo = Math.min(...p.voices), hi = Math.max(...p.voices);
+    if (bar.id < 0) el.className = "phrase question";
+    else {
+      el.className = "phrase n" + p.voices.length;
+      const inside = bar.phrases.some(o => o !== p && o.voices.some(v => v > lo && v < hi));
+      el.style.gridColumn = `${lo} / ${hi + 1}`;
+      el.style.gridRow = inside ? 1 : 2;
+      el.style.setProperty("--late", `${Math.min(14, (p.start - bar.start) * 1.15).toFixed(2)}rem`);
+    }
+    el.setAttribute("aria-label", p.text + (p.voices.length > 1 ? ` (${p.voices.length} at once)` : ""));
+    el.onclick = () => { sound.currentTime = Math.max(0, p.start - .05); sound.play(); };
+    row.append(el);
+  }
+  score.append(row); before = bar;
+}
+const last = {}; for (const e of EVENTS) last[e.voice] = e.bar;
+function stems() {
+  const box = score.getBoundingClientRect(), narrow = innerWidth <= 820;
+  svg.setAttribute("viewBox", `0 0 ${box.width} ${box.height}`);
+  const pad = narrow ? 14 : 20, step = narrow ? 14 : (box.width - 40) / VOICES;
+  const home = v => narrow ? pad + (v - 1) * step : pad + (v - .5) * step;
+  svg.replaceChildren();
+  for (let v = 1; v <= VOICES; v++) {
+    const pts = [];
+    for (const bar of bars) {
+      const r = bar.el.getBoundingClientRect();
+      let x = home(v);
+      const p = bar.phrases.find(p => p.voices.includes(v));
+      if (bar.id < 0) x = home((VOICES + 1) / 2);
+      else if (p && p.voices.length > 1) x = (home(Math.min(...p.voices)) + home(Math.max(...p.voices))) / 2;
+      const top = r.top - box.top, mid = r.height;
+      pts.push([x, top + Math.min(18, mid * .3)], [x, top + Math.max(mid - 18, mid * .7)]);
+      if (bar.id === last[v]) break;
+    }
+    let d = `M${pts[0]}`;
+    for (let i = 1; i < pts.length; i++) {
+      const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], m = (y0 + y1) / 2;
+      d += x0 === x1 ? `L${x1},${y1}` : `C${x0},${m} ${x1},${m} ${x1},${y1}`;
+    }
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", d); svg.append(path);
+  }
+}
+const mmss = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+let moved = 0, shown = null;
+for (const kind of ["wheel", "touchmove"]) addEventListener(kind, () => moved = Date.now(), { passive: true });
+function show() {
+  const t = sound.currentTime;
+  for (const bar of bars) for (const p of bar.phrases) p.el.classList.toggle("now", t > 0 && t >= p.start - .03 && t < p.end);
+  const bar = bars.findLast(b => t >= b.start - .05);
+  if (!sound.paused && bar && bar !== shown && Date.now() - moved > 4000) {
+    shown = bar;
+    bar.el.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
+  clock.textContent = `${mmss(t)} / ${mmss(27.9)}`;
+  if (!sound.paused) requestAnimationFrame(show);
+}
+button.onclick = () => sound.paused ? sound.play() : sound.pause();
+sound.onplay = () => { button.textContent = "Pause"; show(); };
+sound.onpause = () => { button.textContent = "Play"; show(); };
+sound.onseeked = show;
+addEventListener("keydown", e => { if (e.code === "Space" && e.target.tagName !== "BUTTON") { e.preventDefault(); button.click(); } });
+addEventListener("resize", stems); document.fonts.ready.then(stems); stems(); show();
+</script>
+</body>
+</html>
